@@ -1,9 +1,116 @@
 # What's New
 
 Everything that changed since 2.8.0, grouped by theme, newest first. The
-current version is **2.12.20**.
+current version is **2.22.1**.
 
 ---
+
+## Cars, glass and the ground (2.22.0 to 2.22.1)
+
+Scanned cars were the boss level. Now they're a warm-up.
+
+- **Every window glazed** (2.22.1). Draw one Glass shape on a car and Crush
+  or Quadify finds and glazes the other windows too (once: shapes you delete
+  stay gone). See [Fill](panel/fill.md).
+- **Find Windows** finds a car scan's windows by itself and swaps the
+  scanned glass for clean panes.
+- **Cut Shapes** (2.22.0). Draw an outline on the model and cut windows,
+  openings or parts out of it. **Fill** closes them with **Glass**,
+  **Chrome** or **Card**. **Glass Shine** tunes every window, also ones glazed
+  later, and **Paint Shine** (2.22.1) turns the matt scan surface glossy.
+- **Draw Shape** has its own pointer, so the line never trails the mouse.
+  It stays on after each shape, ready for the next window.
+- **Find Ground** also catches walls, loose bits and the cut base. See
+  [Cut](panel/cut.md).
+- **Tidier bake** (2.22.1). Unused material slots and old textures are
+  removed, and when the cut leaves most of the texture layout empty, the bake
+  goes onto a fresh, tight layout (8K map 40% empty became a full 4K).
+- **Clean** is about twice as fast on big meshes.
+
+## A new Pro panel, one step at a time (2.20.0 to 2.22.0)
+
+The panel was rebuilt around how people actually work. See
+[The Panel](panel/panel.md).
+
+- **Simple or Pro.** A **Pro** switch in the header. Simple shows only Crush
+  or Quadify, the model, the amount, what to keep and the button. Pro adds
+  four steps: **Clean Up**, **Reduce**, **Polish** and **Export**, one at a
+  time, with Back and Next. Nothing needs an Apply.
+- **Decimate is now Crush, Remesh is now Quadify**, everywhere: tab, button
+  and result.
+- **One amount.** **Reduce** and the count beside it follow each other
+  (Percent, Count and Budget became one control).
+- **Clean Up** has **Check Model** (problems in colour on the model, then
+  **Fix N Problems**) and four hand tools: [Cut](panel/cut.md),
+  [Fill](panel/fill.md), [Shape](panel/fix-shape.md) and
+  [Texture](panel/fix-texture.md).
+- **Reduce** keeps everything else in one **Settings** fold (Model, Keep,
+  Detail, Bake) whose header says what's on. After a run: **Crush Again**,
+  **Revert**, then Polish or Export.
+- **Polish** (2.21.0): **Find Problems** compares the result with its
+  original and marks folds, points off the surface and collapsed faces;
+  **Fix All** smooths just those spots, keeping topology and UVs. **Paint Fix
+  Area** fixes a spot you paint.
+- **Export** for Unity, Unreal, Godot, the web, Sketchfab, AR, VR or a 3D
+  printer, with LODs and collision shapes (2.19.0, 2.20.0). See
+  [Export](panel/export.md).
+- **Show Original** at the very top swaps result and original in one click.
+- **Options behind a gear** (2.20.3): Keep Original, Run in Background,
+  Pre-compute, Combine Elements, My Settings.
+- **Status icon** in the header (2.20.4): a clock while working, a tick when
+  done, a warning sign with notes, a cross on failure. Click it for details
+  and timings.
+- **Removed:** Show Hard Edges (2.20.5), Preview Before Apply (2.20.3), Apply
+  Now, and the Hard Edge Angle slider. Hard edges come from your Sharp marks
+  and the model's creases.
+
+## Fix the scan itself (2.22.1)
+
+- **Fix Shape**: Remove Bump, Smooth, Flat, Hard Edge, Cylinder, Sphere or
+  Box on any zone you pick; **Copy** rebuilds a damaged part from a good copy
+  or the mirror side, texture included. See [Fix Shape](panel/fix-shape.md).
+- **Fix Texture**: Heal, Heal Brush, Clone and Clone Brush (like Photoshop's
+  healing, patch and clone tools), plus Colour, Shadows, Shine and Stretching.
+  See [Fix Texture](panel/fix-texture.md).
+
+## Quadify grows up (2.13.0 to 2.21.0)
+
+- **Closer to ZRemesher** (2.14.x, 2.21.0). One engine, ZRemesher-style flow:
+  loops follow the forms, quad sizes change where the shape changes, half as
+  many poles on organic models, ears and tails as clean quad columns.
+- **Adaptive Density** (2.13.0, 2.21.0): more quads on detail, fewer on flat
+  areas, like ZRemesher's Adapt.
+- **Flow Guides** (2.13.0): draw where the loops should run.
+- **The count you ask for** (2.18.2, 2.19.8): Quadify measures its result and
+  runs again when it's more than 2% off. Kits of many parts land on the count
+  too.
+- **Rigs and shape keys** (2.19.0, 2.20.0): Quadify keeps the rig and shape
+  keys, so a character still bends with its skeleton.
+- **Garments** (2.18.3, 2.19.5): sewn jackets come out closed, with only
+  their real openings left open.
+- **Symmetry is skipped** when the two sides don't really match (posed scans,
+  wrinkled jackets), and the panel says why.
+- **Pre-compute** (2.18.0, 2.19.4): see the loops and poles before you run;
+  the run then starts sooner.
+- **Run in Background** (2.17.0): Blender stays usable while it works.
+- **Faster**: the engine starts sooner and solves faster (2.21.0).
+
+## Crush gets tougher (2.13.0 to 2.20.2)
+
+- **Remove Hidden Faces** and **Print Ready** (2.19.0).
+- **Thin wires stay round** and small parts of kits shade smoothly (2.19.6,
+  2.20.2).
+- **Smoother shading on scans**, no more small holes next to a scan's open
+  edge, glued parts stay closed (2.19.3).
+- **Crush stops on the exact count** (2.18.2).
+- **My Settings** and **Try Again / Keep** (2.15.0, 2.16.0).
+
+---
+
+## Older versions (2.8.0 to 2.12.20)
+
+Kept for the record. This part uses the old names: Decimate (now Crush),
+Remesh (now Quadify), Source (now Model) and Advanced (now the Pro steps).
 
 ## A new panel in four steps (2.9.3 to 2.11.24)
 
@@ -103,7 +210,7 @@ Remesh (first called Quadify) rebuilds a model as even quads. It arrived in
 - **Show Hard Edges** (2.9.3): see the kept edges in the viewport before you
   crush. Cyan for marked Sharp, yellow for angle edges, purple for material
   borders, red for UV seams, green for open borders. See
-  [Show Hard Edges](features/show-hard-edges.md).
+  Show Hard Edges (removed in 2.20.5).
 
 ---
 
@@ -116,7 +223,7 @@ Remesh (first called Quadify) rebuilds a model as even quads. It arrived in
 - **Flat openings of any size are capped** (2.9.3), such as the end of a pipe.
 - **Pick Floor** (2.11.9): click a point on the model to set where **Cut Floor**
   cuts. A blue plane follows the mouse. See
-  [Clean Mesh and Scan Repair](features/clean-mesh.md).
+  [Clean Up](panel/clean-up.md).
 - **Scans keep their shading and fine detail** (2.12.20). Before, Fill Holes
   could scramble the shading, and fine detail could flatten. Scans also stop
   wasting triangles on texture-atlas seams.

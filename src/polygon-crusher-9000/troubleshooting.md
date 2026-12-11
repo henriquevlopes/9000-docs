@@ -24,7 +24,7 @@ shows the actual triangle count and usually says why. See [Limits](limits.md)
 for the full list. The usual causes:
 
 - **"the mesh may be broken: try Clean Mesh"** — duplicate or zero-area faces
-  blocked the crush. Turn on [Clean Mesh](features/clean-mesh.md) and crush
+  blocked the crush. Turn on [Clean Mesh](panel/reduce.md#settings) and crush
   again.
 - **"it can't be reduced further without breaking the shape"** — Clean Mesh was
   already on. The mesh is at its limit for this shape.
@@ -38,9 +38,8 @@ for the full list. The usual causes:
 The target was too low for the number of edges you asked to keep. The crush
 reaches the count you asked for even on CAD and Hard Surface, so at a very
 low count some kept lines have to give way. It picks the ones that change the
-shape least. Raise the target, raise **Hard Edge Angle** (Advanced → Edges),
-or put a [Protect Area](features/protect.md) on the part that must stay. See
-[Hard Surface Preservation](features/hard-surface.md#what-a-very-low-target-costs).
+shape least. Raise the target, turn **Sharps** off, or put a [Protect Area](features/protect.md) on the part that must stay. See
+[Hard Surface and Sharps](features/hard-surface.md#what-a-very-low-target-costs).
 
 ---
 
@@ -58,10 +57,10 @@ purpose. See [Limits](limits.md#small-pieces-at-heavy-reductions).
 
 ## Hard edges kept almost nothing on my scan
 
-On a scan-like mesh, and with the Scan, Organic or Cloth source, angle-based
-detection is skipped, because surface noise would make almost every edge
+On a scan-like mesh, and with the Scan, Organic or Cloth type, hard creases
+are not detected, because surface noise would make almost every edge
 sharp. Only edges you marked Sharp are kept. Mark the edges you want to keep
-as Sharp in Blender, then crush again. Show Hard Edges shows what is kept. See
+as Sharp in Blender, then crush again. See
 [Limits](limits.md).
 
 ---
@@ -93,8 +92,8 @@ Rendered mode.
   original's materials, or from vertex colors. If the report says an object
   has "no image texture or vertex colors", no base color was baked for it. A
   texture reported as "not loaded" is missing on disk: fix its path on the
-  original and crush again. See [Bake Maps and Auto UVs](features/bake-maps.md).
-- Use **Undo Bake** (Advanced → Bake to Textures) to remove a bake and try again.
+  original and crush again. See [Bake Maps](features/bake-maps.md).
+- Use **Undo Bake** (Reduce > Settings > Bake) to remove a bake and try again.
 - Look in the folder you chose under **Save To**. For an unsaved .blend, the
   maps are packed into the file instead of saved as PNG files.
 
@@ -142,41 +141,41 @@ greyed out when:
 - you deleted the original.
 
 It is also greyed out while a crush is running. See
-[Keep Original and Revert](features/revert.md).
+[Compare and Revert](features/revert.md).
 
 ---
 
-## Last Crush says there are no stats
+## Where are the timings?
 
-**Last Crush** (in Advanced) only shows Decimate results for the active **crushed** object,
-from the current Blender session. If you select the original (or anything
-else), it says "No stats for" that object. Click a crushed object in the
-Crushed collection to see its timings.
+Click the status icon in the panel header (or the line under the button).
+The popup lists what the last run did and, at the bottom, how long each
+part took for the active **crushed** object, from the current Blender
+session. Select a crushed object to see its timings.
 
 ---
 
-## Remesh says the quad engine is not available
+## Quadify says the quad engine is not available
 
 The quad engine is bundled for Windows x64, Linux x64 and macOS (Apple
-Silicon and Intel). On Linux ARM64 only Decimate works. On the other systems,
+Silicon and Intel). On Linux ARM64 only Crush works. On the other systems,
 re-install the add-on from the official `.zip`: the panel names the missing
 file.
 
 ---
 
-## Remesh: the result is not what I expected
+## Quadify: the result is not what I expected
 
-- The status box under Keep says the real count and what happened. If it had
+- The result box in Reduce says the real count and what happened. If it had
   to spend more quads to avoid damage, it says that too.
 - A CAD part with many holes needs a minimum number of quads for a clean grid.
   The status says how many.
 - Models that are not one clean surface (triangle soups, self-crossing
-  sheets) may need **Rebuild Surface** (under Keep, Remesh only).
+  sheets) may need **Rebuild Surface** (Reduce > Settings > Detail, Quadify only).
 - Hard edges on a low-poly model with many bevels come out crisper with
-  Decimate. See [Remesh (Quads)](features/remesh.md).
+  Crush. See [Quadify](features/remesh.md).
 
 ---
 
 ## Contact Support
 
-Still having trouble? Email [henriquevlopes@gmail.com](mailto:henriquevlopes@gmail.com)
+Still stuck? Message me on [Gumroad](https://hlopes9000.gumroad.com/l/polygon-crusher-9000) or reply to your receipt email.

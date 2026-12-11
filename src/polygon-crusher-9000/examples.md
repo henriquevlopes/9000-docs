@@ -43,9 +43,9 @@ dense original on the left, ~85% lighter decimated result on the right:
 
 ---
 
-## Remesh to clean quads
+## Quadify to clean quads
 
-Remesh turns a dense scan or sculpt into evenly sized quads at the count you
+Quadify turns a dense scan or sculpt into evenly sized quads at the count you
 ask for, for example a 60,000-triangle scan rebuilt with a sixth of the
-faces. See [Remesh (Quads)](features/remesh.md).
+faces. See [Quadify](features/remesh.md).
 

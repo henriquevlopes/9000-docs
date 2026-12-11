@@ -1,16 +1,21 @@
 # LODs
 
-Tick **LODs** and Crush builds a full LOD chain in one click.
+Turn on **Make LODs** and Crush builds a full LOD chain in one click, ready
+for Unreal and Unity.
 
 ---
 
 ## How to use it
 
 1. Select the object.
-2. In **Advanced → Extra Steps**, tick **LODs** (Decimate only).
+2. Go to **Export > Settings > Extras** and turn on **Make LODs**.
 3. Set **Levels** (1 to 8, default 3).
 4. Set **Ratio** (5% to 95%, default 50%).
-5. Click **Crush LODs**. The main button changes its name while LODs is on.
+5. Back in **Reduce**, the amount line now shows the chain and the button
+   reads **Crush LODs**. Press it.
+
+Or just export: **Export N Files** makes the LODs of every result that has
+none yet (a Crush of each), so Quadify results get a chain too.
 
 Each level keeps **Ratio** of the previous level's triangles. With the default
 50% ratio and three levels, the chain is:
@@ -22,8 +27,8 @@ Each level keeps **Ratio** of the previous level's triangles. With the default
 | LOD2 | 25% |
 | LOD3 | 12.5% |
 
-When an object is active, the panel lists the exact triangle count of each
-level under the Levels and Ratio controls. A level never has fewer than 4
+When an object is active, the panel shows the smallest level's triangle
+count under Levels and Ratio, and Reduce shows the whole chain. A level never has fewer than 4
 triangles.
 
 ---
@@ -39,18 +44,19 @@ triangles.
 
 ## What changes while LODs is on
 
-- The amount (Percent, Count, Budget) is greyed out. LODs use their own
-  Ratio.
-- **Keep Original** is greyed out. LODs always keep the original.
-- The triangle readout is hidden. Use the LOD list instead.
-- Budget mode is not used. Each object gets its own chain.
+- Reduce shows "LODs: 3 levels, 50% each" instead of the amount. LODs use
+  their own Ratio.
+- **Keep Original** is hidden. LODs always keep the original.
+- Each object gets its own chain.
 
 The Keep settings, Protect and Clean Mesh still apply to every level.
+On export, FBX puts all levels in one file and GLB writes one file per
+level.
 
 ## Revert
 
 **Revert** works on LODs. Select an LOD object and click Revert to delete it.
-See [Keep Original and Revert](revert.md).
+See [Compare and Revert](revert.md).
 
 ---
 

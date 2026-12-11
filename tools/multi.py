@@ -60,9 +60,12 @@ def build_multi(M):
 
 # ---------- Polygon Crusher 9000 (markdown from the old MkDocs site) ----------
 CSRC=os.path.join(SRC,'polygon-crusher-9000')
-CNAV=[('Start',[('index','Home','index.md'),('whats-new',"What's New",'whats-new.md'),('installation','Installation','getting-started/installation.md'),('quick-start','Quick Start','getting-started/quick-start.md'),('examples','Examples','examples.md'),('settings','Settings Reference','settings.md')]),
- ('Features',[('source-types','Source Types','features/source-types.md'),('target-modes','Target Modes','features/target-modes.md'),('remesh','Remesh (Quads)','features/remesh.md'),('quad-density','Quad Density','features/quad-density.md'),('hard-surface','Hard Surface and Sharps','features/hard-surface.md'),('show-hard-edges','Show Hard Edges','features/show-hard-edges.md'),('protect','Protect Areas','features/protect.md'),('clean-mesh','Clean Mesh and Scan Repair','features/clean-mesh.md'),('import-crush','Import and Crush','features/import-crush.md'),('bake-maps','Bake Maps and Auto UVs','features/bake-maps.md'),('lods','LODs','features/lods.md'),('revert','Keep Original and Revert','features/revert.md'),('carry-over','Rigs, Shape Keys and Vertex Colors','features/carry-over.md')]),
+CNAV=[('Start',[('index','Home','index.md'),('whats-new',"What's New",'whats-new.md'),('installation','Installation','getting-started/installation.md'),('quick-start','Quick Start','getting-started/quick-start.md'),('examples','Examples','examples.md')]),
+ ('The Panel',[('panel','The Panel','panel/panel.md'),('clean-up','1. Clean Up','panel/clean-up.md'),('cut','Cut','panel/cut.md'),('fill','Fill','panel/fill.md'),('fix-shape','Fix Shape','panel/fix-shape.md'),('fix-texture','Fix Texture','panel/fix-texture.md'),('reduce','2. Reduce','panel/reduce.md'),('polish','3. Polish','panel/polish.md'),('export','4. Export','panel/export.md'),('options','Options','panel/options.md')]),
+ ('Features',[('source-types','Model Types','features/source-types.md'),('remesh','Quadify (Quads)','features/remesh.md'),('quad-density','Quad Density and Flow Guides','features/quad-density.md'),('hard-surface','Hard Surface and Sharps','features/hard-surface.md'),('protect','Protect Areas','features/protect.md'),('bake-maps','Bake Maps','features/bake-maps.md'),('lods','LODs','features/lods.md'),('import-crush','Import and Crush','features/import-crush.md'),('revert','Compare and Revert','features/revert.md'),('carry-over','Rigs, Shape Keys and Vertex Colours','features/carry-over.md')]),
  ('Help',[('limits','Limits','limits.md'),('benchmark','Benchmark','benchmark.md'),('troubleshooting','Troubleshooting','troubleshooting.md')])]
+# pages that were removed: their old addresses send you to the page that took over
+CMOVED={'target-modes':'reduce.html','show-hard-edges':'hard-surface.html','clean-mesh':'clean-up.html','settings':'reduce.html'}
 cpages={}
 for g,items in CNAV:
     for sl,t,f in items:
@@ -82,6 +85,8 @@ for g,items in CNAV:
 build_multi(dict(folder='polygon-crusher-9000',cur='crusher',name='Polygon Crusher 9000',app='Blender',tag='Make heavy models light: decimate, or rebuild as clean quads.',
     buy='https://hlopes9000.gumroad.com/l/polygon-crusher-9000',help='Message me on <a href="https://hlopes9000.gumroad.com/l/polygon-crusher-9000">Gumroad</a> or reply to your receipt email.',
     groups=[(g,[(a,b) for a,b,c in items]) for g,items in CNAV],pages=cpages))
+for _o,_n in CMOVED.items():
+    OUTPAGES.append((f'polygon-crusher-9000/{_o}.html',f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{_n}"><meta http-equiv="refresh" content="0; url={_n}"><script>location.replace("{_n}"+location.hash)</script></head><body><p>This page moved to <a href="{_n}">{_n}</a>.</p></body></html>'))
 
 # ---------- Tools9000 (HTML pages from the old static site) ----------
 TSRC=os.path.join(SRC,'tools9000')
