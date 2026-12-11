@@ -5,13 +5,13 @@ CRUSHER='https://henriquevlopes.github.io/polygon-crusher-9000-docs/'
 TOOLS='https://henriquevlopes.github.io/tools9000-docs/'
 PAGES=[
  dict(slug='gradient9000',name='Gradient9000',app='Substance 3D Painter',tag='Drag on your model, get a gradient. Aim lights the same way.',md='gradient9000-docs.md',buy='https://hlopes9000.gumroad.com/l/gradient9000',
-      tabs=[('start','Get started',[1,2]),('gradient','Gradient tool',[3,4]),('light','Light tool',[5]),('tips','Tips',[6,7]),('faq','FAQ & help',[8,9])]),
+      groups=[('start','Get started',[1,2]),('gradient','Gradient tool',[3,4]),('light','Light tool',[5]),('tips','Tips',[6,7]),('faq','FAQ & help',[8,9])]),
  dict(slug='hipoly9000',name='HiPoly9000',app='3ds Max · Maya',tag='Blockout in, bake-ready high-poly out. One button: CHONK IT.',md='hipoly9000-docs.md',buy='https://hlopes9000.gumroad.com/l/hipoly9000',
-      tabs=[('max','3ds Max',[1,2,3,4,5]),('maya','Maya',[6,7,8,9]),('faq','FAQ & help',[10,11])]),
+      groups=[('max','3ds Max',[1,2,3,4,5]),('maya','Maya',[6,7,8,9]),('faq','FAQ & help',[10,11])]),
  dict(slug='copypaste9000',name='Copy Paste 9000',app='3ds Max · Maya · Blender',tag='Copy in one app, paste in another. Nothing lost on the way.',md='copypaste9000-docs.md',buy='https://hlopes9000.gumroad.com/l/ghswd',
-      tabs=[('start','Get started',[1,2]),('settings','Settings',[3,4,5]),('faq','Tips & FAQ',[6,7,8])]),
+      groups=[('start','Get started',[1,2]),('settings','Settings',[3,4,5]),('faq','Tips & FAQ',[6,7,8])]),
  dict(slug='viewslammer9000',name='View Slammer 9000',app='3ds Max',tag='Orbit, tap Alt, slam to the nearest view.',md='viewslammer9000-docs.md',buy='https://hlopes9000.gumroad.com/l/view-slammer-9000',
-      tabs=[('start','Get started',[1]),('use','How to use',[2,3,4]),('faq','FAQ & help',[5,6,7])]),
+      groups=[('start','Get started',[1]),('use','How to use',[2,3,4]),('faq','FAQ & help',[5,6,7])]),
 ]
 KEYS=r'(Ctrl\+Shift\+[CV]|Ctrl\+A|Alt \+ middle-click|Alt \+ drag|Esc|F11|Alt|N|Enter)'
 def kbd(h):
@@ -49,7 +49,7 @@ def defs(h):
     return re.sub(r'<ul>\n(.*?)</ul>',rep,h,flags=re.S)
 def steps(h): return h.replace('<ol>','<ol class="steps">')
 CSS=open(os.path.join(os.path.dirname(__file__),'style.css')).read()
-JS=open(os.path.join(os.path.dirname(__file__),'tabs.js')).read()
+JS=open(os.path.join(os.path.dirname(__file__),'nav.js')).read()
 NAV=[('index','Home','./')]+[(p['slug'],p['name'],p['slug']+'.html') for p in PAGES]+[('crusher','Polygon Crusher 9000',CRUSHER),('tools','Tools9000',TOOLS)]
 def shell(cur,title,desc,body):
     nav=''.join(f'<a href="{u}"{" aria-current=page" if s==cur else ""}>{html.escape(n)}</a>' for s,n,u in NAV)
@@ -76,16 +76,14 @@ for p in PAGES:
         h=markdown.markdown(body)
         h=callouts(faq(defs(steps(kbd(h)))))
         sec[n]=(title,h)
-    tabbar=''.join(f'<button role="tab" id="t-{k}" aria-controls="p-{k}" data-tab="{k}">{html.escape(lbl)}</button>' for k,lbl,_ in p['tabs'])
-    panels=''
-    for i,(k,lbl,nums) in enumerate(p['tabs']):
-        toc=''.join(f'<a href="#{k}-{n}">{html.escape(sec[n][0])}</a>' for n in nums) if len(nums)>1 else ''
-        body=''.join(f'<section id="{k}-{n}"><h2>{html.escape(sec[n][0])}</h2>{sec[n][1]}</section>' for n in nums)
-        nxt=f'<button class="next" data-goto="{p["tabs"][i+1][0]}">Next: {html.escape(p["tabs"][i+1][1])} →</button>' if i+1<len(p['tabs']) else ''
-        panels+=f'<div class="panel" role="tabpanel" id="p-{k}" aria-labelledby="t-{k}" data-panel="{k}">{("<nav class=toc><b>On this tab</b>"+toc+"</nav>") if toc else ""}<div class="content">{body}{nxt}</div></div>'
+    side=''
+    body=''
+    for k,lbl,nums in p['groups']:
+        side+=f'<b>{html.escape(lbl)}</b>'+''.join(f'<a href="#s{n}">{html.escape(sec[n][0])}</a>' for n in nums)
+        body+=f'<p class="group" id="{k}">{html.escape(lbl)}</p>'+''.join(f'<section id="s{n}"><h2>{html.escape(sec[n][0])}</h2>{sec[n][1]}</section>' for n in nums)
     hero=f'''<div class="hero"><div class="hero-in"><p class="app">{html.escape(p["app"])}</p><h1>{html.escape(p["name"])}</h1><p class="lead">{html.escape(p["tag"])}</p>
 <div class="meta"><span class="ver">{html.escape(ver)}</span><a class="buy" href="{p["buy"]}">Get it on Gumroad →</a></div><div class="intro">{kbd(intro)}</div></div></div>'''
-    body=hero+f'<div class="tabs" role="tablist">{tabbar}</div><main class="wrap">{panels}</main>'
+    body=hero+f'<main class="wrap"><div class="layout"><nav class="toc" aria-label="Sections">{side}</nav><div class="content">{body}</div></div></main>'
     open(os.path.join(OUT,p['slug']+'.html'),'w').write(shell(p['slug'],p['name']+' manual',p['tag'],body))
     cards+=f'<a class="card" href="{p["slug"]}.html"><span class="app">{html.escape(p["app"])}</span><b>{html.escape(p["name"])}</b><span>{html.escape(p["tag"])}</span></a>'
 cards+=f'<a class="card" href="{CRUSHER}"><span class="app">Blender</span><b>Polygon Crusher 9000</b><span>Decimate and quad remesh. Full manual on its own site ↗</span></a>'

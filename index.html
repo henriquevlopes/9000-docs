@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>9000 Manuals</title><meta name="description" content="Manuals for the 9000 tools"><style>:root{--bg:#f4f1ea;--ink:#1d1b18;--mut:#6b655c;--acc:#ff6a13;--acc-ink:#111;--card:#fffdf8;--line:#d9d2c5;--code:#ece6da;--tip:#fff3e8;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root{--bg:#15130f;--ink:#ece6da;--mut:#a39b8d;--card:#1f1c16;--line:#3a352b;--code:#2a261e;--tip:#2a1d12}}
-*{box-sizing:border-box}html{font-size:17px;scroll-padding-top:120px}
+*{box-sizing:border-box}html{font-size:17px;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--acc)}
 .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px solid var(--ink);padding:10px 20px;display:flex;align-items:center;gap:18px;overflow-x:auto;white-space:nowrap}
@@ -17,19 +17,11 @@ h1{font:700 2.6rem/1.05 var(--mono);letter-spacing:-.02em;margin:.15em 0 .2em}
 .buy{display:inline-block;padding:.45em .95em;border:2px solid var(--ink);background:var(--acc);color:var(--acc-ink);font:700 .85rem var(--mono);text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
 .buy:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
 .intro{max-width:680px;margin-top:14px}.intro p{margin:.4em 0}
-.tabs{position:sticky;top:50px;z-index:10;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:4px;padding:10px 20px 0;overflow-x:auto}
-.tabs button{font:700 .85rem var(--mono);color:var(--mut);background:none;border:2px solid transparent;border-bottom:none;padding:9px 16px 8px;cursor:pointer;white-space:nowrap;border-radius:4px 4px 0 0;margin-bottom:-2px}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected=true]{color:var(--ink);background:var(--card);border-color:var(--ink);border-bottom:2px solid var(--card)}
-.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-html:not(.js) .tabs{display:none}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
-.panel{display:grid;grid-template-columns:200px minmax(0,1fr);gap:44px}
-.panel:has(> .content:only-child){grid-template-columns:minmax(0,1fr)}
-.panel[hidden]{display:none}
-.toc{position:sticky;top:130px;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:.88rem;border-left:2px solid var(--line);padding-left:14px}
-.toc b{font:600 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
-.toc a{color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--acc)}
+html:not(.js) .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:44px}
+.toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow-y:auto;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:.88rem;border-left:2px solid var(--line);padding-left:14px}
+.toc b{font:600 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:14px 0 4px}.toc b:first-child{margin-top:0}
+.toc a{color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover,.toc a.on{color:var(--acc)}.toc a.on{font-weight:600}
 .content{max-width:720px;min-width:0}
 section{margin-bottom:2.4em}
 h2{font:700 1.35rem/1.25 var(--mono);margin:0 0 .6em;display:flex;align-items:center;gap:10px}
@@ -58,28 +50,21 @@ details summary::after{content:"+";position:absolute;right:14px;top:8px;font:700
 details[open] summary::after{content:"−"}
 details[open] summary{border-bottom:1px solid var(--line)}
 details>div{padding:4px 14px 10px}
-.next{display:inline-block;margin-top:8px;font:700 .85rem var(--mono);padding:.6em 1em;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
-.next:hover{background:var(--acc);color:var(--acc-ink)}
 .cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:2px solid var(--ink);padding:18px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
 .card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--acc)}
 .card b{font:700 1.15rem var(--mono)}.card span:last-child{color:var(--mut);font-size:.92rem}
 .foot{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:.8rem}
-@media (max-width:800px){.panel{grid-template-columns:minmax(0,1fr)!important;gap:10px}.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 14px;border-left:none;padding:0 0 10px;border-bottom:1px solid var(--line)}.toc b{width:100%;margin:0}
-h1{font-size:2rem}.defs{grid-template-columns:1fr}.defs .dd{border-top:none;padding-top:0}.defs .dt:not(:first-child){border-top:1px solid var(--line)}.tabs{top:46px}}
+@media (max-width:800px){.layout{grid-template-columns:minmax(0,1fr);gap:10px}.toc{max-height:none;position:static;flex-direction:row;flex-wrap:wrap;gap:6px 14px;border-left:none;padding:0 0 10px;border-bottom:1px solid var(--line)}.toc b{width:100%;margin:6px 0 0}
+h1{font-size:2rem}.defs{grid-template-columns:1fr}.defs .dd{border-top:none;padding-top:0}.defs .dt:not(:first-child){border-top:1px solid var(--line)}}
 .defs .dd::first-letter{text-transform:uppercase}
 .intro img{max-width:520px;width:100%}
+.group{font:600 .75rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);border-bottom:2px solid var(--ink);padding-bottom:6px;margin:0 0 22px}
+.group:not(:first-child){margin-top:3em}
 </style></head>
 <body><header class="top"><a class="logo" href="./">9000<b>//</b>DOCS</a><nav class="nav"><a href="./" aria-current=page>Home</a><a href="gradient9000.html">Gradient9000</a><a href="hipoly9000.html">HiPoly9000</a><a href="copypaste9000.html">Copy Paste 9000</a><a href="viewslammer9000.html">View Slammer 9000</a><a href="https://henriquevlopes.github.io/polygon-crusher-9000-docs/">Polygon Crusher 9000</a><a href="https://henriquevlopes.github.io/tools9000-docs/">Tools9000</a></nav></header>
-<div class="hero"><div class="hero-in"><p class="app">Manuals</p><h1>9000 Manuals</h1><p class="lead">Hello, operator. Pick your tool. Every manual gets you working in minutes.</p></div></div><main class="wrap single"><div class="cards"><a class="card" href="gradient9000.html"><span class="app">Substance 3D Painter</span><b>Gradient9000</b><span>Drag on your model, get a gradient. Aim lights the same way.</span></a><a class="card" href="hipoly9000.html"><span class="app">3ds Max · Maya</span><b>HiPoly9000</b><span>Blockout in, bake-ready high-poly out. One button: CHONK IT.</span></a><a class="card" href="copypaste9000.html"><span class="app">3ds Max · Maya · Blender</span><b>Copy Paste 9000</b><span>Copy in one app, paste in another. Nothing lost on the way.</span></a><a class="card" href="viewslammer9000.html"><span class="app">3ds Max</span><b>View Slammer 9000</b><span>Orbit, tap Alt, slam to the nearest view.</span></a><a class="card" href="https://henriquevlopes.github.io/polygon-crusher-9000-docs/"><span class="app">Blender</span><b>Polygon Crusher 9000</b><span>Decimate and quad remesh. Full manual on its own site ↗</span></a><a class="card" href="https://henriquevlopes.github.io/tools9000-docs/"><span class="app">3ds Max</span><b>Tools9000</b><span>Modelling toolkit. Full manual on its own site ↗</span></a></div></main><footer class="foot">Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer><script>(function(){var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));if(!tabs.length)return;
-document.documentElement.classList.add('js');
-function show(k,scroll){var found=false;tabs.forEach(function(t){var on=t.dataset.tab===k;if(on)found=true;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
-if(!found)return false;document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==k;});
-if(scroll){var bar=document.querySelector('.tabs');window.scrollTo({top:bar.offsetTop-4,behavior:'smooth'});}return true;}
-function fromHash(scroll){var h=location.hash.slice(1);if(!h){show(tabs[0].dataset.tab);return;}var k=h.split('-')[0];
-if(show(k,false)){var el=document.getElementById(h);if(el&&el!==document.getElementById('p-'+k))setTimeout(function(){el.scrollIntoView();},0);else if(scroll)show(k,true);}else show(tabs[0].dataset.tab);}
-tabs.forEach(function(t,i){t.addEventListener('click',function(){history.replaceState(null,'','#'+t.dataset.tab);show(t.dataset.tab,true);});
-t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click();});});
-document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){history.replaceState(null,'','#'+b.dataset.goto);show(b.dataset.goto,true);});});
-window.addEventListener('hashchange',function(){fromHash(true);});fromHash(false);})();
+<div class="hero"><div class="hero-in"><p class="app">Manuals</p><h1>9000 Manuals</h1><p class="lead">Hello, operator. Pick your tool. Every manual gets you working in minutes.</p></div></div><main class="wrap single"><div class="cards"><a class="card" href="gradient9000.html"><span class="app">Substance 3D Painter</span><b>Gradient9000</b><span>Drag on your model, get a gradient. Aim lights the same way.</span></a><a class="card" href="hipoly9000.html"><span class="app">3ds Max · Maya</span><b>HiPoly9000</b><span>Blockout in, bake-ready high-poly out. One button: CHONK IT.</span></a><a class="card" href="copypaste9000.html"><span class="app">3ds Max · Maya · Blender</span><b>Copy Paste 9000</b><span>Copy in one app, paste in another. Nothing lost on the way.</span></a><a class="card" href="viewslammer9000.html"><span class="app">3ds Max</span><b>View Slammer 9000</b><span>Orbit, tap Alt, slam to the nearest view.</span></a><a class="card" href="https://henriquevlopes.github.io/polygon-crusher-9000-docs/"><span class="app">Blender</span><b>Polygon Crusher 9000</b><span>Decimate and quad remesh. Full manual on its own site ↗</span></a><a class="card" href="https://henriquevlopes.github.io/tools9000-docs/"><span class="app">3ds Max</span><b>Tools9000</b><span>Modelling toolkit. Full manual on its own site ↗</span></a></div></main><footer class="foot">Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer><script>(function(){var links=[].slice.call(document.querySelectorAll('.toc a'));if(!links.length||!('IntersectionObserver' in window))return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on');});var a=map[e.target.id];if(a)a.classList.add('on');}});},{rootMargin:'-80px 0px -70% 0px'});
+document.querySelectorAll('section[id]').forEach(function(s){obs.observe(s);});})();
 </script></body></html>

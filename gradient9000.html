@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gradient9000 manual</title><meta name="description" content="Drag on your model, get a gradient. Aim lights the same way."><style>:root{--bg:#f4f1ea;--ink:#1d1b18;--mut:#6b655c;--acc:#ff6a13;--acc-ink:#111;--card:#fffdf8;--line:#d9d2c5;--code:#ece6da;--tip:#fff3e8;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root{--bg:#15130f;--ink:#ece6da;--mut:#a39b8d;--card:#1f1c16;--line:#3a352b;--code:#2a261e;--tip:#2a1d12}}
-*{box-sizing:border-box}html{font-size:17px;scroll-padding-top:120px}
+*{box-sizing:border-box}html{font-size:17px;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--acc)}
 .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px solid var(--ink);padding:10px 20px;display:flex;align-items:center;gap:18px;overflow-x:auto;white-space:nowrap}
@@ -17,19 +17,11 @@ h1{font:700 2.6rem/1.05 var(--mono);letter-spacing:-.02em;margin:.15em 0 .2em}
 .buy{display:inline-block;padding:.45em .95em;border:2px solid var(--ink);background:var(--acc);color:var(--acc-ink);font:700 .85rem var(--mono);text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
 .buy:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
 .intro{max-width:680px;margin-top:14px}.intro p{margin:.4em 0}
-.tabs{position:sticky;top:50px;z-index:10;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:4px;padding:10px 20px 0;overflow-x:auto}
-.tabs button{font:700 .85rem var(--mono);color:var(--mut);background:none;border:2px solid transparent;border-bottom:none;padding:9px 16px 8px;cursor:pointer;white-space:nowrap;border-radius:4px 4px 0 0;margin-bottom:-2px}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected=true]{color:var(--ink);background:var(--card);border-color:var(--ink);border-bottom:2px solid var(--card)}
-.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-html:not(.js) .tabs{display:none}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
-.panel{display:grid;grid-template-columns:200px minmax(0,1fr);gap:44px}
-.panel:has(> .content:only-child){grid-template-columns:minmax(0,1fr)}
-.panel[hidden]{display:none}
-.toc{position:sticky;top:130px;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:.88rem;border-left:2px solid var(--line);padding-left:14px}
-.toc b{font:600 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
-.toc a{color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--acc)}
+html:not(.js) .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:44px}
+.toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow-y:auto;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:.88rem;border-left:2px solid var(--line);padding-left:14px}
+.toc b{font:600 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:14px 0 4px}.toc b:first-child{margin-top:0}
+.toc a{color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover,.toc a.on{color:var(--acc)}.toc a.on{font-weight:600}
 .content{max-width:720px;min-width:0}
 section{margin-bottom:2.4em}
 h2{font:700 1.35rem/1.25 var(--mono);margin:0 0 .6em;display:flex;align-items:center;gap:10px}
@@ -58,22 +50,22 @@ details summary::after{content:"+";position:absolute;right:14px;top:8px;font:700
 details[open] summary::after{content:"−"}
 details[open] summary{border-bottom:1px solid var(--line)}
 details>div{padding:4px 14px 10px}
-.next{display:inline-block;margin-top:8px;font:700 .85rem var(--mono);padding:.6em 1em;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
-.next:hover{background:var(--acc);color:var(--acc-ink)}
 .cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:2px solid var(--ink);padding:18px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
 .card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--acc)}
 .card b{font:700 1.15rem var(--mono)}.card span:last-child{color:var(--mut);font-size:.92rem}
 .foot{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:.8rem}
-@media (max-width:800px){.panel{grid-template-columns:minmax(0,1fr)!important;gap:10px}.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 14px;border-left:none;padding:0 0 10px;border-bottom:1px solid var(--line)}.toc b{width:100%;margin:0}
-h1{font-size:2rem}.defs{grid-template-columns:1fr}.defs .dd{border-top:none;padding-top:0}.defs .dt:not(:first-child){border-top:1px solid var(--line)}.tabs{top:46px}}
+@media (max-width:800px){.layout{grid-template-columns:minmax(0,1fr);gap:10px}.toc{max-height:none;position:static;flex-direction:row;flex-wrap:wrap;gap:6px 14px;border-left:none;padding:0 0 10px;border-bottom:1px solid var(--line)}.toc b{width:100%;margin:6px 0 0}
+h1{font-size:2rem}.defs{grid-template-columns:1fr}.defs .dd{border-top:none;padding-top:0}.defs .dt:not(:first-child){border-top:1px solid var(--line)}}
 .defs .dd::first-letter{text-transform:uppercase}
 .intro img{max-width:520px;width:100%}
+.group{font:600 .75rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);border-bottom:2px solid var(--ink);padding-bottom:6px;margin:0 0 22px}
+.group:not(:first-child){margin-top:3em}
 </style></head>
 <body><header class="top"><a class="logo" href="./">9000<b>//</b>DOCS</a><nav class="nav"><a href="./">Home</a><a href="gradient9000.html" aria-current=page>Gradient9000</a><a href="hipoly9000.html">HiPoly9000</a><a href="copypaste9000.html">Copy Paste 9000</a><a href="viewslammer9000.html">View Slammer 9000</a><a href="https://henriquevlopes.github.io/polygon-crusher-9000-docs/">Polygon Crusher 9000</a><a href="https://henriquevlopes.github.io/tools9000-docs/">Tools9000</a></nav></header>
 <div class="hero"><div class="hero-in"><p class="app">Substance 3D Painter</p><h1>Gradient9000</h1><p class="lead">Drag on your model, get a gradient. Aim lights the same way.</p>
 <div class="meta"><span class="ver">Version 1.0.2 · Adobe Substance 3D Painter 12.2</span><a class="buy" href="https://hlopes9000.gumroad.com/l/gradient9000">Get it on Gumroad →</a></div><div class="intro"><p>Welcome, operator. Gradient9000 adds the gradient tool Painter never had: click on your model, drag, let go. The gradient lands exactly where you dragged, and you watch it happen live. It also aims Painter's lights the same way. One drag. Done. Back to texturing.</p>
-<p><img alt="Dragging a gradient onto a sphere" src="https://henriquevlopes.github.io/gradient9000-docs/store/v103/gif_linear.gif" /></p></div></div></div><div class="tabs" role="tablist"><button role="tab" id="t-start" aria-controls="p-start" data-tab="start">Get started</button><button role="tab" id="t-gradient" aria-controls="p-gradient" data-tab="gradient">Gradient tool</button><button role="tab" id="t-light" aria-controls="p-light" data-tab="light">Light tool</button><button role="tab" id="t-tips" aria-controls="p-tips" data-tab="tips">Tips</button><button role="tab" id="t-faq" aria-controls="p-faq" data-tab="faq">FAQ &amp; help</button></div><main class="wrap"><div class="panel" role="tabpanel" id="p-start" aria-labelledby="t-start" data-panel="start"><nav class=toc><b>On this tab</b><a href="#start-1">Install (about 30 seconds)</a><a href="#start-2">Quick start: your first gradient</a></nav><div class="content"><section id="start-1"><h2>Install (about 30 seconds)</h2><ol class="steps">
+<p><img alt="Dragging a gradient onto a sphere" src="https://henriquevlopes.github.io/gradient9000-docs/store/v103/gif_linear.gif" /></p></div></div></div><main class="wrap"><div class="layout"><nav class="toc" aria-label="Sections"><b>Get started</b><a href="#s1">Install (about 30 seconds)</a><a href="#s2">Quick start: your first gradient</a><b>Gradient tool</b><a href="#s3">Where the gradient goes</a><a href="#s4">The controls</a><b>Light tool</b><a href="#s5">The Light tool</a><b>Tips</b><a href="#s6">Speed notes</a><a href="#s7">Tips</a><b>FAQ &amp; help</b><a href="#s8">FAQ and troubleshooting</a><a href="#s9">Support</a></nav><div class="content"><p class="group" id="start">Get started</p><section id="s1"><h2>Install (about 30 seconds)</h2><ol class="steps">
 <li>Close Painter.</li>
 <li>Unzip and copy the <strong>Gradient9000</strong> folder into:<ul>
 <li>Windows: <code>Documents\Adobe\Adobe Substance 3D Painter\python\plugins\</code></li>
@@ -83,15 +75,15 @@ h1{font-size:2rem}.defs{grid-template-columns:1fr}.defs .dd{border-top:none;padd
 <li>Start Painter.</li>
 <li>Look at the <strong>Tools bar</strong> on the left: two new buttons sit right below the Pen. That's us.</li>
 </ol>
-<div class="tip"><p><strong>No buttons?</strong> Open the <strong>Python</strong> menu and tick <strong>Gradient9000</strong>.</p></div></section><section id="start-2"><h2>Quick start: your first gradient</h2><ol class="steps">
+<div class="tip"><p><strong>No buttons?</strong> Open the <strong>Python</strong> menu and tick <strong>Gradient9000</strong>.</p></div></section><section id="s2"><h2>Quick start: your first gradient</h2><ol class="steps">
 <li>Select a layer's <strong>mask</strong> in the Layers panel (or select nothing at all).</li>
 <li>Click the <strong>Gradient</strong> button in the Tools bar.</li>
 <li>Press on the model where the gradient should start (<strong>A</strong>).</li>
 <li>Drag to where it should end (<strong>B</strong>) and let go.</li>
 </ol>
 <p>Black at A, white at B. That's the whole ritual.</p>
-<p>Want to move it? Grab the <strong>A</strong> or <strong>B</strong> handle and drag it. Want a totally new direction? Just drag again.</p></section><button class="next" data-goto="gradient">Next: Gradient tool →</button></div></div><div class="panel" role="tabpanel" id="p-gradient" aria-labelledby="t-gradient" data-panel="gradient"><nav class=toc><b>On this tab</b><a href="#gradient-3">Where the gradient goes</a><a href="#gradient-4">The controls</a></nav><div class="content"><section id="gradient-3"><h2>Where the gradient goes</h2><p>Gradient9000 looks at what's selected in the Layers panel:</p>
-<div class="defs"><div class="dt">A mask<span>(or an effect inside a mask)</span></div><div class="dd">the gradient goes into that mask, black at A, white at B. Nothing already there is removed.</div><div class="dt">A layer<span>(not its mask)</span></div><div class="dd">a colour gradient in the layer's Base Color, with 2 to 8 colours.</div><div class="dt">Nothing</div><div class="dd">a new fill layer with the gradient in its black mask.</div><div class="dt">A gradient made by the tool</div><div class="dd">dragging again moves it. Your settings stay.</div></div></section><section id="gradient-4"><h2>The controls</h2><h3>Tools bar</h3>
+<p>Want to move it? Grab the <strong>A</strong> or <strong>B</strong> handle and drag it. Want a totally new direction? Just drag again.</p></section><p class="group" id="gradient">Gradient tool</p><section id="s3"><h2>Where the gradient goes</h2><p>Gradient9000 looks at what's selected in the Layers panel:</p>
+<div class="defs"><div class="dt">A mask<span>(or an effect inside a mask)</span></div><div class="dd">the gradient goes into that mask, black at A, white at B. Nothing already there is removed.</div><div class="dt">A layer<span>(not its mask)</span></div><div class="dd">a colour gradient in the layer's Base Color, with 2 to 8 colours.</div><div class="dt">Nothing</div><div class="dd">a new fill layer with the gradient in its black mask.</div><div class="dt">A gradient made by the tool</div><div class="dd">dragging again moves it. Your settings stay.</div></div></section><section id="s4"><h2>The controls</h2><h3>Tools bar</h3>
 <div class="defs"><div class="dt">Gradient button</div><div class="dd">turns the gradient tool on and off.</div><div class="dt">Light button</div><div class="dd">turns the light tool on and off.</div></div>
 <h3>Top bar (while the tool is on)</h3>
 <div class="defs"><div class="dt">Linear / Radial / Mirrored</div><div class="dd">the three shapes.</div><div class="dt">Invert</div><div class="dd">swaps the ends in one click.</div><div class="dt">Perceptual</div><div class="dd">makes the middle of a gradient look mid-grey to your eye, not just to the maths. On by default.</div><div class="dt">Colours<span>(Base Color gradients only)</span></div><div class="dd"><strong>−</strong> and <strong>+</strong> to remove or add colours (2 to 8), click a swatch to change it.</div></div>
@@ -105,7 +97,7 @@ h1{font-size:2rem}.defs{grid-template-columns:1fr}.defs .dd{border-top:none;padd
 <li><strong>Esc, right-click, or the button again</strong>: turn the tool off.</li>
 <li><kbd>Alt</kbd> + drag: still moves the camera, as always.</li>
 </ul>
-<p><img alt="Gradient with several colours" src="https://henriquevlopes.github.io/gradient9000-docs/store/v103/gif_colors.gif" /></p></section><button class="next" data-goto="light">Next: Light tool →</button></div></div><div class="panel" role="tabpanel" id="p-light" aria-labelledby="t-light" data-panel="light"><div class="content"><section id="light-5"><h2>The Light tool</h2><p>Click the <strong>Light</strong> button, then drag from where the light should come <strong>from</strong> (A) towards where it should go (B). The surfaces facing A light up.</p>
+<p><img alt="Gradient with several colours" src="https://henriquevlopes.github.io/gradient9000-docs/store/v103/gif_colors.gif" /></p></section><p class="group" id="light">Light tool</p><section id="s5"><h2>The Light tool</h2><p>Click the <strong>Light</strong> button, then drag from where the light should come <strong>from</strong> (A) towards where it should go (B). The surfaces facing A light up.</p>
 <ul>
 <li>If the selected layer already holds a supported light, the drag turns it.</li>
 <li>If not, a small menu pops up when you let go: pick what to make.</li>
@@ -117,34 +109,27 @@ h1{font-size:2rem}.defs{grid-template-columns:1fr}.defs .dd{border-top:none;padd
 <li>Filters: Baked Lighting Environment, Baked Lighting Stylized, Stylization</li>
 </ul>
 <div class="tip"><p><strong>Needs baked mesh maps.</strong> These generators read the World Space Normal map, so bake first (Texture Set Settings &gt; Bake Mesh Maps). The Gradient tool needs no bakes at all.</p></div>
-<p><img alt="Aiming a light by dragging" src="https://henriquevlopes.github.io/gradient9000-docs/store/v103/gif_light_generator.gif" /></p></section><button class="next" data-goto="tips">Next: Tips →</button></div></div><div class="panel" role="tabpanel" id="p-tips" aria-labelledby="t-tips" data-panel="tips"><nav class=toc><b>On this tab</b><a href="#tips-6">Speed notes</a><a href="#tips-7">Tips</a></nav><div class="content"><section id="tips-6"><h2>Speed notes</h2><p>Gradient9000 was built to stay out of your way:</p>
+<p><img alt="Aiming a light by dragging" src="https://henriquevlopes.github.io/gradient9000-docs/store/v103/gif_light_generator.gif" /></p></section><p class="group" id="tips">Tips</p><section id="s6"><h2>Speed notes</h2><p>Gradient9000 was built to stay out of your way:</p>
 <ul>
 <li><strong>Zero cost when off.</strong> Nothing of the plugin runs while its tools are off. Painter stays exactly as fast as before.</li>
 <li><strong>Fast picking.</strong> The live preview keeps up with your mouse, even on heavy meshes.</li>
 <li><strong>One drag = one undo.</strong> No history spam.</li>
 <li>The first gradient of a session takes about a second while Painter loads its gradient. After that: instant.</li>
-</ul></section><section id="tips-7"><h2>Tips</h2><ul>
+</ul></section><section id="s7"><h2>Tips</h2><ul>
 <li><strong>Keep your tweaks.</strong> Change Hardness, Tiling, extra colour stops and so on in Painter's properties panel. Dragging the gradient again only moves it; your tweaks stay.</li>
 <li><strong>Start in the void.</strong> A drag can start off the model. A and B then sit on a plane facing the camera, handy for big sweeps across the whole object.</li>
 <li><strong>Stack them.</strong> Add a gradient to a mask that already has effects and it goes on top in Multiply, so nothing you built is lost.</li>
 <li><strong>Ortho works too.</strong> Both tools work in perspective and orthographic views.</li>
-</ul></section><button class="next" data-goto="faq">Next: FAQ &amp; help →</button></div></div><div class="panel" role="tabpanel" id="p-faq" aria-labelledby="t-faq" data-panel="faq"><nav class=toc><b>On this tab</b><a href="#faq-8">FAQ and troubleshooting</a><a href="#faq-9">Support</a></nav><div class="content"><section id="faq-8"><h2>FAQ and troubleshooting</h2><details><summary>I don't see the buttons.</summary><div>Open the <strong>Python</strong> menu and tick <strong>Gradient9000</strong>. Still nothing? Check the folder is called <code>Gradient9000</code> and sits directly inside <code>python/plugins/</code>, not inside another folder.</div></details>
+</ul></section><p class="group" id="faq">FAQ &amp; help</p><section id="s8"><h2>FAQ and troubleshooting</h2><details><summary>I don't see the buttons.</summary><div>Open the <strong>Python</strong> menu and tick <strong>Gradient9000</strong>. Still nothing? Check the folder is called <code>Gradient9000</code> and sits directly inside <code>python/plugins/</code>, not inside another folder.</div></details>
 <details><summary>The light result looks flat.</summary><div>Your texture set needs baked mesh maps. Bake them (Texture Set Settings &gt; Bake Mesh Maps) and drag again.</div></details>
 <details><summary>My mask gradient won't take colours.</summary><div>Masks are always black to white. For colours, select the layer itself (not its mask) before dragging.</div></details>
 <details><summary>Can a teammate without the plugin open my file?</summary><div>Yes. Gradient9000 only uses Painter's own layers, generators and filters. Nothing extra is saved in the file. They see the same result and can keep working.</div></details>
 <details><summary>Does it slow Painter down?</summary><div>No. When the tools are off, nothing runs.</div></details>
-<details><summary>Which Painter versions?</summary><div>Tested on Substance 3D Painter 12.2 on Windows. macOS is not tested yet.</div></details></section><section id="faq-9"><h2>Support</h2><p>Something acting weird? Send me a message through Gumroad and I'll help. For a bug, please attach Painter's log file:</p>
+<details><summary>Which Painter versions?</summary><div>Tested on Substance 3D Painter 12.2 on Windows. macOS is not tested yet.</div></details></section><section id="s9"><h2>Support</h2><p>Something acting weird? Send me a message through Gumroad and I'll help. For a bug, please attach Painter's log file:</p>
 <p><code>%LOCALAPPDATA%\Adobe\Adobe Substance 3D Painter\log.txt</code></p>
 <p>Happy dragging. 🟧</p>
-<p><em>Adobe and Substance 3D Painter are trademarks of Adobe Inc. Gradient9000 is an independent plugin, not made by or affiliated with Adobe.</em></p></section></div></div></main><footer class="foot">Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer><script>(function(){var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));if(!tabs.length)return;
-document.documentElement.classList.add('js');
-function show(k,scroll){var found=false;tabs.forEach(function(t){var on=t.dataset.tab===k;if(on)found=true;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
-if(!found)return false;document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==k;});
-if(scroll){var bar=document.querySelector('.tabs');window.scrollTo({top:bar.offsetTop-4,behavior:'smooth'});}return true;}
-function fromHash(scroll){var h=location.hash.slice(1);if(!h){show(tabs[0].dataset.tab);return;}var k=h.split('-')[0];
-if(show(k,false)){var el=document.getElementById(h);if(el&&el!==document.getElementById('p-'+k))setTimeout(function(){el.scrollIntoView();},0);else if(scroll)show(k,true);}else show(tabs[0].dataset.tab);}
-tabs.forEach(function(t,i){t.addEventListener('click',function(){history.replaceState(null,'','#'+t.dataset.tab);show(t.dataset.tab,true);});
-t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click();});});
-document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){history.replaceState(null,'','#'+b.dataset.goto);show(b.dataset.goto,true);});});
-window.addEventListener('hashchange',function(){fromHash(true);});fromHash(false);})();
+<p><em>Adobe and Substance 3D Painter are trademarks of Adobe Inc. Gradient9000 is an independent plugin, not made by or affiliated with Adobe.</em></p></section></div></div></main><footer class="foot">Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer><script>(function(){var links=[].slice.call(document.querySelectorAll('.toc a'));if(!links.length||!('IntersectionObserver' in window))return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on');});var a=map[e.target.id];if(a)a.classList.add('on');}});},{rootMargin:'-80px 0px -70% 0px'});
+document.querySelectorAll('section[id]').forEach(function(s){obs.observe(s);});})();
 </script></body></html>

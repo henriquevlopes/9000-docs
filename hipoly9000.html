@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HiPoly9000 manual</title><meta name="description" content="Blockout in, bake-ready high-poly out. One button: CHONK IT."><style>:root{--bg:#f4f1ea;--ink:#1d1b18;--mut:#6b655c;--acc:#ff6a13;--acc-ink:#111;--card:#fffdf8;--line:#d9d2c5;--code:#ece6da;--tip:#fff3e8;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root{--bg:#15130f;--ink:#ece6da;--mut:#a39b8d;--card:#1f1c16;--line:#3a352b;--code:#2a261e;--tip:#2a1d12}}
-*{box-sizing:border-box}html{font-size:17px;scroll-padding-top:120px}
+*{box-sizing:border-box}html{font-size:17px;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--acc)}
 .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px solid var(--ink);padding:10px 20px;display:flex;align-items:center;gap:18px;overflow-x:auto;white-space:nowrap}
@@ -17,19 +17,11 @@ h1{font:700 2.6rem/1.05 var(--mono);letter-spacing:-.02em;margin:.15em 0 .2em}
 .buy{display:inline-block;padding:.45em .95em;border:2px solid var(--ink);background:var(--acc);color:var(--acc-ink);font:700 .85rem var(--mono);text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
 .buy:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
 .intro{max-width:680px;margin-top:14px}.intro p{margin:.4em 0}
-.tabs{position:sticky;top:50px;z-index:10;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:4px;padding:10px 20px 0;overflow-x:auto}
-.tabs button{font:700 .85rem var(--mono);color:var(--mut);background:none;border:2px solid transparent;border-bottom:none;padding:9px 16px 8px;cursor:pointer;white-space:nowrap;border-radius:4px 4px 0 0;margin-bottom:-2px}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected=true]{color:var(--ink);background:var(--card);border-color:var(--ink);border-bottom:2px solid var(--card)}
-.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-html:not(.js) .tabs{display:none}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
-.panel{display:grid;grid-template-columns:200px minmax(0,1fr);gap:44px}
-.panel:has(> .content:only-child){grid-template-columns:minmax(0,1fr)}
-.panel[hidden]{display:none}
-.toc{position:sticky;top:130px;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:.88rem;border-left:2px solid var(--line);padding-left:14px}
-.toc b{font:600 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
-.toc a{color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--acc)}
+html:not(.js) .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:44px}
+.toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow-y:auto;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:.88rem;border-left:2px solid var(--line);padding-left:14px}
+.toc b{font:600 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:14px 0 4px}.toc b:first-child{margin-top:0}
+.toc a{color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover,.toc a.on{color:var(--acc)}.toc a.on{font-weight:600}
 .content{max-width:720px;min-width:0}
 section{margin-bottom:2.4em}
 h2{font:700 1.35rem/1.25 var(--mono);margin:0 0 .6em;display:flex;align-items:center;gap:10px}
@@ -58,21 +50,21 @@ details summary::after{content:"+";position:absolute;right:14px;top:8px;font:700
 details[open] summary::after{content:"−"}
 details[open] summary{border-bottom:1px solid var(--line)}
 details>div{padding:4px 14px 10px}
-.next{display:inline-block;margin-top:8px;font:700 .85rem var(--mono);padding:.6em 1em;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
-.next:hover{background:var(--acc);color:var(--acc-ink)}
 .cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:2px solid var(--ink);padding:18px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
 .card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--acc)}
 .card b{font:700 1.15rem var(--mono)}.card span:last-child{color:var(--mut);font-size:.92rem}
 .foot{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:.8rem}
-@media (max-width:800px){.panel{grid-template-columns:minmax(0,1fr)!important;gap:10px}.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 14px;border-left:none;padding:0 0 10px;border-bottom:1px solid var(--line)}.toc b{width:100%;margin:0}
-h1{font-size:2rem}.defs{grid-template-columns:1fr}.defs .dd{border-top:none;padding-top:0}.defs .dt:not(:first-child){border-top:1px solid var(--line)}.tabs{top:46px}}
+@media (max-width:800px){.layout{grid-template-columns:minmax(0,1fr);gap:10px}.toc{max-height:none;position:static;flex-direction:row;flex-wrap:wrap;gap:6px 14px;border-left:none;padding:0 0 10px;border-bottom:1px solid var(--line)}.toc b{width:100%;margin:6px 0 0}
+h1{font-size:2rem}.defs{grid-template-columns:1fr}.defs .dd{border-top:none;padding-top:0}.defs .dt:not(:first-child){border-top:1px solid var(--line)}}
 .defs .dd::first-letter{text-transform:uppercase}
 .intro img{max-width:520px;width:100%}
+.group{font:600 .75rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);border-bottom:2px solid var(--ink);padding-bottom:6px;margin:0 0 22px}
+.group:not(:first-child){margin-top:3em}
 </style></head>
 <body><header class="top"><a class="logo" href="./">9000<b>//</b>DOCS</a><nav class="nav"><a href="./">Home</a><a href="gradient9000.html">Gradient9000</a><a href="hipoly9000.html" aria-current=page>HiPoly9000</a><a href="copypaste9000.html">Copy Paste 9000</a><a href="viewslammer9000.html">View Slammer 9000</a><a href="https://henriquevlopes.github.io/polygon-crusher-9000-docs/">Polygon Crusher 9000</a><a href="https://henriquevlopes.github.io/tools9000-docs/">Tools9000</a></nav></header>
 <div class="hero"><div class="hero-in"><p class="app">3ds Max · Maya</p><h1>HiPoly9000</h1><p class="lead">Blockout in, bake-ready high-poly out. One button: CHONK IT.</p>
-<div class="meta"><span class="ver">3ds Max 1.5 (Max 2024–2027) · Maya 1.4 (Maya 2026, Windows)</span><a class="buy" href="https://hlopes9000.gumroad.com/l/hipoly9000">Get it on Gumroad →</a></div><div class="intro"><p>Greetings, operator. HiPoly9000 turns a blockout, a Boolean mess or a kitbash into one clean, dense, smooth high-poly surface. Ready to bake. One button: <strong>CHONK IT</strong>. No sculpting pass, no round-trip to another app.</p></div></div></div><div class="tabs" role="tablist"><button role="tab" id="t-max" aria-controls="p-max" data-tab="max">3ds Max</button><button role="tab" id="t-maya" aria-controls="p-maya" data-tab="maya">Maya</button><button role="tab" id="t-faq" aria-controls="p-faq" data-tab="faq">FAQ &amp; help</button></div><main class="wrap"><div class="panel" role="tabpanel" id="p-max" aria-labelledby="t-max" data-panel="max"><nav class=toc><b>On this tab</b><a href="#max-1">Install (about 30 seconds)</a><a href="#max-2">Quick start</a><a href="#max-3">The settings</a><a href="#max-4">Sharp Details: soft body, crisp cuts</a><a href="#max-5">HiPoly Manager 9000</a></nav><div class="content"><section id="max-1"><h2>Install (about 30 seconds)</h2><ol class="steps">
+<div class="meta"><span class="ver">3ds Max 1.5 (Max 2024–2027) · Maya 1.4 (Maya 2026, Windows)</span><a class="buy" href="https://hlopes9000.gumroad.com/l/hipoly9000">Get it on Gumroad →</a></div><div class="intro"><p>Greetings, operator. HiPoly9000 turns a blockout, a Boolean mess or a kitbash into one clean, dense, smooth high-poly surface. Ready to bake. One button: <strong>CHONK IT</strong>. No sculpting pass, no round-trip to another app.</p></div></div></div><main class="wrap"><div class="layout"><nav class="toc" aria-label="Sections"><b>3ds Max</b><a href="#s1">Install (about 30 seconds)</a><a href="#s2">Quick start</a><a href="#s3">The settings</a><a href="#s4">Sharp Details: soft body, crisp cuts</a><a href="#s5">HiPoly Manager 9000</a><b>Maya</b><a href="#s6">Install (about 10 seconds)</a><a href="#s7">Quick start</a><a href="#s8">The settings</a><a href="#s9">Sharp Details in Maya</a><b>FAQ &amp; help</b><a href="#s10">FAQ and troubleshooting</a><a href="#s11">Support</a></nav><div class="content"><p class="group" id="max">3ds Max</p><section id="s1"><h2>Install (about 30 seconds)</h2><ol class="steps">
 <li>Close 3ds Max completely.</li>
 <li>Unzip the download anywhere.</li>
 <li>Double-click <strong>install.bat</strong>.</li>
@@ -80,13 +72,13 @@ h1{font-size:2rem}.defs{grid-template-columns:1fr}.defs .dd{border-top:none;padd
 <li>Start Max. <strong>HiPoly9000</strong> is in the Modifier List under <strong>9000 Toolkit</strong>.</li>
 </ol>
 <p>No admin rights needed. To uninstall, run install.bat again and pick <strong>[U] Uninstall</strong>.</p>
-<div class="tip"><p><strong>Windows blocked the files?</strong> Right-click install.ps1 &gt; Properties &gt; tick <strong>Unblock</strong> &gt; OK. Same for install.bat if needed.</p></div></section><section id="max-2"><h2>Quick start</h2><ol class="steps">
+<div class="tip"><p><strong>Windows blocked the files?</strong> Right-click install.ps1 &gt; Properties &gt; tick <strong>Unblock</strong> &gt; OK. Same for install.bat if needed.</p></div></section><section id="s2"><h2>Quick start</h2><ol class="steps">
 <li>Select a mesh.</li>
 <li>Add the <strong>HiPoly9000</strong> modifier.</li>
 <li>Set <strong>Resolution</strong>: smaller = more detail, more polygons. A grid shows the size while you adjust it.</li>
 <li>Press <strong>CHONK IT</strong>.</li>
 </ol>
-<p>That's it. Tweak a setting and press CHONK IT again: if nothing big changed, it reuses the last build, so small tweaks are fast.</p></section><section id="max-3"><h2>The settings</h2><div class="defs"><div class="dt">Resolution</div><div class="dd">the one dial for detail. Smaller = finer, heavier, slower.</div><div class="dt">Smoothing</div><div class="dd">how many smoothing passes. More = rounder.</div><div class="dt">Auto Update</div><div class="dd">rebuilds when you change a setting. Never on its own.</div><div class="dt">Weld Parts</div><div class="dd">melts separate pieces into one watertight surface. Off (the default) keeps them apart and builds faster.</div><div class="dt">Sharps<span>(Off / Booleans / Materials)</span></div><div class="dd">what stays crisp. See section 4.</div><div class="dt">Decimate</div><div class="dd">tick it and set the percent of triangles to keep. A much lighter mesh that looks the same, in a fraction of ProOptimizer's time. Changing only the percent updates almost instantly.</div><div class="dt">Fix Scale</div><div class="dd">appears when the object is scaled unevenly or mirrored. One click moves the scale into an XForm, so the result isn't stretched. Undo works.</div><div class="dt">Save in Scene</div><div class="dd">keeps the built result in the file for an instant reopen. Off by default, so scenes stay small.</div><div class="dt">Advanced</div><div class="dd">Smoothing Style (Soft / Fast / Laplacian), Radius (how far each pass reaches) and Thickness (grow or shrink the whole result).</div></div></section><section id="max-4"><h2>Sharp Details: soft body, crisp cuts</h2><p><strong>With Booleans</strong></p>
+<p>That's it. Tweak a setting and press CHONK IT again: if nothing big changed, it reuses the last build, so small tweaks are fast.</p></section><section id="s3"><h2>The settings</h2><div class="defs"><div class="dt">Resolution</div><div class="dd">the one dial for detail. Smaller = finer, heavier, slower.</div><div class="dt">Smoothing</div><div class="dd">how many smoothing passes. More = rounder.</div><div class="dt">Auto Update</div><div class="dd">rebuilds when you change a setting. Never on its own.</div><div class="dt">Weld Parts</div><div class="dd">melts separate pieces into one watertight surface. Off (the default) keeps them apart and builds faster.</div><div class="dt">Sharps<span>(Off / Booleans / Materials)</span></div><div class="dd">what stays crisp. See section 4.</div><div class="dt">Decimate</div><div class="dd">tick it and set the percent of triangles to keep. A much lighter mesh that looks the same, in a fraction of ProOptimizer's time. Changing only the percent updates almost instantly.</div><div class="dt">Fix Scale</div><div class="dd">appears when the object is scaled unevenly or mirrored. One click moves the scale into an XForm, so the result isn't stretched. Undo works.</div><div class="dt">Save in Scene</div><div class="dd">keeps the built result in the file for an instant reopen. Off by default, so scenes stay small.</div><div class="dt">Advanced</div><div class="dd">Smoothing Style (Soft / Fast / Laplacian), Radius (how far each pass reaches) and Thickness (grow or shrink the whole result).</div></div></section><section id="s4"><h2>Sharp Details: soft body, crisp cuts</h2><p><strong>With Booleans</strong></p>
 <ol class="steps">
 <li>Stack it like this: <strong>HiPoly9000 &gt; Boolean &gt; HiPoly9000</strong>.</li>
 <li>In the top HiPoly9000, set <strong>Sharps</strong> to <strong>Booleans</strong>.</li>
@@ -95,26 +87,26 @@ h1{font-size:2rem}.defs{grid-template-columns:1fr}.defs .dd{border-top:none;padd
 <p>Move a cutter, rebuild, and the sharp edge follows.</p>
 <p><strong>With Materials (no Boolean needed)</strong>
 Give each side of an edge its own material and set <strong>Sharps</strong> to <strong>Materials</strong>. Every corner where two materials meet stays crisp.</p>
-<p>In the Sharp Details rollout: <strong>Resolution</strong> (smaller = crisper), <strong>Smoothing</strong> (Off to Max), and <strong>Reach</strong> and <strong>Blend</strong> for how the cuts meet the body, with a live preview while you drag.</p></section><section id="max-5"><h2>HiPoly Manager 9000</h2><p>Click <strong>Manager</strong> at the bottom of the modifier. You see every HiPoly9000 object in one list, and can <strong>Build</strong>, <strong>Bake</strong>, <strong>Restore</strong>, set <strong>Auto Update</strong>, <strong>Decimate</strong> and <strong>Resolution</strong> for many objects at once.</p>
-<div class="tip"><p><strong>Bonus: clean OBJ bakes.</strong> Max writes the smooth normals of rotated objects the wrong way in OBJ files. With HiPoly9000 installed, they're fixed in the file right after export. No Reset XForm, keep your modifiers.</p></div></section><button class="next" data-goto="maya">Next: Maya →</button></div></div><div class="panel" role="tabpanel" id="p-maya" aria-labelledby="t-maya" data-panel="maya"><nav class=toc><b>On this tab</b><a href="#maya-6">Install (about 10 seconds)</a><a href="#maya-7">Quick start</a><a href="#maya-8">The settings</a><a href="#maya-9">Sharp Details in Maya</a></nav><div class="content"><section id="maya-6"><h2>Install (about 10 seconds)</h2><ol class="steps">
+<p>In the Sharp Details rollout: <strong>Resolution</strong> (smaller = crisper), <strong>Smoothing</strong> (Off to Max), and <strong>Reach</strong> and <strong>Blend</strong> for how the cuts meet the body, with a live preview while you drag.</p></section><section id="s5"><h2>HiPoly Manager 9000</h2><p>Click <strong>Manager</strong> at the bottom of the modifier. You see every HiPoly9000 object in one list, and can <strong>Build</strong>, <strong>Bake</strong>, <strong>Restore</strong>, set <strong>Auto Update</strong>, <strong>Decimate</strong> and <strong>Resolution</strong> for many objects at once.</p>
+<div class="tip"><p><strong>Bonus: clean OBJ bakes.</strong> Max writes the smooth normals of rotated objects the wrong way in OBJ files. With HiPoly9000 installed, they're fixed in the file right after export. No Reset XForm, keep your modifiers.</p></div></section><p class="group" id="maya">Maya</p><section id="s6"><h2>Install (about 10 seconds)</h2><ol class="steps">
 <li>Unzip and start Maya 2026.</li>
 <li>Drag <strong>drag_into_maya.py</strong> into the viewport.</li>
 <li>A <strong>HiPoly9000</strong> shelf tab appears. No restart.</li>
 </ol>
 <p>To update or uninstall, drag the same file in again and choose <strong>Update</strong> or <strong>Uninstall</strong>.</p>
-<div class="tip"><p><strong>No shelf tab?</strong> Windows &gt; Settings/Preferences &gt; Plug-in Manager, tick <strong>Loaded</strong> and <strong>Auto load</strong> next to HiPoly9000.mll.</p></div></section><section id="maya-7"><h2>Quick start</h2><ol class="steps">
+<div class="tip"><p><strong>No shelf tab?</strong> Windows &gt; Settings/Preferences &gt; Plug-in Manager, tick <strong>Loaded</strong> and <strong>Auto load</strong> next to HiPoly9000.mll.</p></div></section><section id="s7"><h2>Quick start</h2><ol class="steps">
 <li>Select your mesh.</li>
 <li>Click the button on the <strong>HiPoly9000</strong> shelf. The HiPoly9000 window opens.</li>
 <li>Click <strong>CHONK IT</strong>.</li>
 </ol>
 <p>The original stays hidden underneath. HiPoly sits in the construction history, so you can keep editing the blockout and the high-poly follows.</p>
-<p>The line at the top of the window tells you where you are: green <strong>HiPoly is on…</strong>, grey <strong>No HiPoly on… yet</strong>, or <strong>Baked</strong>. Hover over any setting for a longer explanation.</p></section><section id="maya-8"><h2>The settings</h2><p><strong>Remesh</strong></p>
+<p>The line at the top of the window tells you where you are: green <strong>HiPoly is on…</strong>, grey <strong>No HiPoly on… yet</strong>, or <strong>Baked</strong>. Hover over any setting for a longer explanation.</p></section><section id="s8"><h2>The settings</h2><p><strong>Remesh</strong></p>
 <div class="defs"><div class="dt">Detail size</div><div class="dd">the smallest detail kept. Smaller = more detail, more triangles. <strong>Auto</strong> picks a size from the object.</div><div class="dt">Smoothness</div><div class="dd">how round the surface gets. 0 stays blocky.</div><div class="dt">Smooth type</div><div class="dd">Gaussian (soft) or Mean (firmer).</div></div>
 <p><strong>Reduce</strong></p>
 <div class="defs"><div class="dt">Reduce to %</div><div class="dd">100 keeps everything, 50 keeps about half. Flat areas lose triangles first.</div><div class="dt">Smooth normals</div><div class="dd">soft shading on the result. Switch off on huge meshes for speed.</div></div>
 <p><strong>Buttons</strong></p>
 <div class="defs"><div class="dt">Bake</div><div class="dd">the result becomes the object's own mesh. A hidden backup of the original goes into <strong>HiPoly9000_backups</strong>.</div><div class="dt">Revert Bake</div><div class="dd">brings the original back from that backup. Tick <strong>Re-apply settings</strong> to get HiPoly back too.</div><div class="dt">Remove</div><div class="dd">takes HiPoly off. The mesh looks exactly as before.</div></div>
-<p>The same settings are in the Attribute Editor (Ctrl+A) and the Channel Box.</p></section><section id="maya-9"><h2>Sharp Details in Maya</h2><p><strong>With Booleans</strong></p>
+<p>The same settings are in the Attribute Editor (Ctrl+A) and the Channel Box.</p></section><section id="s9"><h2>Sharp Details in Maya</h2><p><strong>With Booleans</strong></p>
 <ol class="steps">
 <li>Select two overlapping meshes and use <strong>Mesh &gt; Booleans &gt; Difference</strong> (Union and Intersection work too).</li>
 <li><strong>Don't delete history</strong> after the Boolean. HiPoly reads it.</li>
@@ -124,23 +116,16 @@ Give each side of an edge its own material and set <strong>Sharps</strong> to <s
 <p>Move a cutter in the Outliner and the cut and the remesh update.</p>
 <p><strong>With Material Borders</strong>
 Assign a different material to the faces on each side of an edge, <em>before</em> CHONK IT. Then set <strong>Crisp edges</strong> to <strong>Material Borders</strong>.</p>
-<p><strong>Detail</strong>, <strong>Reach</strong>, <strong>Smoothing</strong> and <strong>Blend</strong> tune the cuts in both modes.</p></section><button class="next" data-goto="faq">Next: FAQ &amp; help →</button></div></div><div class="panel" role="tabpanel" id="p-faq" aria-labelledby="t-faq" data-panel="faq"><nav class=toc><b>On this tab</b><a href="#faq-10">FAQ and troubleshooting</a><a href="#faq-11">Support</a></nav><div class="content"><section id="faq-10"><h2>FAQ and troubleshooting</h2><details><summary>Does it keep my UVs or material IDs?</summary><div>No. The surface is rebuilt from scratch, so the high-poly has no UVs. For baking you only need UVs on the low-poly. (Maya keeps your shading groups.)</div></details>
+<p><strong>Detail</strong>, <strong>Reach</strong>, <strong>Smoothing</strong> and <strong>Blend</strong> tune the cuts in both modes.</p></section><p class="group" id="faq">FAQ &amp; help</p><section id="s10"><h2>FAQ and troubleshooting</h2><details><summary>Does it keep my UVs or material IDs?</summary><div>No. The surface is rebuilt from scratch, so the high-poly has no UVs. For baking you only need UVs on the low-poly. (Maya keeps your shading groups.)</div></details>
 <details><summary>Is it a retopology tool?</summary><div>No. It makes a dense mesh for baking, printing and high-poly export, not clean quads for rigging.</div></details>
 <details><summary>A build is taking forever.</summary><div>Press <kbd>Esc</kbd>. The previous result stays. Use a bigger Resolution / Detail size and build again.</div></details>
 <details><summary>Max: the modifier isn't in the list.</summary><div>Run install.bat again, check it shows <strong>[x] INSTALLED</strong> for your Max version, and that you started that same version.</div></details>
 <details><summary>Max: "Install failed / Access denied".</summary><div>Close every 3ds Max window first. Windows locks the plugin while Max runs.</div></details>
 <details><summary>Maya: "No Boolean in this object's history".</summary><div>The history was deleted after the Boolean. Undo back, or make the Boolean again.</div></details>
-<details><summary>Maya 2024 or 2025?</summary><div>Not supported yet. Maya 2026 only, for now.</div></details></section><section id="faq-11"><h2>Support</h2><p>Something acting weird? Message me through Gumroad and I'll sort it out. Please include your Max or Maya version. For Max, the log helps a lot:</p>
+<details><summary>Maya 2024 or 2025?</summary><div>Not supported yet. Maya 2026 only, for now.</div></details></section><section id="s11"><h2>Support</h2><p>Something acting weird? Message me through Gumroad and I'll sort it out. Please include your Max or Maya version. For Max, the log helps a lot:</p>
 <p><code>%LOCALAPPDATA%\Autodesk\3dsMax\&lt;version&gt; - 64bit\ENU\Network\Max.log</code> (search for "HiPoly9000")</p>
-<p>Now go CHONK something. 🟧</p></section></div></div></main><footer class="foot">Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer><script>(function(){var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));if(!tabs.length)return;
-document.documentElement.classList.add('js');
-function show(k,scroll){var found=false;tabs.forEach(function(t){var on=t.dataset.tab===k;if(on)found=true;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
-if(!found)return false;document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==k;});
-if(scroll){var bar=document.querySelector('.tabs');window.scrollTo({top:bar.offsetTop-4,behavior:'smooth'});}return true;}
-function fromHash(scroll){var h=location.hash.slice(1);if(!h){show(tabs[0].dataset.tab);return;}var k=h.split('-')[0];
-if(show(k,false)){var el=document.getElementById(h);if(el&&el!==document.getElementById('p-'+k))setTimeout(function(){el.scrollIntoView();},0);else if(scroll)show(k,true);}else show(tabs[0].dataset.tab);}
-tabs.forEach(function(t,i){t.addEventListener('click',function(){history.replaceState(null,'','#'+t.dataset.tab);show(t.dataset.tab,true);});
-t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click();});});
-document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){history.replaceState(null,'','#'+b.dataset.goto);show(b.dataset.goto,true);});});
-window.addEventListener('hashchange',function(){fromHash(true);});fromHash(false);})();
+<p>Now go CHONK something. 🟧</p></section></div></div></main><footer class="foot">Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer><script>(function(){var links=[].slice.call(document.querySelectorAll('.toc a'));if(!links.length||!('IntersectionObserver' in window))return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on');});var a=map[e.target.id];if(a)a.classList.add('on');}});},{rootMargin:'-80px 0px -70% 0px'});
+document.querySelectorAll('section[id]').forEach(function(s){obs.observe(s);});})();
 </script></body></html>
