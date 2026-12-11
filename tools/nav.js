@@ -12,3 +12,5 @@ q.addEventListener('input',run);q.addEventListener('focus',run);
 q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';r.hidden=true;q.blur();}if(e.key==='Enter'){var a=r.querySelector('a');if(a)location.href=a.href;}});
 document.addEventListener('click',function(e){if(!e.target.closest('.search'))r.hidden=true;});
 document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+
+(function(){var b=document.querySelector('.theme');if(!b)return;b.addEventListener('click',function(){var r=document.documentElement,cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('t9-theme',n)}catch(e){}});})();
