@@ -1,124 +1,118 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Copy Paste 9000 — User Manual</title><meta name="description" content="Clipboard between 3ds Max, Maya and Blender"><style>
-:root{--bg:#f4f1ea;--ink:#1d1b18;--mut:#6b655c;--acc:#ff6a13;--card:#fffdf8;--line:#d9d2c5;--code:#ece6da}
-@media (prefers-color-scheme:dark){:root{--bg:#16140f;--ink:#ece6da;--mut:#a39b8d;--card:#1f1c16;--line:#3a352b;--code:#2a261e}}
-*{box-sizing:border-box}html{font-size:17px}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+<title>Copy Paste 9000 manual</title><meta name="description" content="Copy in one app, paste in another. Nothing lost on the way."><style>:root{--bg:#f4f1ea;--ink:#1d1b18;--mut:#6b655c;--acc:#ff6a13;--acc-ink:#111;--card:#fffdf8;--line:#d9d2c5;--code:#ece6da;--tip:#fff3e8;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#15130f;--ink:#ece6da;--mut:#a39b8d;--card:#1f1c16;--line:#3a352b;--code:#2a261e;--tip:#2a1d12}}
+*{box-sizing:border-box}html{font-size:17px;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--acc)}
-header{border-bottom:3px solid var(--ink);padding:14px 20px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-header .logo{font:700 1.1rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--ink);text-decoration:none}
-header .logo b{color:var(--acc)}
-header nav a{font:.85rem ui-monospace,Menlo,Consolas,monospace;color:var(--mut);margin-right:12px;text-decoration:none}
-header nav a:hover,header nav a.on{color:var(--acc)}
-main{max-width:780px;margin:0 auto;padding:28px 20px 80px}
-h1{font:700 2.2rem/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.01em;margin:.3em 0 .2em}
-h2{font:700 1.3rem/1.2 ui-monospace,Menlo,Consolas,monospace;margin:2em 0 .5em;padding-top:.6em;border-top:1px dashed var(--line)}
-h3{font-size:1.05rem;margin:1.4em 0 .3em}
-hr{display:none}
-code{font:.85em ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:3px;word-break:break-all}
-img{max-width:100%;border:2px solid var(--ink);border-radius:4px;display:block;margin:1em 0}
-li{margin:.25em 0}
-.buy{display:inline-block;margin:.4em 0 1em;padding:.5em 1em;border:2px solid var(--ink);background:var(--acc);color:#111;font:700 .9rem ui-monospace,Menlo,Consolas,monospace;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
-.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:1.5em}
-.card{display:block;background:var(--card);border:2px solid var(--ink);padding:16px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px solid var(--ink);padding:10px 20px;display:flex;align-items:center;gap:18px;overflow-x:auto;white-space:nowrap}
+.logo{font:700 1.05rem/1 var(--mono);letter-spacing:.08em;color:var(--ink);text-decoration:none}.logo b{color:var(--acc)}
+.nav a{font:.8rem var(--mono);color:var(--mut);margin-right:14px;text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--acc)}
+.hero{border-bottom:1px solid var(--line);background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.025) 3px 4px)}
+.hero-in{max-width:1080px;margin:0 auto;padding:34px 20px 26px}
+.app{font:600 .75rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0}
+h1{font:700 2.6rem/1.05 var(--mono);letter-spacing:-.02em;margin:.15em 0 .2em}
+.lead{font-size:1.15rem;color:var(--mut);margin:0 0 16px;max-width:640px}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ver{font:.78rem var(--mono);color:var(--mut);border:1px solid var(--line);padding:4px 8px;border-radius:3px}
+.buy{display:inline-block;padding:.45em .95em;border:2px solid var(--ink);background:var(--acc);color:var(--acc-ink);font:700 .85rem var(--mono);text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.buy:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.intro{max-width:680px;margin-top:14px}.intro p{margin:.4em 0}
+.tabs{position:sticky;top:50px;z-index:10;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:4px;padding:10px 20px 0;overflow-x:auto}
+.tabs button{font:700 .85rem var(--mono);color:var(--mut);background:none;border:2px solid transparent;border-bottom:none;padding:9px 16px 8px;cursor:pointer;white-space:nowrap;border-radius:4px 4px 0 0;margin-bottom:-2px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);background:var(--card);border-color:var(--ink);border-bottom:2px solid var(--card)}
+.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+html:not(.js) .tabs{display:none}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+.panel{display:grid;grid-template-columns:200px minmax(0,1fr);gap:44px}
+.panel:has(> .content:only-child){grid-template-columns:minmax(0,1fr)}
+.panel[hidden]{display:none}
+.toc{position:sticky;top:130px;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:.88rem;border-left:2px solid var(--line);padding-left:14px}
+.toc b{font:600 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.toc a{color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--acc)}
+.content{max-width:720px;min-width:0}
+section{margin-bottom:2.4em}
+h2{font:700 1.35rem/1.25 var(--mono);margin:0 0 .6em;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:10px;background:var(--acc);flex:none}
+h3{font-size:1.02rem;margin:1.5em 0 .5em}
+p{margin:.6em 0}
+code{font:.84em var(--mono);background:var(--code);padding:.12em .4em;border-radius:3px;overflow-wrap:anywhere}
+kbd{font:600 .78em var(--mono);background:var(--card);border:1px solid var(--ink);border-bottom-width:3px;border-radius:4px;padding:.05em .45em;white-space:nowrap}
+img{max-width:100%;height:auto;border:2px solid var(--ink);border-radius:4px;display:block;margin:1.2em 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:1em 0}
+ol.steps>li{counter-increment:s;position:relative;padding:.35em 0 .35em 2.6em;margin:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:.35em;width:1.8em;height:1.8em;border:2px solid var(--ink);background:var(--card);border-radius:50%;font:700 .8rem/1.55 var(--mono);text-align:center}
+ol.steps>li ul{margin:.3em 0;padding-left:1.1em}
+ul{padding-left:1.3em}li{margin:.3em 0}
+.defs{display:grid;grid-template-columns:minmax(140px,max-content) 1fr;border:2px solid var(--ink);border-radius:4px;background:var(--card);margin:1em 0;overflow:hidden}
+.defs .dt,.defs .dd{padding:10px 14px;border-top:1px solid var(--line)}
+.defs .dt:nth-child(1),.defs .dd:nth-child(2){border-top:none}
+.defs .dt{font:700 .86rem/1.5 var(--mono);background:var(--code)}
+.defs .dt span{display:block;font-weight:400;color:var(--mut);font-size:.78rem}
+.tip{border:2px solid var(--acc);background:var(--tip);border-radius:4px;padding:2px 14px;margin:1em 0}
+.tip p{margin:.6em 0}
+details{border:2px solid var(--ink);border-radius:4px;background:var(--card);margin:.6em 0}
+details summary{cursor:pointer;font-weight:700;padding:11px 40px 11px 14px;list-style:none;position:relative}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";position:absolute;right:14px;top:8px;font:700 1.2rem var(--mono);color:var(--acc)}
+details[open] summary::after{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 14px 10px}
+.next{display:inline-block;margin-top:8px;font:700 .85rem var(--mono);padding:.6em 1em;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.next:hover{background:var(--acc);color:var(--acc-ink)}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:2px solid var(--ink);padding:18px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
 .card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--acc)}
-.card b{display:block;font:700 1.05rem ui-monospace,Menlo,Consolas,monospace;margin-bottom:4px}
-.card span{color:var(--mut);font-size:.9rem}
-footer{max-width:780px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:.8rem}
+.card b{font:700 1.15rem var(--mono)}.card span:last-child{color:var(--mut);font-size:.92rem}
+.foot{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:.8rem}
+@media (max-width:800px){.panel{grid-template-columns:minmax(0,1fr)!important;gap:10px}.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 14px;border-left:none;padding:0 0 10px;border-bottom:1px solid var(--line)}.toc b{width:100%;margin:0}
+h1{font-size:2rem}.defs{grid-template-columns:1fr}.defs .dd{border-top:none;padding-top:0}.defs .dt:not(:first-child){border-top:1px solid var(--line)}.tabs{top:46px}}
+.defs .dd::first-letter{text-transform:uppercase}
+.intro img{max-width:520px;width:100%}
 </style></head>
-<body><header><a class="logo" href="./">9000<b>//</b>DOCS</a><nav><a href="./">Home</a><a href="gradient9000.html">Gradient9000</a><a href="hipoly9000.html">HiPoly9000</a><a href="copypaste9000.html" class=on>Copy Paste 9000</a><a href="viewslammer9000.html">View Slammer 9000</a><a href="https://henriquevlopes.github.io/polygon-crusher-9000-docs/">Polygon Crusher 9000</a><a href="https://henriquevlopes.github.io/tools9000-docs/">Tools9000</a></nav></header>
-<main><h1>Copy Paste 9000</h1>
-<a class="buy" href="https://hlopes9000.gumroad.com/l/ghswd">Get it on Gumroad →</a>
-<p><em>Version 2.0.13 · 3ds Max 2024+ · Maya 2022+ · Blender 4.2+</em></p>
-<p>Hello, operator. Copy Paste 9000 is a clipboard between 3ds Max, Maya and Blender. Select, <strong>Copy</strong>, switch app, <strong>Paste</strong>. Shape, hard edges, live subdivision, UVs, materials and names arrive as you built them. No FBX export dialogs, no smoothing group clean-up.</p>
-<p>Works in every direction: Max ↔ Maya ↔ Blender, and Max to Max too.</p>
-<hr />
-<h2>1. Install (one script, all apps)</h2>
-<ol>
+<body><header class="top"><a class="logo" href="./">9000<b>//</b>DOCS</a><nav class="nav"><a href="./">Home</a><a href="gradient9000.html">Gradient9000</a><a href="hipoly9000.html">HiPoly9000</a><a href="copypaste9000.html" aria-current=page>Copy Paste 9000</a><a href="viewslammer9000.html">View Slammer 9000</a><a href="https://henriquevlopes.github.io/polygon-crusher-9000-docs/">Polygon Crusher 9000</a><a href="https://henriquevlopes.github.io/tools9000-docs/">Tools9000</a></nav></header>
+<div class="hero"><div class="hero-in"><p class="app">3ds Max · Maya · Blender</p><h1>Copy Paste 9000</h1><p class="lead">Copy in one app, paste in another. Nothing lost on the way.</p>
+<div class="meta"><span class="ver">Version 2.0.13 · 3ds Max 2024+ · Maya 2022+ · Blender 4.2+</span><a class="buy" href="https://hlopes9000.gumroad.com/l/ghswd">Get it on Gumroad →</a></div><div class="intro"><p>Hello, operator. Copy Paste 9000 is a clipboard between 3ds Max, Maya and Blender. Select, <strong>Copy</strong>, switch app, <strong>Paste</strong>. Shape, hard edges, live subdivision, UVs, materials and names arrive as you built them. No FBX export dialogs, no smoothing group clean-up.</p>
+<p>Works in every direction: Max ↔ Maya ↔ Blender, and Max to Max too.</p></div></div></div><div class="tabs" role="tablist"><button role="tab" id="t-start" aria-controls="p-start" data-tab="start">Get started</button><button role="tab" id="t-settings" aria-controls="p-settings" data-tab="settings">Settings</button><button role="tab" id="t-faq" aria-controls="p-faq" data-tab="faq">Tips &amp; FAQ</button></div><main class="wrap"><div class="panel" role="tabpanel" id="p-start" aria-labelledby="t-start" data-panel="start"><nav class=toc><b>On this tab</b><a href="#start-1">Install (one script, all apps)</a><a href="#start-2">Quick start</a></nav><div class="content"><section id="start-1"><h2>Install (one script, all apps)</h2><ol class="steps">
 <li>Unzip the download.</li>
 <li>Right-click <strong>install.ps1</strong> &gt; <strong>Run with PowerShell</strong>. It finds every installed version of Max, Maya and Blender.</li>
 <li>Restart each app once.</li>
 </ol>
 <p>Then, per app:</p>
-<ul>
-<li><strong>3ds Max</strong>: go to <strong>Customize &gt; Customize User Interface</strong>, category <strong>9000 Toolkit</strong>. Drag <strong>CP9: Copy</strong>, <strong>CP9: Paste</strong> and <strong>CP9: Menu</strong> onto a toolbar, quad menu or hotkey.</li>
-<li><strong>Maya</strong>: a <strong>9000 Toolkit</strong> menu appears, with hotkeys <strong>Ctrl+Shift+C</strong> (copy) and <strong>Ctrl+Shift+V</strong> (paste).</li>
-<li><strong>Blender</strong>: Edit &gt; Preferences &gt; Add-ons, enable <strong>CopyPaste9000</strong>. It lives in the sidebar (N) under the <strong>CopyPaste9000</strong> tab.</li>
-</ul>
-<p>To uninstall: right-click <strong>uninstall.ps1</strong> &gt; <strong>Run with PowerShell</strong>.</p>
-<hr />
-<h2>2. Quick start</h2>
-<ol>
+<div class="defs"><div class="dt">3ds Max</div><div class="dd">go to <strong>Customize &gt; Customize User Interface</strong>, category <strong>9000 Toolkit</strong>. Drag <strong>CP9: Copy</strong>, <strong>CP9: Paste</strong> and <strong>CP9: Menu</strong> onto a toolbar, quad menu or hotkey.</div><div class="dt">Maya</div><div class="dd">a <strong>9000 Toolkit</strong> menu appears, with hotkeys <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (copy) and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> (paste).</div><div class="dt">Blender</div><div class="dd">Edit &gt; Preferences &gt; Add-ons, enable <strong>CopyPaste9000</strong>. It lives in the sidebar (N) under the <strong>CopyPaste9000</strong> tab.</div></div>
+<p>To uninstall: right-click <strong>uninstall.ps1</strong> &gt; <strong>Run with PowerShell</strong>.</p></section><section id="start-2"><h2>Quick start</h2><ol class="steps">
 <li>In app A, select your objects.</li>
 <li><strong>Copy</strong> (CP9: Copy / Ctrl+Shift+C / the Copy button).</li>
 <li>Switch to app B.</li>
 <li><strong>Paste</strong>.</li>
 </ol>
-<p>Paste has no options. It reads what you copied last and does the right thing.</p>
-<hr />
-<h2>3. The Settings panel</h2>
-<p>Open it with <strong>CP9: Menu</strong> (Max), the <strong>9000 Toolkit</strong> menu (Maya) or the <strong>N-panel</strong> (Blender). It can stay open while you work, and your choices travel with each copy.</p>
+<p>Paste has no options. It reads what you copied last and does the right thing.</p></section><button class="next" data-goto="settings">Next: Settings →</button></div></div><div class="panel" role="tabpanel" id="p-settings" aria-labelledby="t-settings" data-panel="settings"><nav class=toc><b>On this tab</b><a href="#settings-3">The Settings panel</a><a href="#settings-4">Live subdivision</a><a href="#settings-5">What survives the trip</a></nav><div class="content"><section id="settings-3"><h2>The Settings panel</h2><p>Open it with <strong>CP9: Menu</strong> (Max), the <strong>9000 Toolkit</strong> menu (Maya) or the <strong>N-panel</strong> (Blender). It can stay open while you work, and your choices travel with each copy.</p>
 <h3>Copy from</h3>
-<ul>
-<li><strong>Selected</strong>: only the selected objects.</li>
-<li><strong>Visible</strong>: everything visible (used when nothing is selected).</li>
-</ul>
+<div class="defs"><div class="dt">Selected</div><div class="dd">only the selected objects.</div><div class="dt">Visible</div><div class="dd">everything visible (used when nothing is selected).</div></div>
 <h3>Include</h3>
-<ul>
-<li><strong>Smoothing Groups</strong>: hard and soft edges. Keep it on.</li>
-<li><strong>Tangents and Binormals</strong>: for normal-mapped assets.</li>
-<li><strong>Subdivision</strong>: sends the cage, not the dense mesh, and rebuilds the subdivision on the other side.</li>
-<li><strong>Textures</strong>: packs the textures into the copy.</li>
-<li><strong>Animation</strong>: bakes keyframes.</li>
-<li><strong>Cameras / Lights</strong>: brings them along.</li>
-</ul>
+<div class="defs"><div class="dt">Smoothing Groups</div><div class="dd">hard and soft edges. Keep it on.</div><div class="dt">Tangents and Binormals</div><div class="dd">for normal-mapped assets.</div><div class="dt">Subdivision</div><div class="dd">sends the cage, not the dense mesh, and rebuilds the subdivision on the other side.</div><div class="dt">Textures</div><div class="dd">packs the textures into the copy.</div><div class="dt">Animation</div><div class="dd">bakes keyframes.</div><div class="dt">Cameras / Lights</div><div class="dd">brings them along.</div></div>
 <h3>Mode</h3>
-<ul>
-<li><strong>Default (FBX)</strong>: low-poly, game assets, subdivision cages. All UV sets and materials.</li>
-<li><strong>Auto Voxel Detection (FBX + OBJ)</strong>: for mixed scenes. Dense or remeshed meshes go one way, cages the other, automatically.</li>
-<li><strong>Sculpt / Voxels (OBJ)</strong>: high-poly sculpts and voxel meshes. A fast snapshot of what you see, even with millions of polygons.</li>
-</ul>
-<hr />
-<h2>4. Live subdivision</h2>
-<p>Tick <strong>Subdivision</strong> and the base cage travels with a little recipe. On paste it becomes:</p>
-<ul>
-<li><strong>3ds Max</strong>: TurboSmooth (or OpenSubdiv for crease-only models), at the same iterations.</li>
-<li><strong>Maya</strong>: Smooth Mesh Preview, with hard edges kept.</li>
-<li><strong>Blender</strong>: a Subdivision Surface modifier.</li>
-</ul>
-<p>Edge creases come along too.</p>
-<hr />
-<h2>5. What survives the trip</h2>
-<ul>
-<li><strong>Geometry</strong>: quads and n-gons kept (FBX). OBJ mode triangulates.</li>
-<li><strong>Hard edges</strong>: exactly as modelled.</li>
-<li><strong>UVs</strong>: every UV set (FBX). OBJ mode keeps the first.</li>
-<li><strong>Materials</strong>: reused by name, no duplicates.</li>
-<li><strong>Names</strong>: clean names on the other side.</li>
-<li><strong>Scale</strong>: different unit setups paste at the right real-world size.</li>
-<li><strong>Reference images</strong> (Blender image empties): paste as a plane with the picture on it.</li>
-</ul>
-<hr />
-<h2>6. Tips</h2>
-<ul>
+<div class="defs"><div class="dt">Default (FBX)</div><div class="dd">low-poly, game assets, subdivision cages. All UV sets and materials.</div><div class="dt">Auto Voxel Detection (FBX + OBJ)</div><div class="dd">for mixed scenes. Dense or remeshed meshes go one way, cages the other, automatically.</div><div class="dt">Sculpt / Voxels (OBJ)</div><div class="dd">high-poly sculpts and voxel meshes. A fast snapshot of what you see, even with millions of polygons.</div></div></section><section id="settings-4"><h2>Live subdivision</h2><p>Tick <strong>Subdivision</strong> and the base cage travels with a little recipe. On paste it becomes:</p>
+<div class="defs"><div class="dt">3ds Max</div><div class="dd">TurboSmooth (or OpenSubdiv for crease-only models), at the same iterations.</div><div class="dt">Maya</div><div class="dd">Smooth Mesh Preview, with hard edges kept.</div><div class="dt">Blender</div><div class="dd">a Subdivision Surface modifier.</div></div>
+<p>Edge creases come along too.</p></section><section id="settings-5"><h2>What survives the trip</h2><div class="defs"><div class="dt">Geometry</div><div class="dd">quads and n-gons kept (FBX). OBJ mode triangulates.</div><div class="dt">Hard edges</div><div class="dd">exactly as modelled.</div><div class="dt">UVs</div><div class="dd">every UV set (FBX). OBJ mode keeps the first.</div><div class="dt">Materials</div><div class="dd">reused by name, no duplicates.</div><div class="dt">Names</div><div class="dd">clean names on the other side.</div><div class="dt">Scale</div><div class="dd">different unit setups paste at the right real-world size.</div><div class="dt">Reference images<span>(Blender image empties)</span></div><div class="dd">paste as a plane with the picture on it.</div></div></section><button class="next" data-goto="faq">Next: Tips &amp; FAQ →</button></div></div><div class="panel" role="tabpanel" id="p-faq" aria-labelledby="t-faq" data-panel="faq"><nav class=toc><b>On this tab</b><a href="#faq-6">Tips</a><a href="#faq-7">FAQ and troubleshooting</a><a href="#faq-8">Support</a></nav><div class="content"><section id="faq-6"><h2>Tips</h2><ul>
 <li><strong>Name clash in Maya?</strong> A dialog asks: <strong>Replace existing</strong>, <strong>Rename pasted</strong> or <strong>Cancel</strong>.</li>
 <li><strong>Heavy sculpt?</strong> Switch to <strong>Sculpt / Voxels</strong> for a much faster copy.</li>
 <li><strong>Mixed scene?</strong> <strong>Auto Voxel Detection</strong> sorts it for you.</li>
 <li>The clipboard always holds the last thing you copied, so you can paste it into several apps.</li>
-</ul>
-<hr />
-<h2>7. FAQ and troubleshooting</h2>
-<p><strong>Nothing happens on Paste.</strong><br />
-Copy something first, in any app. The clipboard lives in <code>%LOCALAPPDATA%\CopyPaste9000\</code>.</p>
-<p><strong>Max: I can't find the buttons.</strong><br />
-Customize &gt; Customize User Interface &gt; category <strong>9000 Toolkit</strong>. Drag <strong>CP9: Copy</strong> and <strong>CP9: Paste</strong> where you like them.</p>
-<p><strong>Blender: no panel.</strong><br />
-Enable <strong>CopyPaste9000</strong> in Preferences &gt; Add-ons, then press <strong>N</strong> in the 3D view.</p>
-<p><strong>My subdivision arrived collapsed.</strong><br />
-Tick <strong>Subdivision</strong> in the Settings panel before you copy.</p>
-<p><strong>PowerShell won't run the installer.</strong><br />
-Right-click install.ps1 &gt; Properties &gt; tick <strong>Unblock</strong>, then try again.</p>
-<hr />
-<h2>8. Support</h2>
-<p>Something weird on the other side? Message me through Gumroad (or reply to your receipt email) with the two apps and their versions, and I'll help.</p>
-<p>Copy. Paste. Done. 🟧</p></main><footer>Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer></body></html>
+</ul></section><section id="faq-7"><h2>FAQ and troubleshooting</h2><details><summary>Nothing happens on Paste.</summary><div>Copy something first, in any app. The clipboard lives in <code>%LOCALAPPDATA%\CopyPaste9000\</code>.</div></details>
+<details><summary>Max: I can't find the buttons.</summary><div>Customize &gt; Customize User Interface &gt; category <strong>9000 Toolkit</strong>. Drag <strong>CP9: Copy</strong> and <strong>CP9: Paste</strong> where you like them.</div></details>
+<details><summary>Blender: no panel.</summary><div>Enable <strong>CopyPaste9000</strong> in Preferences &gt; Add-ons, then press <kbd>N</kbd> in the 3D view.</div></details>
+<details><summary>My subdivision arrived collapsed.</summary><div>Tick <strong>Subdivision</strong> in the Settings panel before you copy.</div></details>
+<details><summary>PowerShell won't run the installer.</summary><div>Right-click install.ps1 &gt; Properties &gt; tick <strong>Unblock</strong>, then try again.</div></details></section><section id="faq-8"><h2>Support</h2><p>Something weird on the other side? Message me through Gumroad with the two apps and their versions, and I'll help.</p>
+<p>Copy. Paste. Done. 🟧</p></section></div></div></main><footer class="foot">Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer><script>(function(){var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));if(!tabs.length)return;
+document.documentElement.classList.add('js');
+function show(k,scroll){var found=false;tabs.forEach(function(t){var on=t.dataset.tab===k;if(on)found=true;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
+if(!found)return false;document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==k;});
+if(scroll){var bar=document.querySelector('.tabs');window.scrollTo({top:bar.offsetTop-4,behavior:'smooth'});}return true;}
+function fromHash(scroll){var h=location.hash.slice(1);if(!h){show(tabs[0].dataset.tab);return;}var k=h.split('-')[0];
+if(show(k,false)){var el=document.getElementById(h);if(el&&el!==document.getElementById('p-'+k))setTimeout(function(){el.scrollIntoView();},0);else if(scroll)show(k,true);}else show(tabs[0].dataset.tab);}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){history.replaceState(null,'','#'+t.dataset.tab);show(t.dataset.tab,true);});
+t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click();});});
+document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){history.replaceState(null,'','#'+b.dataset.goto);show(b.dataset.goto,true);});});
+window.addEventListener('hashchange',function(){fromHash(true);});fromHash(false);})();
+</script></body></html>

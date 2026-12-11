@@ -1,84 +1,112 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>View Slammer 9000 — User Manual</title><meta name="description" content="One-handed view snap for 3ds Max"><style>
-:root{--bg:#f4f1ea;--ink:#1d1b18;--mut:#6b655c;--acc:#ff6a13;--card:#fffdf8;--line:#d9d2c5;--code:#ece6da}
-@media (prefers-color-scheme:dark){:root{--bg:#16140f;--ink:#ece6da;--mut:#a39b8d;--card:#1f1c16;--line:#3a352b;--code:#2a261e}}
-*{box-sizing:border-box}html{font-size:17px}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+<title>View Slammer 9000 manual</title><meta name="description" content="Orbit, tap Alt, slam to the nearest view."><style>:root{--bg:#f4f1ea;--ink:#1d1b18;--mut:#6b655c;--acc:#ff6a13;--acc-ink:#111;--card:#fffdf8;--line:#d9d2c5;--code:#ece6da;--tip:#fff3e8;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#15130f;--ink:#ece6da;--mut:#a39b8d;--card:#1f1c16;--line:#3a352b;--code:#2a261e;--tip:#2a1d12}}
+*{box-sizing:border-box}html{font-size:17px;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--acc)}
-header{border-bottom:3px solid var(--ink);padding:14px 20px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-header .logo{font:700 1.1rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--ink);text-decoration:none}
-header .logo b{color:var(--acc)}
-header nav a{font:.85rem ui-monospace,Menlo,Consolas,monospace;color:var(--mut);margin-right:12px;text-decoration:none}
-header nav a:hover,header nav a.on{color:var(--acc)}
-main{max-width:780px;margin:0 auto;padding:28px 20px 80px}
-h1{font:700 2.2rem/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.01em;margin:.3em 0 .2em}
-h2{font:700 1.3rem/1.2 ui-monospace,Menlo,Consolas,monospace;margin:2em 0 .5em;padding-top:.6em;border-top:1px dashed var(--line)}
-h3{font-size:1.05rem;margin:1.4em 0 .3em}
-hr{display:none}
-code{font:.85em ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:3px;word-break:break-all}
-img{max-width:100%;border:2px solid var(--ink);border-radius:4px;display:block;margin:1em 0}
-li{margin:.25em 0}
-.buy{display:inline-block;margin:.4em 0 1em;padding:.5em 1em;border:2px solid var(--ink);background:var(--acc);color:#111;font:700 .9rem ui-monospace,Menlo,Consolas,monospace;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
-.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:1.5em}
-.card{display:block;background:var(--card);border:2px solid var(--ink);padding:16px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px solid var(--ink);padding:10px 20px;display:flex;align-items:center;gap:18px;overflow-x:auto;white-space:nowrap}
+.logo{font:700 1.05rem/1 var(--mono);letter-spacing:.08em;color:var(--ink);text-decoration:none}.logo b{color:var(--acc)}
+.nav a{font:.8rem var(--mono);color:var(--mut);margin-right:14px;text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--acc)}
+.hero{border-bottom:1px solid var(--line);background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.025) 3px 4px)}
+.hero-in{max-width:1080px;margin:0 auto;padding:34px 20px 26px}
+.app{font:600 .75rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0}
+h1{font:700 2.6rem/1.05 var(--mono);letter-spacing:-.02em;margin:.15em 0 .2em}
+.lead{font-size:1.15rem;color:var(--mut);margin:0 0 16px;max-width:640px}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ver{font:.78rem var(--mono);color:var(--mut);border:1px solid var(--line);padding:4px 8px;border-radius:3px}
+.buy{display:inline-block;padding:.45em .95em;border:2px solid var(--ink);background:var(--acc);color:var(--acc-ink);font:700 .85rem var(--mono);text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.buy:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.intro{max-width:680px;margin-top:14px}.intro p{margin:.4em 0}
+.tabs{position:sticky;top:50px;z-index:10;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:4px;padding:10px 20px 0;overflow-x:auto}
+.tabs button{font:700 .85rem var(--mono);color:var(--mut);background:none;border:2px solid transparent;border-bottom:none;padding:9px 16px 8px;cursor:pointer;white-space:nowrap;border-radius:4px 4px 0 0;margin-bottom:-2px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);background:var(--card);border-color:var(--ink);border-bottom:2px solid var(--card)}
+.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+html:not(.js) .tabs{display:none}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+.panel{display:grid;grid-template-columns:200px minmax(0,1fr);gap:44px}
+.panel:has(> .content:only-child){grid-template-columns:minmax(0,1fr)}
+.panel[hidden]{display:none}
+.toc{position:sticky;top:130px;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:.88rem;border-left:2px solid var(--line);padding-left:14px}
+.toc b{font:600 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.toc a{color:var(--ink);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--acc)}
+.content{max-width:720px;min-width:0}
+section{margin-bottom:2.4em}
+h2{font:700 1.35rem/1.25 var(--mono);margin:0 0 .6em;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:10px;background:var(--acc);flex:none}
+h3{font-size:1.02rem;margin:1.5em 0 .5em}
+p{margin:.6em 0}
+code{font:.84em var(--mono);background:var(--code);padding:.12em .4em;border-radius:3px;overflow-wrap:anywhere}
+kbd{font:600 .78em var(--mono);background:var(--card);border:1px solid var(--ink);border-bottom-width:3px;border-radius:4px;padding:.05em .45em;white-space:nowrap}
+img{max-width:100%;height:auto;border:2px solid var(--ink);border-radius:4px;display:block;margin:1.2em 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:1em 0}
+ol.steps>li{counter-increment:s;position:relative;padding:.35em 0 .35em 2.6em;margin:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:.35em;width:1.8em;height:1.8em;border:2px solid var(--ink);background:var(--card);border-radius:50%;font:700 .8rem/1.55 var(--mono);text-align:center}
+ol.steps>li ul{margin:.3em 0;padding-left:1.1em}
+ul{padding-left:1.3em}li{margin:.3em 0}
+.defs{display:grid;grid-template-columns:minmax(140px,max-content) 1fr;border:2px solid var(--ink);border-radius:4px;background:var(--card);margin:1em 0;overflow:hidden}
+.defs .dt,.defs .dd{padding:10px 14px;border-top:1px solid var(--line)}
+.defs .dt:nth-child(1),.defs .dd:nth-child(2){border-top:none}
+.defs .dt{font:700 .86rem/1.5 var(--mono);background:var(--code)}
+.defs .dt span{display:block;font-weight:400;color:var(--mut);font-size:.78rem}
+.tip{border:2px solid var(--acc);background:var(--tip);border-radius:4px;padding:2px 14px;margin:1em 0}
+.tip p{margin:.6em 0}
+details{border:2px solid var(--ink);border-radius:4px;background:var(--card);margin:.6em 0}
+details summary{cursor:pointer;font-weight:700;padding:11px 40px 11px 14px;list-style:none;position:relative}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";position:absolute;right:14px;top:8px;font:700 1.2rem var(--mono);color:var(--acc)}
+details[open] summary::after{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 14px 10px}
+.next{display:inline-block;margin-top:8px;font:700 .85rem var(--mono);padding:.6em 1em;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.next:hover{background:var(--acc);color:var(--acc-ink)}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:2px solid var(--ink);padding:18px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
 .card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--acc)}
-.card b{display:block;font:700 1.05rem ui-monospace,Menlo,Consolas,monospace;margin-bottom:4px}
-.card span{color:var(--mut);font-size:.9rem}
-footer{max-width:780px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:.8rem}
+.card b{font:700 1.15rem var(--mono)}.card span:last-child{color:var(--mut);font-size:.92rem}
+.foot{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:.8rem}
+@media (max-width:800px){.panel{grid-template-columns:minmax(0,1fr)!important;gap:10px}.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 14px;border-left:none;padding:0 0 10px;border-bottom:1px solid var(--line)}.toc b{width:100%;margin:0}
+h1{font-size:2rem}.defs{grid-template-columns:1fr}.defs .dd{border-top:none;padding-top:0}.defs .dt:not(:first-child){border-top:1px solid var(--line)}.tabs{top:46px}}
+.defs .dd::first-letter{text-transform:uppercase}
+.intro img{max-width:520px;width:100%}
 </style></head>
-<body><header><a class="logo" href="./">9000<b>//</b>DOCS</a><nav><a href="./">Home</a><a href="gradient9000.html">Gradient9000</a><a href="hipoly9000.html">HiPoly9000</a><a href="copypaste9000.html">Copy Paste 9000</a><a href="viewslammer9000.html" class=on>View Slammer 9000</a><a href="https://henriquevlopes.github.io/polygon-crusher-9000-docs/">Polygon Crusher 9000</a><a href="https://henriquevlopes.github.io/tools9000-docs/">Tools9000</a></nav></header>
-<main><h1>View Slammer 9000</h1>
-<a class="buy" href="https://hlopes9000.gumroad.com/l/view-slammer-9000">Get it on Gumroad →</a>
-<p><em>Version 2.1 · 3ds Max 2024–2027 · Windows</em></p>
-<p>Hey operator. View Slammer 9000 snaps your view to Front, Back, Left, Right, Top or Bottom without leaving the mouse. No ViewCube, no hunting for keys. Orbit, tap Alt, slam.</p>
-<hr />
-<h2>1. Install (about 30 seconds)</h2>
-<ol>
+<body><header class="top"><a class="logo" href="./">9000<b>//</b>DOCS</a><nav class="nav"><a href="./">Home</a><a href="gradient9000.html">Gradient9000</a><a href="hipoly9000.html">HiPoly9000</a><a href="copypaste9000.html">Copy Paste 9000</a><a href="viewslammer9000.html" aria-current=page>View Slammer 9000</a><a href="https://henriquevlopes.github.io/polygon-crusher-9000-docs/">Polygon Crusher 9000</a><a href="https://henriquevlopes.github.io/tools9000-docs/">Tools9000</a></nav></header>
+<div class="hero"><div class="hero-in"><p class="app">3ds Max</p><h1>View Slammer 9000</h1><p class="lead">Orbit, tap Alt, slam to the nearest view.</p>
+<div class="meta"><span class="ver">Version 2.1 · 3ds Max 2024–2027 · Windows</span><a class="buy" href="https://hlopes9000.gumroad.com/l/view-slammer-9000">Get it on Gumroad →</a></div><div class="intro"><p>Hey operator. View Slammer 9000 snaps your view to Front, Back, Left, Right, Top or Bottom without leaving the mouse. No ViewCube, no hunting for keys. Orbit, tap Alt, slam.</p></div></div></div><div class="tabs" role="tablist"><button role="tab" id="t-start" aria-controls="p-start" data-tab="start">Get started</button><button role="tab" id="t-use" aria-controls="p-use" data-tab="use">How to use</button><button role="tab" id="t-faq" aria-controls="p-faq" data-tab="faq">FAQ &amp; help</button></div><main class="wrap"><div class="panel" role="tabpanel" id="p-start" aria-labelledby="t-start" data-panel="start"><div class="content"><section id="start-1"><h2>Install (about 30 seconds)</h2><ol class="steps">
 <li>Close 3ds Max.</li>
 <li>Unzip anywhere and double-click <strong>install.bat</strong>.</li>
 <li>Type the number of your Max version and press Enter (or <strong>A</strong> for all of them).</li>
 <li>Start Max. The plugin loads on its own.</li>
 </ol>
-<p><strong>Check it worked:</strong> press <strong>F11</strong> to open the MAXScript Listener. You should see:
-<code>[ViewSlammer] View Slammer 9000 GUP loaded.</code></p>
-<p><strong>Manual install:</strong> copy the <code>ViewSlammer9000.gup</code> from the matching <code>maxYYYY</code> folder into
-<code>%LOCALAPPDATA%\Autodesk\3dsMax\&lt;YEAR&gt; - 64bit\ENU\plugins\</code> and restart Max.</p>
-<hr />
-<h2>2. How to slam</h2>
-<ol>
+<div class="tip"><p><strong>Check it worked:</strong> press <kbd>F11</kbd> to open the MAXScript Listener. You should see:
+<code>[ViewSlammer] View Slammer 9000 GUP loaded.</code></p></div>
+<div class="tip"><p><strong>Manual install:</strong> copy the <code>ViewSlammer9000.gup</code> from the matching <code>maxYYYY</code> folder into
+<code>%LOCALAPPDATA%\Autodesk\3dsMax\&lt;YEAR&gt; - 64bit\ENU\plugins\</code> and restart Max.</p></div></section><button class="next" data-goto="use">Next: How to use →</button></div></div><div class="panel" role="tabpanel" id="p-use" aria-labelledby="t-use" data-panel="use"><nav class=toc><b>On this tab</b><a href="#use-2">How to slam</a><a href="#use-3">Perspective / Orthographic</a><a href="#use-4">Good to know</a></nav><div class="content"><section id="use-2"><h2>How to slam</h2><ol class="steps">
 <li>Start orbiting with the <strong>middle mouse button</strong> (no Alt yet).</li>
-<li>While still dragging, press <strong>Alt</strong>.</li>
+<li>While still dragging, press <kbd>Alt</kbd>.</li>
 <li>The view jumps to the closest standard view and frames your selection (or the whole scene if nothing is selected). A small label shows which view.</li>
 <li>Let go. The view stays there.</li>
 </ol>
-<p><strong>Normal orbit still works:</strong> hold <strong>Alt first</strong>, then the middle mouse button. That's Max's own orbit, untouched.</p>
-<hr />
-<h2>3. Perspective / Orthographic</h2>
-<p><strong>Alt + middle-click</strong> (press and release, no drag) switches the active view between Perspective and Orthographic.</p>
-<hr />
-<h2>4. Good to know</h2>
-<ul>
+<div class="tip"><p><strong>Normal orbit still works:</strong> hold <kbd>Alt</kbd> first, then the middle mouse button. That's Max's own orbit, untouched.</p></div></section><section id="use-3"><h2>Perspective / Orthographic</h2><p><kbd>Alt</kbd> + middle-click (press and release, no drag) switches the active view between Perspective and Orthographic.</p></section><section id="use-4"><h2>Good to know</h2><ul>
 <li>Works in any viewport, any layout.</li>
 <li>Camera and light views are left alone.</li>
 <li>Native C++ plugin: zero script overhead, Max stays fast.</li>
 <li>Select what you want framed <em>before</em> you slam.</li>
-</ul>
-<hr />
-<h2>5. FAQ and troubleshooting</h2>
-<p><strong>"Copy failed" during install.</strong><br />
-Max is open with the plugin loaded. Close it and run the installer again.</p>
-<p><strong>No line in the Listener.</strong><br />
-Check <code>ViewSlammer9000.gup</code> is in the plugins folder above, and that Max was fully closed and reopened.</p>
-<p><strong>It snaps when I just want to orbit.</strong><br />
-Press Alt <em>before</em> the middle mouse button. The snap only fires when Alt comes during a middle-mouse drag.</p>
-<p><strong>The view zooms after snapping.</strong><br />
-That's on purpose: it frames your selection. Select the object you want framed first.</p>
+</ul></section><button class="next" data-goto="faq">Next: FAQ &amp; help →</button></div></div><div class="panel" role="tabpanel" id="p-faq" aria-labelledby="t-faq" data-panel="faq"><nav class=toc><b>On this tab</b><a href="#faq-5">FAQ and troubleshooting</a><a href="#faq-6">Uninstall</a><a href="#faq-7">Support</a></nav><div class="content"><section id="faq-5"><h2>FAQ and troubleshooting</h2><details><summary>"Copy failed" during install.</summary><div>Max is open with the plugin loaded. Close it and run the installer again.</div></details>
+<details><summary>No line in the Listener.</summary><div>Check <code>ViewSlammer9000.gup</code> is in the plugins folder above, and that Max was fully closed and reopened.</div></details>
+<details><summary>It snaps when I just want to orbit.</summary><div>Press Alt <em>before</em> the middle mouse button. The snap only fires when Alt comes during a middle-mouse drag.</div></details>
+<details><summary>The view zooms after snapping.</summary><div>That's on purpose: it frames your selection. Select the object you want framed first.</div></details>
 <p><strong>Mac?</strong>
-3ds Max is Windows only, so View Slammer is too.</p>
-<hr />
-<h2>6. Uninstall</h2>
-<p>Run <strong>uninstall.bat</strong> and pick the Max version (or <strong>A</strong> for all). Or delete <code>ViewSlammer9000.gup</code> from the plugins folder.</p>
-<hr />
-<h2>7. Support</h2>
-<p>Questions or a weird snap? Message me through Gumroad (or reply to your receipt email).</p>
-<p>Now go slam some views. 🟧</p></main><footer>Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer></body></html>
+3ds Max is Windows only, so View Slammer is too.</p></section><section id="faq-6"><h2>Uninstall</h2><p>Run <strong>uninstall.bat</strong> and pick the Max version (or <strong>A</strong> for all). Or delete <code>ViewSlammer9000.gup</code> from the plugins folder.</p></section><section id="faq-7"><h2>Support</h2><p>Questions or a weird snap? Message me through Gumroad.</p>
+<p>Now go slam some views. 🟧</p></section></div></div></main><footer class="foot">Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer><script>(function(){var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));if(!tabs.length)return;
+document.documentElement.classList.add('js');
+function show(k,scroll){var found=false;tabs.forEach(function(t){var on=t.dataset.tab===k;if(on)found=true;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
+if(!found)return false;document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==k;});
+if(scroll){var bar=document.querySelector('.tabs');window.scrollTo({top:bar.offsetTop-4,behavior:'smooth'});}return true;}
+function fromHash(scroll){var h=location.hash.slice(1);if(!h){show(tabs[0].dataset.tab);return;}var k=h.split('-')[0];
+if(show(k,false)){var el=document.getElementById(h);if(el&&el!==document.getElementById('p-'+k))setTimeout(function(){el.scrollIntoView();},0);else if(scroll)show(k,true);}else show(tabs[0].dataset.tab);}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){history.replaceState(null,'','#'+t.dataset.tab);show(t.dataset.tab,true);});
+t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click();});});
+document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){history.replaceState(null,'','#'+b.dataset.goto);show(b.dataset.goto,true);});});
+window.addEventListener('hashchange',function(){fromHash(true);});fromHash(false);})();
+</script></body></html>
