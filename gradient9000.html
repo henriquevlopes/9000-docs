@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gradient9000 — User Manual</title><meta name="description" content="Gradient &amp; light tool for Substance 3D Painter"><style>
+:root{--bg:#f4f1ea;--ink:#1d1b18;--mut:#6b655c;--acc:#ff6a13;--card:#fffdf8;--line:#d9d2c5;--code:#ece6da}
+@media (prefers-color-scheme:dark){:root{--bg:#16140f;--ink:#ece6da;--mut:#a39b8d;--card:#1f1c16;--line:#3a352b;--code:#2a261e}}
+*{box-sizing:border-box}html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc)}
+header{border-bottom:3px solid var(--ink);padding:14px 20px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+header .logo{font:700 1.1rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+header .logo b{color:var(--acc)}
+header nav a{font:.85rem ui-monospace,Menlo,Consolas,monospace;color:var(--mut);margin-right:12px;text-decoration:none}
+header nav a:hover,header nav a.on{color:var(--acc)}
+main{max-width:780px;margin:0 auto;padding:28px 20px 80px}
+h1{font:700 2.2rem/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.01em;margin:.3em 0 .2em}
+h2{font:700 1.3rem/1.2 ui-monospace,Menlo,Consolas,monospace;margin:2em 0 .5em;padding-top:.6em;border-top:1px dashed var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .3em}
+hr{display:none}
+code{font:.85em ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:3px;word-break:break-all}
+img{max-width:100%;border:2px solid var(--ink);border-radius:4px;display:block;margin:1em 0}
+li{margin:.25em 0}
+.buy{display:inline-block;margin:.4em 0 1em;padding:.5em 1em;border:2px solid var(--ink);background:var(--acc);color:#111;font:700 .9rem ui-monospace,Menlo,Consolas,monospace;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:1.5em}
+.card{display:block;background:var(--card);border:2px solid var(--ink);padding:16px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--acc)}
+.card b{display:block;font:700 1.05rem ui-monospace,Menlo,Consolas,monospace;margin-bottom:4px}
+.card span{color:var(--mut);font-size:.9rem}
+footer{max-width:780px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:.8rem}
+</style></head>
+<body><header><a class="logo" href="./">9000<b>//</b>DOCS</a><nav><a href="./">Home</a><a href="gradient9000.html" class=on>Gradient9000</a><a href="hipoly9000.html">HiPoly9000</a><a href="copypaste9000.html">Copy Paste 9000</a><a href="viewslammer9000.html">View Slammer 9000</a><a href="https://henriquevlopes.github.io/polygon-crusher-9000-docs/">Polygon Crusher 9000</a></nav></header>
+<main><h1>Gradient9000</h1>
+<a class="buy" href="https://hlopes9000.gumroad.com/l/gradient9000">Get it on Gumroad →</a>
+<p><em>Version 1.0.2 · Adobe Substance 3D Painter 12.2</em></p>
+<p>Welcome, operator. Gradient9000 adds the gradient tool Painter never had: click on your model, drag, let go. The gradient lands exactly where you dragged, and you watch it happen live. It also aims Painter's lights the same way. One drag. Done. Back to texturing.</p>
+<p><img alt="Dragging a gradient onto a sphere" src="https://henriquevlopes.github.io/gradient9000-docs/store/v103/gif_linear.gif" /></p>
+<hr />
+<h2>1. Install (about 30 seconds)</h2>
+<ol>
+<li>Close Painter.</li>
+<li>Unzip and copy the <strong>Gradient9000</strong> folder into:<ul>
+<li>Windows: <code>Documents\Adobe\Adobe Substance 3D Painter\python\plugins\</code></li>
+<li>macOS: <code>~/Documents/Adobe/Adobe Substance 3D Painter/python/plugins/</code> (not tested yet)</li>
+</ul>
+</li>
+<li>Start Painter.</li>
+<li>Look at the <strong>Tools bar</strong> on the left: two new buttons sit right below the Pen. That's us.</li>
+</ol>
+<p><strong>No buttons?</strong> Open the <strong>Python</strong> menu and tick <strong>Gradient9000</strong>.</p>
+<hr />
+<h2>2. Quick start: your first gradient</h2>
+<ol>
+<li>Select a layer's <strong>mask</strong> in the Layers panel (or select nothing at all).</li>
+<li>Click the <strong>Gradient</strong> button in the Tools bar.</li>
+<li>Press on the model where the gradient should start (<strong>A</strong>).</li>
+<li>Drag to where it should end (<strong>B</strong>) and let go.</li>
+</ol>
+<p>Black at A, white at B. That's the whole ritual.</p>
+<p>Want to move it? Grab the <strong>A</strong> or <strong>B</strong> handle and drag it. Want a totally new direction? Just drag again.</p>
+<hr />
+<h2>3. Where the gradient goes</h2>
+<p>Gradient9000 looks at what's selected in the Layers panel:</p>
+<ul>
+<li><strong>A mask</strong> (or an effect inside a mask): the gradient goes into that mask, black at A, white at B. Nothing already there is removed.</li>
+<li><strong>A layer</strong> (not its mask): a colour gradient in the layer's Base Color, with 2 to 8 colours.</li>
+<li><strong>Nothing</strong>: a new fill layer with the gradient in its black mask.</li>
+<li><strong>A gradient made by the tool</strong>: dragging again moves it. Your settings stay.</li>
+</ul>
+<hr />
+<h2>4. The controls</h2>
+<h3>Tools bar</h3>
+<ul>
+<li><strong>Gradient button</strong>: turns the gradient tool on and off.</li>
+<li><strong>Light button</strong>: turns the light tool on and off.</li>
+</ul>
+<h3>Top bar (while the tool is on)</h3>
+<ul>
+<li><strong>Linear / Radial / Mirrored</strong>: the three shapes.</li>
+<li><strong>Invert</strong>: swaps the ends in one click.</li>
+<li><strong>Perceptual</strong>: makes the middle of a gradient look mid-grey to your eye, not just to the maths. On by default.</li>
+<li><strong>Colours</strong> (Base Color gradients only): <strong>−</strong> and <strong>+</strong> to remove or add colours (2 to 8), click a swatch to change it.</li>
+</ul>
+<h3>In the 3D view</h3>
+<ul>
+<li><strong>Drag</strong> from A to B: place a gradient (or aim a light).</li>
+<li><strong>Drag the A or B handle</strong>: move one end.</li>
+<li><strong>Slide the small diamonds</strong> on the line: move the colour stops.</li>
+<li><strong>Double-click or middle-click</strong> a handle: pick its colour.</li>
+<li><strong>Esc or right-click during a drag</strong>: cancel. Nothing is left behind.</li>
+<li><strong>Esc, right-click, or the button again</strong>: turn the tool off.</li>
+<li><strong>Alt + drag</strong>: still moves the camera, as always.</li>
+</ul>
+<p><img alt="Gradient with several colours" src="https://henriquevlopes.github.io/gradient9000-docs/store/v103/gif_colors.gif" /></p>
+<hr />
+<h2>5. The Light tool</h2>
+<p>Click the <strong>Light</strong> button, then drag from where the light should come <strong>from</strong> (A) towards where it should go (B). The surfaces facing A light up.</p>
+<ul>
+<li>If the selected layer already holds a supported light, the drag turns it.</li>
+<li>If not, a small menu pops up when you let go: pick what to make.</li>
+<li>Only the light's direction changes. Highlight, attenuation and the rest stay yours.</li>
+</ul>
+<p><strong>Supported:</strong></p>
+<ul>
+<li>Generators: Light, World Space Normals, Mask Editor, Position</li>
+<li>Filters: Baked Lighting Environment, Baked Lighting Stylized, Stylization</li>
+</ul>
+<p><strong>Needs baked mesh maps.</strong> These generators read the World Space Normal map, so bake first (Texture Set Settings &gt; Bake Mesh Maps). The Gradient tool needs no bakes at all.</p>
+<p><img alt="Aiming a light by dragging" src="https://henriquevlopes.github.io/gradient9000-docs/store/v103/gif_light_generator.gif" /></p>
+<hr />
+<h2>6. Speed notes</h2>
+<p>Gradient9000 was built to stay out of your way:</p>
+<ul>
+<li><strong>Zero cost when off.</strong> Nothing of the plugin runs while its tools are off. Painter stays exactly as fast as before.</li>
+<li><strong>Fast picking.</strong> The live preview keeps up with your mouse, even on heavy meshes.</li>
+<li><strong>One drag = one undo.</strong> No history spam.</li>
+<li>The first gradient of a session takes about a second while Painter loads its gradient. After that: instant.</li>
+</ul>
+<hr />
+<h2>7. Tips</h2>
+<ul>
+<li><strong>Keep your tweaks.</strong> Change Hardness, Tiling, extra colour stops and so on in Painter's properties panel. Dragging the gradient again only moves it; your tweaks stay.</li>
+<li><strong>Start in the void.</strong> A drag can start off the model. A and B then sit on a plane facing the camera, handy for big sweeps across the whole object.</li>
+<li><strong>Stack them.</strong> Add a gradient to a mask that already has effects and it goes on top in Multiply, so nothing you built is lost.</li>
+<li><strong>Ortho works too.</strong> Both tools work in perspective and orthographic views.</li>
+</ul>
+<hr />
+<h2>8. FAQ and troubleshooting</h2>
+<p><strong>I don't see the buttons.</strong><br />
+Open the <strong>Python</strong> menu and tick <strong>Gradient9000</strong>. Still nothing? Check the folder is called <code>Gradient9000</code> and sits directly inside <code>python/plugins/</code>, not inside another folder.</p>
+<p><strong>The light result looks flat.</strong><br />
+Your texture set needs baked mesh maps. Bake them (Texture Set Settings &gt; Bake Mesh Maps) and drag again.</p>
+<p><strong>My mask gradient won't take colours.</strong><br />
+Masks are always black to white. For colours, select the layer itself (not its mask) before dragging.</p>
+<p><strong>Can a teammate without the plugin open my file?</strong><br />
+Yes. Gradient9000 only uses Painter's own layers, generators and filters. Nothing extra is saved in the file. They see the same result and can keep working.</p>
+<p><strong>Does it slow Painter down?</strong><br />
+No. When the tools are off, nothing runs.</p>
+<p><strong>Which Painter versions?</strong><br />
+Tested on Substance 3D Painter 12.2 on Windows. macOS is not tested yet.</p>
+<hr />
+<h2>9. Support</h2>
+<p>Something acting weird? Send me a message through Gumroad (or reply to your receipt email) and I'll help. For a bug, please attach Painter's log file:</p>
+<p><code>%LOCALAPPDATA%\Adobe\Adobe Substance 3D Painter\log.txt</code></p>
+<p>Happy dragging. 🟧</p>
+<p><em>Adobe and Substance 3D Painter are trademarks of Adobe Inc. Gradient9000 is an independent plugin, not made by or affiliated with Adobe.</em></p></main><footer>Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer></body></html>

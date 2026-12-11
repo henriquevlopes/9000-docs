@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copy Paste 9000 — User Manual</title><meta name="description" content="Clipboard between 3ds Max, Maya and Blender"><style>
+:root{--bg:#f4f1ea;--ink:#1d1b18;--mut:#6b655c;--acc:#ff6a13;--card:#fffdf8;--line:#d9d2c5;--code:#ece6da}
+@media (prefers-color-scheme:dark){:root{--bg:#16140f;--ink:#ece6da;--mut:#a39b8d;--card:#1f1c16;--line:#3a352b;--code:#2a261e}}
+*{box-sizing:border-box}html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc)}
+header{border-bottom:3px solid var(--ink);padding:14px 20px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+header .logo{font:700 1.1rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+header .logo b{color:var(--acc)}
+header nav a{font:.85rem ui-monospace,Menlo,Consolas,monospace;color:var(--mut);margin-right:12px;text-decoration:none}
+header nav a:hover,header nav a.on{color:var(--acc)}
+main{max-width:780px;margin:0 auto;padding:28px 20px 80px}
+h1{font:700 2.2rem/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.01em;margin:.3em 0 .2em}
+h2{font:700 1.3rem/1.2 ui-monospace,Menlo,Consolas,monospace;margin:2em 0 .5em;padding-top:.6em;border-top:1px dashed var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .3em}
+hr{display:none}
+code{font:.85em ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:3px;word-break:break-all}
+img{max-width:100%;border:2px solid var(--ink);border-radius:4px;display:block;margin:1em 0}
+li{margin:.25em 0}
+.buy{display:inline-block;margin:.4em 0 1em;padding:.5em 1em;border:2px solid var(--ink);background:var(--acc);color:#111;font:700 .9rem ui-monospace,Menlo,Consolas,monospace;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:1.5em}
+.card{display:block;background:var(--card);border:2px solid var(--ink);padding:16px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--acc)}
+.card b{display:block;font:700 1.05rem ui-monospace,Menlo,Consolas,monospace;margin-bottom:4px}
+.card span{color:var(--mut);font-size:.9rem}
+footer{max-width:780px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:.8rem}
+</style></head>
+<body><header><a class="logo" href="./">9000<b>//</b>DOCS</a><nav><a href="./">Home</a><a href="gradient9000.html">Gradient9000</a><a href="hipoly9000.html">HiPoly9000</a><a href="copypaste9000.html" class=on>Copy Paste 9000</a><a href="viewslammer9000.html">View Slammer 9000</a><a href="https://henriquevlopes.github.io/polygon-crusher-9000-docs/">Polygon Crusher 9000</a></nav></header>
+<main><h1>Copy Paste 9000</h1>
+<a class="buy" href="https://hlopes9000.gumroad.com/l/ghswd">Get it on Gumroad →</a>
+<p><em>Version 2.0.13 · 3ds Max 2024+ · Maya 2022+ · Blender 4.2+</em></p>
+<p>Hello, operator. Copy Paste 9000 is a clipboard between 3ds Max, Maya and Blender. Select, <strong>Copy</strong>, switch app, <strong>Paste</strong>. Shape, hard edges, live subdivision, UVs, materials and names arrive as you built them. No FBX export dialogs, no smoothing group clean-up.</p>
+<p>Works in every direction: Max ↔ Maya ↔ Blender, and Max to Max too.</p>
+<hr />
+<h2>1. Install (one script, all apps)</h2>
+<ol>
+<li>Unzip the download.</li>
+<li>Right-click <strong>install.ps1</strong> &gt; <strong>Run with PowerShell</strong>. It finds every installed version of Max, Maya and Blender.</li>
+<li>Restart each app once.</li>
+</ol>
+<p>Then, per app:</p>
+<ul>
+<li><strong>3ds Max</strong>: go to <strong>Customize &gt; Customize User Interface</strong>, category <strong>9000 Toolkit</strong>. Drag <strong>CP9: Copy</strong>, <strong>CP9: Paste</strong> and <strong>CP9: Menu</strong> onto a toolbar, quad menu or hotkey.</li>
+<li><strong>Maya</strong>: a <strong>9000 Toolkit</strong> menu appears, with hotkeys <strong>Ctrl+Shift+C</strong> (copy) and <strong>Ctrl+Shift+V</strong> (paste).</li>
+<li><strong>Blender</strong>: Edit &gt; Preferences &gt; Add-ons, enable <strong>CopyPaste9000</strong>. It lives in the sidebar (N) under the <strong>CopyPaste9000</strong> tab.</li>
+</ul>
+<p>To uninstall: right-click <strong>uninstall.ps1</strong> &gt; <strong>Run with PowerShell</strong>.</p>
+<hr />
+<h2>2. Quick start</h2>
+<ol>
+<li>In app A, select your objects.</li>
+<li><strong>Copy</strong> (CP9: Copy / Ctrl+Shift+C / the Copy button).</li>
+<li>Switch to app B.</li>
+<li><strong>Paste</strong>.</li>
+</ol>
+<p>Paste has no options. It reads what you copied last and does the right thing.</p>
+<hr />
+<h2>3. The Settings panel</h2>
+<p>Open it with <strong>CP9: Menu</strong> (Max), the <strong>9000 Toolkit</strong> menu (Maya) or the <strong>N-panel</strong> (Blender). It can stay open while you work, and your choices travel with each copy.</p>
+<h3>Copy from</h3>
+<ul>
+<li><strong>Selected</strong>: only the selected objects.</li>
+<li><strong>Visible</strong>: everything visible (used when nothing is selected).</li>
+</ul>
+<h3>Include</h3>
+<ul>
+<li><strong>Smoothing Groups</strong>: hard and soft edges. Keep it on.</li>
+<li><strong>Tangents and Binormals</strong>: for normal-mapped assets.</li>
+<li><strong>Subdivision</strong>: sends the cage, not the dense mesh, and rebuilds the subdivision on the other side.</li>
+<li><strong>Textures</strong>: packs the textures into the copy.</li>
+<li><strong>Animation</strong>: bakes keyframes.</li>
+<li><strong>Cameras / Lights</strong>: brings them along.</li>
+</ul>
+<h3>Mode</h3>
+<ul>
+<li><strong>Default (FBX)</strong>: low-poly, game assets, subdivision cages. All UV sets and materials.</li>
+<li><strong>Auto Voxel Detection (FBX + OBJ)</strong>: for mixed scenes. Dense or remeshed meshes go one way, cages the other, automatically.</li>
+<li><strong>Sculpt / Voxels (OBJ)</strong>: high-poly sculpts and voxel meshes. A fast snapshot of what you see, even with millions of polygons.</li>
+</ul>
+<hr />
+<h2>4. Live subdivision</h2>
+<p>Tick <strong>Subdivision</strong> and the base cage travels with a little recipe. On paste it becomes:</p>
+<ul>
+<li><strong>3ds Max</strong>: TurboSmooth (or OpenSubdiv for crease-only models), at the same iterations.</li>
+<li><strong>Maya</strong>: Smooth Mesh Preview, with hard edges kept.</li>
+<li><strong>Blender</strong>: a Subdivision Surface modifier.</li>
+</ul>
+<p>Edge creases come along too.</p>
+<hr />
+<h2>5. What survives the trip</h2>
+<ul>
+<li><strong>Geometry</strong>: quads and n-gons kept (FBX). OBJ mode triangulates.</li>
+<li><strong>Hard edges</strong>: exactly as modelled.</li>
+<li><strong>UVs</strong>: every UV set (FBX). OBJ mode keeps the first.</li>
+<li><strong>Materials</strong>: reused by name, no duplicates.</li>
+<li><strong>Names</strong>: clean names on the other side.</li>
+<li><strong>Scale</strong>: different unit setups paste at the right real-world size.</li>
+<li><strong>Reference images</strong> (Blender image empties): paste as a plane with the picture on it.</li>
+</ul>
+<hr />
+<h2>6. Tips</h2>
+<ul>
+<li><strong>Name clash in Maya?</strong> A dialog asks: <strong>Replace existing</strong>, <strong>Rename pasted</strong> or <strong>Cancel</strong>.</li>
+<li><strong>Heavy sculpt?</strong> Switch to <strong>Sculpt / Voxels</strong> for a much faster copy.</li>
+<li><strong>Mixed scene?</strong> <strong>Auto Voxel Detection</strong> sorts it for you.</li>
+<li>The clipboard always holds the last thing you copied, so you can paste it into several apps.</li>
+</ul>
+<hr />
+<h2>7. FAQ and troubleshooting</h2>
+<p><strong>Nothing happens on Paste.</strong><br />
+Copy something first, in any app. The clipboard lives in <code>%LOCALAPPDATA%\CopyPaste9000\</code>.</p>
+<p><strong>Max: I can't find the buttons.</strong><br />
+Customize &gt; Customize User Interface &gt; category <strong>9000 Toolkit</strong>. Drag <strong>CP9: Copy</strong> and <strong>CP9: Paste</strong> where you like them.</p>
+<p><strong>Blender: no panel.</strong><br />
+Enable <strong>CopyPaste9000</strong> in Preferences &gt; Add-ons, then press <strong>N</strong> in the 3D view.</p>
+<p><strong>My subdivision arrived collapsed.</strong><br />
+Tick <strong>Subdivision</strong> in the Settings panel before you copy.</p>
+<p><strong>PowerShell won't run the installer.</strong><br />
+Right-click install.ps1 &gt; Properties &gt; tick <strong>Unblock</strong>, then try again.</p>
+<hr />
+<h2>8. Support</h2>
+<p>Something weird on the other side? Message me through Gumroad (or reply to your receipt email) with the two apps and their versions, and I'll help.</p>
+<p>Copy. Paste. Done. 🟧</p></main><footer>Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer></body></html>

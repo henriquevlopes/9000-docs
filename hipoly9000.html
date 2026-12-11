@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HiPoly9000 — User Manual</title><meta name="description" content="One-click high-poly for 3ds Max and Maya"><style>
+:root{--bg:#f4f1ea;--ink:#1d1b18;--mut:#6b655c;--acc:#ff6a13;--card:#fffdf8;--line:#d9d2c5;--code:#ece6da}
+@media (prefers-color-scheme:dark){:root{--bg:#16140f;--ink:#ece6da;--mut:#a39b8d;--card:#1f1c16;--line:#3a352b;--code:#2a261e}}
+*{box-sizing:border-box}html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc)}
+header{border-bottom:3px solid var(--ink);padding:14px 20px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+header .logo{font:700 1.1rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+header .logo b{color:var(--acc)}
+header nav a{font:.85rem ui-monospace,Menlo,Consolas,monospace;color:var(--mut);margin-right:12px;text-decoration:none}
+header nav a:hover,header nav a.on{color:var(--acc)}
+main{max-width:780px;margin:0 auto;padding:28px 20px 80px}
+h1{font:700 2.2rem/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.01em;margin:.3em 0 .2em}
+h2{font:700 1.3rem/1.2 ui-monospace,Menlo,Consolas,monospace;margin:2em 0 .5em;padding-top:.6em;border-top:1px dashed var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .3em}
+hr{display:none}
+code{font:.85em ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:3px;word-break:break-all}
+img{max-width:100%;border:2px solid var(--ink);border-radius:4px;display:block;margin:1em 0}
+li{margin:.25em 0}
+.buy{display:inline-block;margin:.4em 0 1em;padding:.5em 1em;border:2px solid var(--ink);background:var(--acc);color:#111;font:700 .9rem ui-monospace,Menlo,Consolas,monospace;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:1.5em}
+.card{display:block;background:var(--card);border:2px solid var(--ink);padding:16px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--acc)}
+.card b{display:block;font:700 1.05rem ui-monospace,Menlo,Consolas,monospace;margin-bottom:4px}
+.card span{color:var(--mut);font-size:.9rem}
+footer{max-width:780px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:.8rem}
+</style></head>
+<body><header><a class="logo" href="./">9000<b>//</b>DOCS</a><nav><a href="./">Home</a><a href="gradient9000.html">Gradient9000</a><a href="hipoly9000.html" class=on>HiPoly9000</a><a href="copypaste9000.html">Copy Paste 9000</a><a href="viewslammer9000.html">View Slammer 9000</a><a href="https://henriquevlopes.github.io/polygon-crusher-9000-docs/">Polygon Crusher 9000</a></nav></header>
+<main><h1>HiPoly9000</h1>
+<a class="buy" href="https://hlopes9000.gumroad.com/l/hipoly9000">Get it on Gumroad →</a>
+<p><em>3ds Max 1.5 (Max 2024–2027) · Maya 1.4 (Maya 2026, Windows)</em></p>
+<p>Greetings, operator. HiPoly9000 turns a blockout, a Boolean mess or a kitbash into one clean, dense, smooth high-poly surface. Ready to bake. One button: <strong>CHONK IT</strong>. No sculpting pass, no round-trip to another app.</p>
+<p>Jump to: <strong>3ds Max</strong> (sections 1–5) · <strong>Maya</strong> (sections 6–9) · <strong>FAQ</strong> (10)</p>
+<hr />
+<h2>3ds Max</h2>
+<h2>1. Install (about 30 seconds)</h2>
+<ol>
+<li>Close 3ds Max completely.</li>
+<li>Unzip the download anywhere.</li>
+<li>Double-click <strong>install.bat</strong>.</li>
+<li>Pick <strong>[I] Install</strong>, then your Max version (or <strong>[A]</strong> for all of them).</li>
+<li>Start Max. <strong>HiPoly9000</strong> is in the Modifier List under <strong>9000 Toolkit</strong>.</li>
+</ol>
+<p>No admin rights needed. To uninstall, run install.bat again and pick <strong>[U] Uninstall</strong>.</p>
+<p><strong>Windows blocked the files?</strong> Right-click install.ps1 &gt; Properties &gt; tick <strong>Unblock</strong> &gt; OK. Same for install.bat if needed.</p>
+<h2>2. Quick start</h2>
+<ol>
+<li>Select a mesh.</li>
+<li>Add the <strong>HiPoly9000</strong> modifier.</li>
+<li>Set <strong>Resolution</strong>: smaller = more detail, more polygons. A grid shows the size while you adjust it.</li>
+<li>Press <strong>CHONK IT</strong>.</li>
+</ol>
+<p>That's it. Tweak a setting and press CHONK IT again: if nothing big changed, it reuses the last build, so small tweaks are fast.</p>
+<h2>3. The settings</h2>
+<ul>
+<li><strong>Resolution</strong>: the one dial for detail. Smaller = finer, heavier, slower.</li>
+<li><strong>Smoothing</strong>: how many smoothing passes. More = rounder.</li>
+<li><strong>Auto Update</strong>: rebuilds when you change a setting. Never on its own.</li>
+<li><strong>Weld Parts</strong>: melts separate pieces into one watertight surface. Off (the default) keeps them apart and builds faster.</li>
+<li><strong>Sharps</strong> (Off / Booleans / Materials): what stays crisp. See section 4.</li>
+<li><strong>Decimate</strong>: tick it and set the percent of triangles to keep. A much lighter mesh that looks the same, in a fraction of ProOptimizer's time. Changing only the percent updates almost instantly.</li>
+<li><strong>Fix Scale</strong>: appears when the object is scaled unevenly or mirrored. One click moves the scale into an XForm, so the result isn't stretched. Undo works.</li>
+<li><strong>Save in Scene</strong>: keeps the built result in the file for an instant reopen. Off by default, so scenes stay small.</li>
+<li><strong>Advanced</strong>: Smoothing Style (Soft / Fast / Laplacian), Radius (how far each pass reaches) and Thickness (grow or shrink the whole result).</li>
+</ul>
+<h2>4. Sharp Details: soft body, crisp cuts</h2>
+<p><strong>With Booleans</strong></p>
+<ol>
+<li>Stack it like this: <strong>HiPoly9000 &gt; Boolean &gt; HiPoly9000</strong>.</li>
+<li>In the top HiPoly9000, set <strong>Sharps</strong> to <strong>Booleans</strong>.</li>
+<li>In the <strong>Sharp Details</strong> rollout, tick the cutters you want crisp.</li>
+</ol>
+<p>Move a cutter, rebuild, and the sharp edge follows.</p>
+<p><strong>With Materials (no Boolean needed)</strong>
+Give each side of an edge its own material and set <strong>Sharps</strong> to <strong>Materials</strong>. Every corner where two materials meet stays crisp.</p>
+<p>In the Sharp Details rollout: <strong>Resolution</strong> (smaller = crisper), <strong>Smoothing</strong> (Off to Max), and <strong>Reach</strong> and <strong>Blend</strong> for how the cuts meet the body, with a live preview while you drag.</p>
+<h2>5. HiPoly Manager 9000</h2>
+<p>Click <strong>Manager</strong> at the bottom of the modifier. You see every HiPoly9000 object in one list, and can <strong>Build</strong>, <strong>Bake</strong>, <strong>Restore</strong>, set <strong>Auto Update</strong>, <strong>Decimate</strong> and <strong>Resolution</strong> for many objects at once.</p>
+<p><strong>Bonus: clean OBJ bakes.</strong> Max writes the smooth normals of rotated objects the wrong way in OBJ files. With HiPoly9000 installed, they're fixed in the file right after export. No Reset XForm, keep your modifiers.</p>
+<hr />
+<h2>Maya</h2>
+<h2>6. Install (about 10 seconds)</h2>
+<ol>
+<li>Unzip and start Maya 2026.</li>
+<li>Drag <strong>drag_into_maya.py</strong> into the viewport.</li>
+<li>A <strong>HiPoly9000</strong> shelf tab appears. No restart.</li>
+</ol>
+<p>To update or uninstall, drag the same file in again and choose <strong>Update</strong> or <strong>Uninstall</strong>.</p>
+<p><strong>No shelf tab?</strong> Windows &gt; Settings/Preferences &gt; Plug-in Manager, tick <strong>Loaded</strong> and <strong>Auto load</strong> next to HiPoly9000.mll.</p>
+<h2>7. Quick start</h2>
+<ol>
+<li>Select your mesh.</li>
+<li>Click the button on the <strong>HiPoly9000</strong> shelf. The HiPoly9000 window opens.</li>
+<li>Click <strong>CHONK IT</strong>.</li>
+</ol>
+<p>The original stays hidden underneath. HiPoly sits in the construction history, so you can keep editing the blockout and the high-poly follows.</p>
+<p>The line at the top of the window tells you where you are: green <strong>HiPoly is on…</strong>, grey <strong>No HiPoly on… yet</strong>, or <strong>Baked</strong>. Hover over any setting for a longer explanation.</p>
+<h2>8. The settings</h2>
+<p><strong>Remesh</strong></p>
+<ul>
+<li><strong>Detail size</strong>: the smallest detail kept. Smaller = more detail, more triangles. <strong>Auto</strong> picks a size from the object.</li>
+<li><strong>Smoothness</strong>: how round the surface gets. 0 stays blocky.</li>
+<li><strong>Smooth type</strong>: Gaussian (soft) or Mean (firmer).</li>
+</ul>
+<p><strong>Reduce</strong></p>
+<ul>
+<li><strong>Reduce to %</strong>: 100 keeps everything, 50 keeps about half. Flat areas lose triangles first.</li>
+<li><strong>Smooth normals</strong>: soft shading on the result. Switch off on huge meshes for speed.</li>
+</ul>
+<p><strong>Buttons</strong></p>
+<ul>
+<li><strong>Bake</strong>: the result becomes the object's own mesh. A hidden backup of the original goes into <strong>HiPoly9000_backups</strong>.</li>
+<li><strong>Revert Bake</strong>: brings the original back from that backup. Tick <strong>Re-apply settings</strong> to get HiPoly back too.</li>
+<li><strong>Remove</strong>: takes HiPoly off. The mesh looks exactly as before.</li>
+</ul>
+<p>The same settings are in the Attribute Editor (Ctrl+A) and the Channel Box.</p>
+<h2>9. Sharp Details in Maya</h2>
+<p><strong>With Booleans</strong></p>
+<ol>
+<li>Select two overlapping meshes and use <strong>Mesh &gt; Booleans &gt; Difference</strong> (Union and Intersection work too).</li>
+<li><strong>Don't delete history</strong> after the Boolean. HiPoly reads it.</li>
+<li>Select the result and click <strong>CHONK IT</strong>.</li>
+<li>In <strong>Sharp Details</strong>, set <strong>Crisp edges</strong> to <strong>Booleans</strong>.</li>
+</ol>
+<p>Move a cutter in the Outliner and the cut and the remesh update.</p>
+<p><strong>With Material Borders</strong>
+Assign a different material to the faces on each side of an edge, <em>before</em> CHONK IT. Then set <strong>Crisp edges</strong> to <strong>Material Borders</strong>.</p>
+<p><strong>Detail</strong>, <strong>Reach</strong>, <strong>Smoothing</strong> and <strong>Blend</strong> tune the cuts in both modes.</p>
+<hr />
+<h2>10. FAQ and troubleshooting</h2>
+<p><strong>Does it keep my UVs or material IDs?</strong><br />
+No. The surface is rebuilt from scratch, so the high-poly has no UVs. For baking you only need UVs on the low-poly. (Maya keeps your shading groups.)</p>
+<p><strong>Is it a retopology tool?</strong><br />
+No. It makes a dense mesh for baking, printing and high-poly export, not clean quads for rigging.</p>
+<p><strong>A build is taking forever.</strong><br />
+Press <strong>Esc</strong>. The previous result stays. Use a bigger Resolution / Detail size and build again.</p>
+<p><strong>Max: the modifier isn't in the list.</strong><br />
+Run install.bat again, check it shows <strong>[x] INSTALLED</strong> for your Max version, and that you started that same version.</p>
+<p><strong>Max: "Install failed / Access denied".</strong><br />
+Close every 3ds Max window first. Windows locks the plugin while Max runs.</p>
+<p><strong>Maya: "No Boolean in this object's history".</strong><br />
+The history was deleted after the Boolean. Undo back, or make the Boolean again.</p>
+<p><strong>Maya 2024 or 2025?</strong><br />
+Not supported yet. Maya 2026 only, for now.</p>
+<hr />
+<h2>11. Support</h2>
+<p>Something acting weird? Message me through Gumroad (or reply to your receipt email) and I'll sort it out. Please include your Max or Maya version. For Max, the log helps a lot:</p>
+<p><code>%LOCALAPPDATA%\Autodesk\3dsMax\&lt;version&gt; - 64bit\ENU\Network\Max.log</code> (search for "HiPoly9000")</p>
+<p>Now go CHONK something. 🟧</p></main><footer>Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer></body></html>

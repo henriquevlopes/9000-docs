@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>View Slammer 9000 — User Manual</title><meta name="description" content="One-handed view snap for 3ds Max"><style>
+:root{--bg:#f4f1ea;--ink:#1d1b18;--mut:#6b655c;--acc:#ff6a13;--card:#fffdf8;--line:#d9d2c5;--code:#ece6da}
+@media (prefers-color-scheme:dark){:root{--bg:#16140f;--ink:#ece6da;--mut:#a39b8d;--card:#1f1c16;--line:#3a352b;--code:#2a261e}}
+*{box-sizing:border-box}html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc)}
+header{border-bottom:3px solid var(--ink);padding:14px 20px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+header .logo{font:700 1.1rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+header .logo b{color:var(--acc)}
+header nav a{font:.85rem ui-monospace,Menlo,Consolas,monospace;color:var(--mut);margin-right:12px;text-decoration:none}
+header nav a:hover,header nav a.on{color:var(--acc)}
+main{max-width:780px;margin:0 auto;padding:28px 20px 80px}
+h1{font:700 2.2rem/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.01em;margin:.3em 0 .2em}
+h2{font:700 1.3rem/1.2 ui-monospace,Menlo,Consolas,monospace;margin:2em 0 .5em;padding-top:.6em;border-top:1px dashed var(--line)}
+h3{font-size:1.05rem;margin:1.4em 0 .3em}
+hr{display:none}
+code{font:.85em ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:3px;word-break:break-all}
+img{max-width:100%;border:2px solid var(--ink);border-radius:4px;display:block;margin:1em 0}
+li{margin:.25em 0}
+.buy{display:inline-block;margin:.4em 0 1em;padding:.5em 1em;border:2px solid var(--ink);background:var(--acc);color:#111;font:700 .9rem ui-monospace,Menlo,Consolas,monospace;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:1.5em}
+.card{display:block;background:var(--card);border:2px solid var(--ink);padding:16px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--acc)}
+.card b{display:block;font:700 1.05rem ui-monospace,Menlo,Consolas,monospace;margin-bottom:4px}
+.card span{color:var(--mut);font-size:.9rem}
+footer{max-width:780px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:.8rem}
+</style></head>
+<body><header><a class="logo" href="./">9000<b>//</b>DOCS</a><nav><a href="./">Home</a><a href="gradient9000.html">Gradient9000</a><a href="hipoly9000.html">HiPoly9000</a><a href="copypaste9000.html">Copy Paste 9000</a><a href="viewslammer9000.html" class=on>View Slammer 9000</a><a href="https://henriquevlopes.github.io/polygon-crusher-9000-docs/">Polygon Crusher 9000</a></nav></header>
+<main><h1>View Slammer 9000</h1>
+<a class="buy" href="https://hlopes9000.gumroad.com/l/view-slammer-9000">Get it on Gumroad →</a>
+<p><em>Version 2.1 · 3ds Max 2024–2027 · Windows</em></p>
+<p>Hey operator. View Slammer 9000 snaps your view to Front, Back, Left, Right, Top or Bottom without leaving the mouse. No ViewCube, no hunting for keys. Orbit, tap Alt, slam.</p>
+<hr />
+<h2>1. Install (about 30 seconds)</h2>
+<ol>
+<li>Close 3ds Max.</li>
+<li>Unzip anywhere and double-click <strong>install.bat</strong>.</li>
+<li>Type the number of your Max version and press Enter (or <strong>A</strong> for all of them).</li>
+<li>Start Max. The plugin loads on its own.</li>
+</ol>
+<p><strong>Check it worked:</strong> press <strong>F11</strong> to open the MAXScript Listener. You should see:
+<code>[ViewSlammer] View Slammer 9000 GUP loaded.</code></p>
+<p><strong>Manual install:</strong> copy the <code>ViewSlammer9000.gup</code> from the matching <code>maxYYYY</code> folder into
+<code>%LOCALAPPDATA%\Autodesk\3dsMax\&lt;YEAR&gt; - 64bit\ENU\plugins\</code> and restart Max.</p>
+<hr />
+<h2>2. How to slam</h2>
+<ol>
+<li>Start orbiting with the <strong>middle mouse button</strong> (no Alt yet).</li>
+<li>While still dragging, press <strong>Alt</strong>.</li>
+<li>The view jumps to the closest standard view and frames your selection (or the whole scene if nothing is selected). A small label shows which view.</li>
+<li>Let go. The view stays there.</li>
+</ol>
+<p><strong>Normal orbit still works:</strong> hold <strong>Alt first</strong>, then the middle mouse button. That's Max's own orbit, untouched.</p>
+<hr />
+<h2>3. Perspective / Orthographic</h2>
+<p><strong>Alt + middle-click</strong> (press and release, no drag) switches the active view between Perspective and Orthographic.</p>
+<hr />
+<h2>4. Good to know</h2>
+<ul>
+<li>Works in any viewport, any layout.</li>
+<li>Camera and light views are left alone.</li>
+<li>Native C++ plugin: zero script overhead, Max stays fast.</li>
+<li>Select what you want framed <em>before</em> you slam.</li>
+</ul>
+<hr />
+<h2>5. FAQ and troubleshooting</h2>
+<p><strong>"Copy failed" during install.</strong><br />
+Max is open with the plugin loaded. Close it and run the installer again.</p>
+<p><strong>No line in the Listener.</strong><br />
+Check <code>ViewSlammer9000.gup</code> is in the plugins folder above, and that Max was fully closed and reopened.</p>
+<p><strong>It snaps when I just want to orbit.</strong><br />
+Press Alt <em>before</em> the middle mouse button. The snap only fires when Alt comes during a middle-mouse drag.</p>
+<p><strong>The view zooms after snapping.</strong><br />
+That's on purpose: it frames your selection. Select the object you want framed first.</p>
+<p><strong>Mac?</strong>
+3ds Max is Windows only, so View Slammer is too.</p>
+<hr />
+<h2>6. Uninstall</h2>
+<p>Run <strong>uninstall.bat</strong> and pick the Max version (or <strong>A</strong> for all). Or delete <code>ViewSlammer9000.gup</code> from the plugins folder.</p>
+<hr />
+<h2>7. Support</h2>
+<p>Questions or a weird snap? Message me through Gumroad (or reply to your receipt email).</p>
+<p>Now go slam some views. 🟧</p></main><footer>Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer></body></html>
