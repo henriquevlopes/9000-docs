@@ -17,7 +17,7 @@ The crush aims for your target, but some things stop it early:
 - **Broken geometry.** Duplicate or zero-area faces block collapses. Clean
   Mesh runs by itself on meshes with many duplicate vertices or zero-area
   triangles. Otherwise the report says the mesh may be broken and suggests
-  [Clean Mesh](features/clean-mesh.md). If Clean Mesh is already on, it says
+  [Clean Mesh](panel/reduce.md#settings). If Clean Mesh is already on, it says
   the mesh cannot be reduced further without breaking its shape.
 
 The report only raises this warning when the result is clearly above the
@@ -44,8 +44,7 @@ different thing: it deletes loose bits before the crush, on purpose.
 An object is left untouched, and named in the report, when it:
 
 - has no geometry after modifiers,
-- has fewer than 4 triangles, or
-- gets no triangles in a [Budget](features/target-modes.md#budget) crush.
+- has fewer than 4 triangles.
 
 If every selected object is already at or below the target, the copies are left
 unchanged and the report says so.
@@ -57,24 +56,22 @@ unchanged and the report says so.
 On a scan-like mesh, almost every edge has a small bend because of surface
 noise. Treating all of them as sharp would lock the whole mesh.
 
-So the **Scan**, **Organic** and **Cloth** sources do not keep angle-sharp
-edges, and on a model that reads as a scan under another source,
-angle-based detection is skipped as well. Only the edges you marked Sharp in
-Blender are kept. Show Hard Edges says "Looks like a scan: only marked Sharp
-kept".
+So the **Scan**, **Organic** and **Cloth** types keep no hard creases, and
+on a model that reads as a scan under another type, crease detection is
+skipped as well. Only the edges you marked Sharp in Blender are kept.
 
 If you want specific edges kept on a scan, mark them Sharp yourself first.
 
 ## Sharps
 
-- **Sharps** is skipped on sources over 1 million triangles.
+- **Sharps** is skipped on models over 1 million triangles.
 - On a low-poly model where bevel edges cover most of the surface (a game
   weapon), the bevels ease off so the shape is still followed. For crisp hard
-  edges there, use Decimate rather than Remesh.
-- A hard-surface source falls back to the usual method (not the
+  edges there, use Crush rather than Quadify.
+- The Hard Surface type falls back to the usual method (not the
   HiPoly-style one) with Textures on, several materials, Symmetry, protected
   areas, keeping under 5%, or low-poly kits it cannot bring down to the
-  target. See [Source Types](features/source-types.md).
+  target. See [Model Types](features/source-types.md).
 
 ## Very low targets on dense CAD
 
@@ -87,24 +84,24 @@ If that matters for your export or for baking, raise the target.
 
 ---
 
-## Remesh
+## Quadify
 
-- Remesh makes quads (and, on models of many loose parts, some triangles
+- Quadify makes quads (and, on models of many loose parts, some triangles
   joined into quads). It lands close to the count you ask for, usually within
   a few percent. A CAD part with many holes can need more quads than you
   asked for (a block with many holes needs at least about 1,240); the status
   line says so.
 - A quad remesh rounds off fine detail finer than a quad. On low-poly hard
-  surface with many bevels, Decimate keeps hard edges crisper.
+  surface with many bevels, Crush keeps hard edges crisper.
 - Thin walls and bars at low counts can tear. Models that are not one clean
   surface (triangle soups, self-crossing sheets) can fail or come out as
   loose pieces. Switch on **Rebuild Surface** for those: it rebuilds a closed
   skin, but loses detail finer than its grid and your Sharp marks.
-- Remesh does not use LODs, Clean Mesh, Protect, Import and Crush or the
-  flat-area options.
+- Quadify does not use Clean Mesh, Protect, Import and Crush or the
+  flat-area options. Its LODs are made at export, as a Crush of the result.
 - The quad engine's result differs slightly between processor types (Apple
   Silicon vs Intel). The same computer always gives the same mesh.
-- On Linux ARM64 there is no quad engine, so only Decimate is available.
+- On Linux ARM64 there is no quad engine, so only Crush is available.
 - Quad Density: a part smaller than a big quad loses its shape under **Less
   Detail**.
 
@@ -167,9 +164,9 @@ Original** on, or with LODs. See
 ## Platform
 
 - **Blender 4.2 or later.** 4.2 is the lowest version the extension accepts
-  and has not been tested; the add-on is tested on Blender 5.2.
+  and has not been tested; the add-on is tested on Blender 5.3.
 - **Windows x64, Linux x64, Linux ARM64, macOS Apple Silicon and macOS
-  Intel** have a bundled Decimate engine. Remesh (the quad engine) is bundled
+  Intel** have a bundled Crush engine. Quadify (the quad engine) is bundled
   for Windows x64, Linux x64 and macOS (Apple Silicon and Intel), not for
   Linux ARM64.
 - The add-on needs its native binary. There is no Python fallback. If the

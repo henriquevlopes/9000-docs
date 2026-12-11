@@ -6,18 +6,19 @@ gigabytes of memory, or fails. **Import and Crush** skips that step. The
 engine reads the file itself, crushes it, and only the crushed result is
 built in Blender.
 
-Find it as the **Import and Crush...** button under **Crush** in the panel, or
-in **File > Import > Polygon Crusher: Import and Crush**.
+Find it in **File > Import > Polygon Crusher: Import and Crush (.obj/.ply/.stl)**.
 
 ---
 
 ## How to use it
 
-1. Click **Import and Crush...** and pick an **.obj**, **.ply** or **.stl** file.
-2. In the file browser's side panel, set the **Target** (Percent, Count or
-   Triangles), **Keep UVs (and textures)**, **Clean Mesh** with its Scan Repair
-   switches and, for OBJ files, **OBJ is Y up**.
-3. Click **Import and Crush**. The progress bar under the panel shows
+1. Choose **File > Import > Polygon Crusher: Import and Crush** and pick an
+   **.obj**, **.ply** or **.stl** file.
+2. In the file browser's side panel, set **Reduction** (the share of
+   triangles that goes), **Keep UVs (and textures)**, **Clean Mesh** with its
+   scan repair switches (Cut Floor, Remove Spikes, Fill Holes) and, for OBJ
+   files, **OBJ is Y up**.
+3. Click **Import and Crush**. The progress bar in the panel shows
    "Reading" while the file loads and the crush percentage after that.
 
 The result appears in the **Crushed** collection, named after the file,
@@ -44,12 +45,12 @@ wrong. Scans do not have those.
 
 ## Settings that apply
 
-The file browser shows the **Target**, **Keep UVs (and textures)**, **Clean
-Mesh** with the three **Scan Repair** switches, and **OBJ is Y up**. Hard
+The file browser shows **Reduction**, **Keep UVs (and textures)**, **Clean
+Mesh** with its three scan repair switches, and **OBJ is Y up**. Hard
 edges are used as set in the panel. **Shading**, **Protect**, **Bake** and
 **LODs** do not apply, because there is no original mesh in Blender to read
 them from. Crush the result again from the panel if you need a bake or LODs.
-Import and Crush always makes a triangle result (Decimate).
+Import and Crush always makes a triangle result (Crush).
 
 ## Clean Mesh runs by itself when needed
 
@@ -57,7 +58,7 @@ Most exported scans are split along their UV seams (every seam vertex is
 stored twice). Crushed as they are, they crack open along the seams. The
 engine checks the file and, when 2% or more of the vertices sit on another
 vertex, or 2% or more of the faces have no area, it runs
-[Clean Mesh](clean-mesh.md) first. The report says so: "Clean Mesh ran by
+Clean Mesh first. The report says so: "Clean Mesh ran by
 itself (file is split along its seams)".
 
 ## Textures

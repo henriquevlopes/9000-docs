@@ -2,38 +2,40 @@
 
 ## Download
 
-Purchase and download the latest `.zip` file from the [Superhive store](#).
+Get the latest `polygon_crusher_9000-<version>.zip` from
+[Gumroad](https://hlopes9000.gumroad.com/l/polygon-crusher-9000) or
+Superhive (Blender Market).
 
-!!! warning "Don't unzip the file"
-    Blender installs add-ons directly from the `.zip`. Do **not** extract it first.
+!!! warning "Don't unzip it"
+    Blender installs extensions straight from the `.zip`. Leave it zipped.
 
 ## Install in Blender
 
-1. Open Blender
-2. Go to **Edit → Preferences → Get Extensions**
-3. Choose **Install from Disk…**
-4. Select the downloaded `polygon_crusher_9000-<version>.zip`
-5. Enable the add-on under the **Add-ons** tab if it is not enabled automatically
+1. Open **Edit > Preferences > Get Extensions**.
+2. Click the small arrow at the top right and choose **Install from Disk...**
+3. Pick the `.zip`.
+4. Done. The add-on is switched on by itself.
+
+You can also drag the `.zip` from your file browser onto the Blender
+window.
+
+## Open the panel
+
+- Press <kbd>N</kbd> in the 3D Viewport to open the sidebar.
+- Click the **Polygon Crusher 9000** tab.
 
 ## Requirements
 
-- **Blender 4.2 or later.** 4.2 is the lowest version the extension accepts
-  and has not been tested; the add-on is tested on the newest Blender.
-- Windows (x64), Linux (x64), or macOS (Apple Silicon or Intel).
-  **Remesh** (the quad tool) works on those. On Linux ARM64 only
-  **Decimate** is available, and the panel says the quad engine is not
-  available.
-
-## Open the Panel
-
-The add-on has its own tab in the **3D Viewport sidebar**:
-
-- Press **N** to open the sidebar (if it's not visible)
-- Click the **Polygon Crusher 9000** tab
-
-(Before 2.8.1 the panel lived in the shared **9000 Toolkit** tab.)
+- **Blender 4.2 or later.** Tested on the newest Blender (5.3).
+- **Windows** (x64), **Linux** (x64), **macOS** (Apple Silicon or Intel).
+  On Linux ARM64 only **Crush** works; the panel says when the quad engine
+  is missing.
 
 ## Updating
 
-To update to a newer version, download the new `.zip` from your Superhive account and install it following the same steps above.
-Blender will replace the existing add-on automatically.
+Install the new `.zip` the same way. Blender replaces the old version.
+
+!!! tip "Missing buttons after an update?"
+    If parts of the panel vanish after an update, an old file may be mixed
+    with the new ones. Remove the add-on in **Preferences > Add-ons**,
+    restart Blender and install the new `.zip` again.

@@ -1,58 +1,78 @@
+# Polygon Crusher 9000
+
 ![Polygon Crusher 9000](assets/PolygonCrusher9000_header.jpg)
 
-## What is Polygon Crusher 9000?
+## What is it?
 
-Polygon Crusher 9000 is a Blender add-on that makes heavy models light. It
-does two jobs:
+Polygon Crusher 9000 is a Blender add-on that puts heavy models on a diet.
+Millions of triangles go in, a light model comes out, and it still looks
+like the original. It does two jobs:
 
-- **Decimate** reduces the triangle count and keeps the shape, the shading,
-  the textures and the hard edges.
-- **Remesh** rebuilds the model as clean, even quads, at the quad count you
-  ask for.
+- **Crush** cuts the triangle count and keeps the shape, the shading, the
+  textures and the hard edges.
+- **Quadify** rebuilds the model as clean, even quads, at the count you ask
+  for.
 
-You tell it what kind of model you have (a scan, an AI model, a CAD part,
-a character, a garment), how much you want left, and what to keep. The
-rest is automatic. The work runs in a separate process, so Blender stays
-responsive, and you can cancel at any time.
+Around those two buttons sits a whole workshop for scans: find and cut the
+ground, glaze a car's windows, smooth out a bad patch, heal a smeared
+texture, then export straight to Unity, Unreal, Godot, the web or a 3D
+printer. The original is always kept, so nothing you try is final.
 
-Built for: 3D scans, sculpts, AI-generated models, hard-surface and CAD
-parts, clothing, and LODs for games.
+Built for 3D scans, sculpts, AI models, hard-surface and CAD parts,
+clothing, and game LODs.
 
-[Get Started](getting-started/installation.md) · [What's New](whats-new.md) · [Settings Reference](settings.md) · [Limits](limits.md)
+[Quick Start](quick-start.html) · [What's New](whats-new.html) · [The Panel](panel.html) · [Limits](limits.html)
 
----
+## Simple or Pro
+
+The panel has two faces. Flip the **Pro** switch in the panel header.
+
+- **Simple**: pick Crush or Quadify, the amount, what to keep, press the
+  button. That's the whole game.
+- **Pro**: the same, plus four steps that walk you from a raw scan to
+  finished files: **Clean Up**, **Reduce**, **Polish** and **Export**.
+  Only the step you are on is shown, so it never turns into a wall of
+  buttons.
 
 ## Features
 
-- **Source type** — pick **Auto**, **Scan**, **AI**, **CAD**, **Hard Surface**, **Organic** or **Cloth**, and the method for that kind of model is used. See [Source Types](features/source-types.md).
-- **Decimate or Remesh** — reduce triangles, or rebuild the model as quads. See [Target Modes](features/target-modes.md) and [Remesh](features/remesh.md).
-- **Keep what matters** — **Shading**, **Textures** and, for hard-surface and CAD parts, **Sharps**. With Shading and Textures both off you get the shape only, closed and ready to 3D print. See [Hard Surface and Sharps](features/hard-surface.md).
-- **Exact targets** — ask for 80% and you get 80%. Ask for 5,000 triangles and you get 5,000. Remesh lands close to the quad count you ask for. Some options can stop a crush above the target, so check the report. See [Limits](limits.md).
-- **Three ways to set the amount** — **Percent**, **Count** (per object), or **Budget** (one total for the whole selection).
-- **Quad Density** — paint where you want smaller or larger quads. See [Quad Density](features/quad-density.md).
-- **Symmetry** — a mirrored model stays mirrored, on X, Y or Z or the axis of its Mirror modifier.
-- **Show Hard Edges** — see in the viewport which edges will be kept before you crush. See [Show Hard Edges](features/show-hard-edges.md).
-- **Protect Areas** — paint or select the parts that must keep their detail. See [Protect Areas](features/protect.md).
-- **Clean Mesh and Scan Repair** — close cracks and holes, cut the floor, remove spikes. See [Clean Mesh and Scan Repair](features/clean-mesh.md).
-- **Import and Crush** — crush an OBJ, PLY or STL file straight from disk, for scans too big for Blender's importers. See [Import and Crush](features/import-crush.md).
-- **Bake maps** — bake a normal map and a base color map onto the result, with an **Undo Bake** button. See [Bake Maps and Auto UVs](features/bake-maps.md).
-- **LODs in one click** — build a whole LOD chain from the original. See [LODs](features/lods.md).
-- **Rigs, shape keys and vertex colors carry over.** See [Rigs, Shape Keys and Vertex Colors](features/carry-over.md).
-- **Revert** — delete the result and bring back the original. See [Keep Original and Revert](features/revert.md).
-- **Modifier-aware** — works on the *evaluated* mesh, so booleans, subdivision and the rest of the stack are included. The original keeps its modifiers.
-- **Live progress and Cancel** — the main button becomes a progress bar and a **Cancel** button while it works.
-
----
+- **Crush or Quadify** with an exact amount: ask for 6,298 triangles, get
+  6,298. See [Reduce](reduce.html) and [Quadify](remesh.html).
+- **Model types**: Auto, Scan, AI, CAD, Hard Surface, Organic or Cloth, each
+  with the method made for it. See [Model Types](source-types.html).
+- **Keep what matters**: Shading, Textures, Sharps and Symmetry. See
+  [Hard Surface and Sharps](hard-surface.html).
+- **Check Model**: holes, cracks, spikes, flipped and hidden faces shown in
+  colour on the model, fixed in one click. See [Clean Up](clean-up.html).
+- **Cut**: find the ground, walls and loose bits, cut a base, or draw a shape
+  round anything that should go. See [Cut](cut.html).
+- **Fill**: glass for windows, chrome for shiny metal, a see-through card for
+  grilles and nets. **Find Windows** glazes a scanned car by itself. See
+  [Fill](fill.html).
+- **Fix Shape**: take a bump off, smooth, flatten, rebuild as a cylinder,
+  sphere or box, or copy the good side over the bad one. See
+  [Fix Shape](fix-shape.html).
+- **Fix Texture**: heal, clone, fix colour, shadows, shine and stretching on
+  the scan's own texture. See [Fix Texture](fix-texture.html).
+- **Polish**: finds folds and points off the surface on the result and
+  smooths just those spots. See [Polish](polish.html).
+- **Bake** a normal map and a base colour map onto the result. See
+  [Bake Maps](bake-maps.html).
+- **Export** for Unity, Unreal, Godot, the web, Sketchfab, AR, VR or a 3D
+  printer, with LODs and collision shapes. See [Export](export.html).
+- **Rigs, shape keys and vertex colours** come along. See
+  [Rigs, Shape Keys and Vertex Colours](carry-over.html).
+- **Import and Crush**: crush an OBJ, PLY or STL straight from disk, for
+  scans too big for Blender's importers. See [Import and Crush](import-crush.html).
+- **Show Original** and **Revert**: flip between result and original, or
+  throw the result away. See [Compare and Revert](revert.html).
+- **Works on what you see**: modifiers are included, the original keeps
+  its stack. While it works the button turns into a progress bar and
+  **Cancel** (or <kbd>Esc</kbd>).
 
 ## Requirements
 
 | | |
 |---|---|
-| **Blender** | 4.2 or later. 4.2 is the lowest version the extension accepts and has not been tested; the add-on is tested on the newest Blender |
-| **OS** | Windows (x64), Linux (x64; ARM64 for Decimate), macOS (Apple Silicon and Intel) |
-
----
-
-## Support
-
-Questions or issues? Email [henriquevlopes@gmail.com](mailto:henriquevlopes@gmail.com)
+| **Blender** | 4.2 or later. Tested on the newest Blender (5.3). |
+| **OS** | Windows (x64), Linux (x64; ARM64 for Crush only), macOS (Apple Silicon and Intel) |

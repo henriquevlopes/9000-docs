@@ -1,9 +1,14 @@
-# Rigs, Shape Keys and Vertex Colors
+# Rigs, Shape Keys and Vertex Colours
 
 The crushed copy keeps what the original carried per vertex. You don't need
-to re-rig, re-paint or re-bake anything. This happens on every Decimate, LOD and
-Budget part, with no setting to turn on. Remesh keeps vertex colors and, with
-**Textures** on, UVs and materials.
+to re-rig, re-paint or re-bake anything. This happens on every Crush and LOD, with no
+setting to turn on. Quadify keeps the rig (vertex groups and the Armature
+modifier), shape keys, vertex colours and, with **Textures** on, UVs and
+materials.
+
+Both also tidy the carried weights: each point's weights add up to 1, and
+only the 4 strongest bones are kept (only when the original used 4 or fewer,
+so rigs that need more are left alone).
 
 ---
 
@@ -44,7 +49,7 @@ average, in every pose tested.
   copy as it looks. Weights, the rig and colors still carry over.
 - **Vertex colors on huge meshes.** Sources over 3 million triangles skip the
   vertex color step, and the report says so. Bake **Base Color** instead (see
-  [Bake Maps and Auto UVs](bake-maps.md)). Rigs and shape keys are still
+  [Bake Maps](bake-maps.md)). Rigs and shape keys are still
   carried at any size.
 - **Envelope-only rigs.** An Armature modifier that deforms by bone envelopes,
   with no vertex groups on the mesh, is not carried: the crushed copy keeps

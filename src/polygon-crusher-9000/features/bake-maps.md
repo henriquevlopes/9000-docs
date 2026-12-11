@@ -1,17 +1,16 @@
-# Bake Maps and Auto UVs
+# Bake Maps
 
 Crush can bake the original's detail onto the low-poly copy as texture maps.
 It connects the maps in the copy's materials, so the result looks right
 straight away.
 
-Tick **Bake to Textures** in **Advanced → Extra Steps**. It shows two toggle
-buttons:
+Open **Reduce > Settings > Bake**. Two buttons:
 
 - **Normal Map** — bakes the original's surface detail.
 - **Base Color** — bakes the original's color: its image textures, or its vertex colors.
 
-You can turn on one or both. Then click **Crush** as usual, in Decimate or in
-Remesh. After the crush, the progress bar shows "Baking" while the maps are
+Press one or both (none pressed, no bake). Then **Crush** or **Quadify** as
+usual. After the crush, the progress bar shows "Baking" while the maps are
 made.
 
 ## Undo Bake
@@ -21,12 +20,20 @@ map buttons. It takes the bake back off: the materials from before the bake
 return, and the baked images and the bake's own UV map are deleted. The mesh
 itself stays as it is.
 
-## Bake Into Kept UVs (Remesh)
+## Fix Stretched Texture
 
-With **Remesh** and **Textures** on, a **Bake Into Kept UVs** switch appears.
+With **Base Color** on, **Fix Stretched Texture** fills the spots where the
+scan's photo texture is stretched or smeared (collapsed UVs, corners no
+camera saw) with texture from round them, like a healing brush. The rest of
+the map is baked exactly as without it. To fix the texture by hand before
+the bake, use [Fix Texture](../panel/fix-texture.md).
+
+## Bake Into Kept UVs (Quadify)
+
+With **Quadify** and **Textures** on, a **Bake Into Kept UVs** switch appears.
 It bakes into the UV layout the new quads already carry, instead of making a
 fresh unwrap. If the carried UVs come out too distorted, a fresh unwrap is
-made anyway. Remesh also bakes by itself when the UV seams would leave cracks
+made anyway. Quadify also bakes by itself when the UV seams would leave cracks
 (models from Meshy and similar tools often have a black or cracked baked atlas).
 
 ---
@@ -102,13 +109,24 @@ onto new UVs.
 
 - **Blend File Folder** (default) — maps are saved as PNG files in the same
   folder as the .blend file. If the file is unsaved, the maps are packed into
-  the .blend instead. The panel shows "Unsaved: maps get packed".
+  the .blend instead. The panel shows "Unsaved file: maps get packed".
 - **Custom Folder** — maps are saved as PNG files in the folder you pick. A
   path that starts with `//` is relative to the .blend file.
 
 Files are named `<object name>_normal.png` and `<object name>_basecolor.png`.
 
-**Size** sets the map resolution: 512, 1K, 2K (default) or 4K.
+**Size** sets the map resolution: 512, 1K, 2K (default) or 4K. Picking an
+[Export](../panel/export.md) target sets it for you.
+
+## A tidy result
+
+Material slots that no face uses, and the old texture left unused in the
+result's material, are removed (**Undo Bake** puts them back). When the
+ground or hidden parts were cut away and most of the kept texture layout
+would stay empty, the bake goes onto a fresh, tight layout instead (a
+scanned jeep: an 8K map 40% empty became a full 4K map).
+
+Glass windows keep their glass material: the bake leaves them alone.
 
 ## How the maps are connected
 
