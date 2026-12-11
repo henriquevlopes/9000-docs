@@ -54,7 +54,7 @@ NAV=[('index','Home','./')]+[(p['slug'],p['name'],p['slug']+'.html') for p in PA
 def shell(cur,title,desc,body):
     nav=''.join(f'<a href="{u}"{" aria-current=page" if s==cur else ""}>{html.escape(n)}</a>' for s,n,u in NAV)
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><style>{CSS}</style></head>
+<title>{html.escape(title)}</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1b1a18"><meta name="description" content="{html.escape(desc)}"><style>{CSS}</style></head>
 <body><header class="top"><a class="logo" href="./">9000<b>//</b>DOCS</a><nav class="nav">{nav}</nav><div class="search"><input id="q" type="search" placeholder="Search manuals…" aria-label="Search manuals" autocomplete="off"><div id="qr" hidden></div></div></header>
 {body}<footer class="foot">Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer><script>window.IDX=__IDX__;{JS}</script></body></html>'''
 cards=''
