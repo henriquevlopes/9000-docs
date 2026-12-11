@@ -85,9 +85,15 @@ for p in PAGES:
 <div class="meta"><span class="ver">{html.escape(ver)}</span><a class="buy" href="{p["buy"]}">Get it on Gumroad →</a></div><div class="intro">{kbd(intro)}</div></div></div>'''
     body=hero+f'<main class="wrap"><div class="layout"><nav class="toc" aria-label="Sections">{side}</nav><div class="content">{body}</div></div></main>'
     open(os.path.join(OUT,p['slug']+'.html'),'w').write(shell(p['slug'],p['name']+' manual',p['tag'],body))
-    cards+=f'<a class="card" href="{p["slug"]}.html"><span class="app">{html.escape(p["app"])}</span><b>{html.escape(p["name"])}</b><span>{html.escape(p["tag"])}</span></a>'
-cards+=f'<a class="card" href="{CRUSHER}"><span class="app">Blender</span><b>Polygon Crusher 9000</b><span>Decimate and quad remesh. Full manual on its own site ↗</span></a>'
-cards+=f'<a class="card" href="{TOOLS}"><span class="app">3ds Max</span><b>Tools9000</b><span>Modelling toolkit. Full manual on its own site ↗</span></a>'
-idx=f'<div class="hero"><div class="hero-in"><p class="app">Manuals</p><h1>9000 Manuals</h1><p class="lead">Hello, operator. Pick your tool. Every manual gets you working in minutes.</p></div></div><main class="wrap single"><div class="cards">{cards}</div></main>'
+# home page: one block per software; a tool for several apps shows in each
+info={pp['slug']:(pp['name'],pp['tag'],pp['slug']+'.html') for pp in PAGES}
+info['crusher']=('Polygon Crusher 9000','Decimate and quad remesh. Full manual on its own site ↗',CRUSHER)
+info['tools']=('Tools9000','Modelling toolkit. Full manual on its own site ↗',TOOLS)
+SOFT=[('Blender',['crusher','copypaste9000']),('3ds Max',['hipoly9000','viewslammer9000','copypaste9000','tools']),('Maya',['hipoly9000','copypaste9000']),('Substance 3D Painter',['gradient9000'])]
+blocks=''
+for app,slugs in SOFT:
+    cs=''.join(f'<a class="card" href="{info[x][2]}"><b>{html.escape(info[x][0])}</b><span>{html.escape(info[x][1])}</span></a>' for x in slugs)
+    blocks+=f'<p class="group">{html.escape(app)}</p><div class="cards">{cs}</div>'
+idx=f'<div class="hero"><div class="hero-in"><p class="app">Manuals</p><h1>9000 Manuals</h1><p class="lead">Hello, operator. Pick your software, then your tool. Every manual gets you working in minutes.</p></div></div><main class="wrap single">{blocks}</main>'
 open(os.path.join(OUT,'index.html'),'w').write(shell('index','9000 Manuals','Manuals for the 9000 tools',idx))
 print('ok')
