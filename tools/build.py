@@ -50,13 +50,13 @@ def defs(h):
 def steps(h): return h.replace('<ol>','<ol class="steps">')
 CSS=open(os.path.join(os.path.dirname(__file__),'style.css')).read()
 JS=open(os.path.join(os.path.dirname(__file__),'nav.js')).read()
-NAV=[('index','Home','./')]+[(p['slug'],p['name'],p['slug']+'.html') for p in PAGES]+[('crusher','Polygon Crusher 9000',CRUSHER),('tools','Tools9000',TOOLS)]
-def shell(cur,title,desc,body):
-    nav=''.join(f'<a href="{u}"{" aria-current=page" if s==cur else ""}>{html.escape(n)}</a>' for s,n,u in NAV)
+NAV=[('index','Home','./')]+[(p['slug'],p['name'],p['slug']+'.html') for p in PAGES]+[('crusher','Polygon Crusher 9000','polygon-crusher-9000/'),('tools','Tools9000','tools9000/')]
+def shell(cur,title,desc,body,R=''):
+    nav=''.join(f'<a href="{(R+u) if not u.startswith("http") else u}"{" aria-current=page" if s==cur else ""}>{html.escape(n)}</a>' for s,n,u in NAV)
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1b1a18"><meta name="description" content="{html.escape(desc)}"><style>{CSS}</style></head>
-<body><header class="top"><a class="logo" href="./">9000<b>//</b>DOCS</a><nav class="nav">{nav}</nav><div class="search"><input id="q" type="search" placeholder="Search manuals…" aria-label="Search manuals" autocomplete="off"><div id="qr" hidden></div></div></header>
-{body}<footer class="foot">Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer><script>window.IDX=__IDX__;{JS}</script></body></html>'''
+<title>{html.escape(title)}</title><link rel="icon" href="{R}favicon.svg" type="image/svg+xml"><link rel="icon" href="{R}favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png"><meta name="theme-color" content="#1b1a18"><meta name="description" content="{html.escape(desc)}"><style>{CSS}</style></head>
+<body><header class="top"><a class="logo" href="{R}./">9000<b>//</b>DOCS</a><nav class="nav">{nav}</nav><div class="search"><input id="q" type="search" placeholder="Search manuals…" aria-label="Search manuals" autocomplete="off"><div id="qr" hidden></div></div></header>
+{body}<footer class="foot">Made by Henrique Lopes · the 9000 tools for Blender, 3ds Max, Maya and Painter</footer><script>window.BASE='{R}';window.IDX=__IDX__;{JS}</script></body></html>'''
 cards=''
 SEARCH=[]
 OUTPAGES=[]
@@ -90,8 +90,8 @@ for p in PAGES:
     OUTPAGES.append((p['slug']+'.html',shell(p['slug'],p['name']+' manual',p['tag'],body)))
 # home page: one block per software; a tool for several apps shows in each
 info={pp['slug']:(pp['name'],pp['tag'],pp['slug']+'.html') for pp in PAGES}
-info['crusher']=('Polygon Crusher 9000','Decimate and quad remesh. Full manual on its own site ↗',CRUSHER)
-info['tools']=('Tools9000','Modelling toolkit. Full manual on its own site ↗',TOOLS)
+info['crusher']=('Polygon Crusher 9000','Decimate or quad remesh heavy models. Scans, AI, CAD, characters.','polygon-crusher-9000/')
+info['tools']=('Tools9000','Live modelling tools, pie menus, LoopTools, UV and smoothing helpers.','tools9000/')
 import re as _re
 def _path(f): return _re.search(r'<path d="([^"]+)"',open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'icons',f)).read()).group(1)
 ICON={
@@ -109,7 +109,9 @@ for app,slugs in SOFT:
     blocks+=f'<p class="group">{html.escape(app)}</p><div class="cards">{cs}</div>'
 idx=f'<div class="hero"><div class="hero-in"><p class="app">Manuals</p><h1>9000 Manuals</h1><p class="lead">Hello, operator. Pick your software, then your tool. Every manual gets you working in minutes.</p></div></div><main class="wrap single">{blocks}</main>'
 OUTPAGES.append(('index.html',shell('index','9000 Manuals','Manuals for the 9000 tools',idx)))
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'multi.py')).read())
 import json as _json
 _idx=_json.dumps(SEARCH,ensure_ascii=False).replace('</','<\\/')
-for fn,doc in OUTPAGES: open(os.path.join(OUT,fn),'w').write(doc.replace('__IDX__',_idx))
+for fn,doc in OUTPAGES:
+    os.makedirs(os.path.dirname(os.path.join(OUT,fn)) or '.',exist_ok=True); open(os.path.join(OUT,fn),'w').write(doc.replace('__IDX__',_idx))
 print('ok')

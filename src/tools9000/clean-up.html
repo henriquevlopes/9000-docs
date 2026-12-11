@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clean Up - Tools9000 docs</title>
+<meta name="description" content="Clean Up: one key that tidies vertices or fixes flipped polygons, depending on the sub-object level.">
+<link rel="stylesheet" href="../style.css">
+<script src="../nav.js"></script>
+<script src="../site.js" defer></script>
+</head>
+<body>
+<header class="site"><div><a href="../index.html">Tools9000 docs</a><nav><a href="../index.html#tools">Tools</a></nav></div></header>
+<main>
+<div class="crumbs"><a href="../index.html">Tools</a> / Clean Up</div>
+<h1>Clean Up</h1>
+<p class="lead">One key tidies up the mesh you are editing. What it does depends on the level you are in.</p>
+
+<h2>What it does</h2>
+<p>Clean Up works on the Editable Poly or Edit Poly you are editing, at any sub-object level. It is one undo step, and a box at the top of the viewport tells you what it did.</p>
+<figure>
+<img src="../img/clean-up_result.png" alt="A box with two flipped polygons before and after Clean Up" width="996" height="397">
+<figcaption>Two polygons facing inward on a box, before and after Clean Up.</figcaption>
+</figure>
+<p>At <strong>vertex, edge or border</strong> level it cleans the vertices: it welds vertices that sit on top of each other, removes loose vertices, and removes vertices sitting in the middle of a straight edge. Then it selects the open edges (at vertex level, their vertices). It never flips a polygon at these levels.</p>
+<p>At <strong>polygon or element</strong> level it only turns polygons that face inward back outward, and removes nothing.</p>
+
+<div class="gif-todo">Press 3 at vertex level, then at polygon level on a box with flipped polygons.</div>
+<h2>How to use it</h2>
+<ol>
+<li>Select the object and go to the Modify panel, then to a sub-object level.</li>
+<li>Press <kbd>3</kbd>. You can also run <strong>Clean Up</strong> from the 9000 Toolkit category in Customize.</li>
+<li>Read the box at the top of the viewport. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes everything in one step.</li>
+</ol>
+
+<h2>Options</h2>
+<p>There are no options. The level decides the job:</p>
+<table>
+<tr><th>Level</th><th>What it does</th></tr>
+<tr><td>Vertex, edge, border</td><td>Welds doubled vertices, removes loose and straight-line vertices, selects open edges.</td></tr>
+<tr><td>Polygon, element</td><td>Flips inward-facing polygons outward. Nothing is removed.</td></tr>
+</table>
+
+<div class="gallery" style="grid-template-columns:1fr">
+<figure><img src="../img/clean-up_edge-level.png" alt="Two planes touching along a doubled seam at edge level, before and after Clean Up" width="996" height="397" loading="lazy"><figcaption>Edge level: two planes whose seam edge is doubled (vertices on top of each other). Clean Up welds the seam, so only the outer open edges stay selected. Vertex and border level do the same job.</figcaption></figure>
+<figure><img src="../img/clean-up_element-level.png" alt="A sphere turned inward and a box, before and after Clean Up at polygon level" width="996" height="397" loading="lazy"><figcaption>Polygon level, everything selected: the sphere that was facing inward is turned outward (72 polygons flipped); the box already faced out and is left alone.</figcaption></figure>
+</div>
+
+<h2>Good to know</h2>
+<ul>
+<li>Outside a sub-object level, <kbd>3</kbd> does what it did in Max before (switches to sub-object level 3).</li>
+<li>It works on Editable Poly and Edit Poly only. On anything else the box tells you so.</li>
+<li>With nothing to flip at polygon level, your selection stays and no undo step is added.</li>
+<li>A nearly flat open mesh (a bumpy plane or terrain) is left alone rather than flipped upside down.</li>
+<li>If a mesh is too broken for Clean Up, try Rebuild Mesh.</li>
+</ul>
+</main>
+<footer>Tools9000 by Henrique Lopes.</footer>
+</body>
+</html>
