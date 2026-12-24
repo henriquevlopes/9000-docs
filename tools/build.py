@@ -4,8 +4,8 @@ OUT=sys.argv[1]
 CRUSHER='https://henriquevlopes.github.io/polygon-crusher-9000-docs/'
 TOOLS='https://henriquevlopes.github.io/tools9000-docs/'
 PAGES=[
- dict(slug='gradient9000',name='Gradient9000',app='Substance 3D Painter',tag='Drag on your model, get a gradient. Aim lights the same way.',md='gradient9000-docs.md',buy='https://hlopes9000.gumroad.com/l/gradient9000',
-      groups=[('start','Get started',[1,2]),('gradient','Gradient tool',[3,4]),('light','Light tool',[5]),('tips','Tips',[6,7]),('faq','FAQ & help',[8,9])]),
+ dict(slug='gradient9000',name='Gradient9000',app='Substance 3D Painter',tag='Drag on your model, get a gradient. Or drop colour points and let them blend.',md='gradient9000-docs.md',buy='https://hlopes9000.gumroad.com/l/gradient9000',
+      groups=[('start','Get started',[1,2]),('gradient','Gradient tool',[3,4,5]),('multipoint','Multi-point',[6]),('tips','Good to know',[7,8,9]),('faq','FAQ & help',[10,11])]),
  dict(slug='hipoly9000',name='HiPoly9000',app='3ds Max · Maya',tag='Blockout in, bake-ready high-poly out. One button: CHONK IT.',md='hipoly9000-docs.md',buy='https://hlopes9000.gumroad.com/l/hipoly9000',
       groups=[('max','3ds Max',[1,2,3,4,5]),('maya','Maya',[6,7,8,9]),('faq','FAQ & help',[10,11])]),
  dict(slug='copypaste9000',name='Copy Paste 9000',app='3ds Max · Maya · Blender',tag='Copy in one app, paste in another. Nothing lost on the way.',md='copypaste9000-docs.md',buy='https://hlopes9000.gumroad.com/l/ghswd',
