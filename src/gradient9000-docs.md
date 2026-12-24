@@ -32,6 +32,8 @@ Black at A, white at B. That's the whole ritual.
 
 Want to move it? Grab the **A** or **B** handle and drag it. Want a totally new direction? Just drag again.
 
+Coming back to it later? Select the gradient and click **Edit Points** at the top of Painter's Properties panel. The points are back, ready to drag.
+
 ---
 
 ## 3. Where the gradient goes
@@ -56,6 +58,16 @@ Gradient9000 looks at what's selected in the Layers panel:
 - **Invert**: swaps the ends in one click.
 - **Perceptual**: makes the middle of a gradient look mid-grey to your eye, not just to the maths. On by default.
 - **Colours** (Base Color gradients only): **−** and **+** to remove or add colours (2 to 8), click a swatch to change it.
+
+### Properties panel (new in 1.5.0)
+Select a gradient in the Layers panel and an **Edit Points** button shows up at the top of Painter's Properties panel.
+
+- **Edit Points**: turns the Gradient tool on and shows that gradient's points in the 3D view. Drag them, or change their colours.
+- **Done**: the same button while the tool is on. Click it to turn the tool off again.
+
+It's there for every gradient made with Gradient9000, in a mask or in a layer. It only shows while a gradient is selected.
+
+![The Edit Points button in Painter's Properties, before and after clicking it](store/gradient9000/v150/edit_points.png)
 
 ### In the 3D view
 - **Drag** from A to B: place a gradient (or aim a light).
