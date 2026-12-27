@@ -8,6 +8,12 @@ PAGES=[
       groups=[('start','Get started',[1,2]),('gradient','Gradient tool',[3,4,5]),('multipoint','Multi-point',[6]),('tips','Good to know',[7,8,9]),('faq','FAQ & help',[10,11])]),
  dict(slug='bakefix9000',name='BakeFix 9000',app='Substance 3D Painter',tag='Healing, Clone and Content-Aware for your baked maps.',md='bakefix9000-docs.md',buy='https://hlopes9000.gumroad.com/l/bakefix9000',
       groups=[('start','Get started',[1,2]),('tools','The tools',[3,4,5]),('tips','Good to know',[6,7,8]),('faq','FAQ & help',[9,10])]),
+ dict(slug='anchormanager9000',name='Anchor Manager 9000',app='Substance 3D Painter',tag='Every anchor point in one panel. Broken links fixed in a couple of clicks.',md='anchormanager9000-docs.md',buy='https://hlopes9000.gumroad.com/l/anchormanager9000',
+      groups=[('start','Get started',[1,2]),('panel','Using the panel',[3,4,5,6,7,8]),('faq','FAQ & help',[9,10,11])]),
+ dict(slug='exporter9000',name='Exporter9000',app='Substance 3D Painter',tag='One project, every skin. Export all your variants in one click.',md='exporter9000-docs.md',buy='https://hlopes9000.gumroad.com/l/zitlrs',
+      groups=[('start','Get started',[1,2]),('panel','Using the panel',[3,4,5,6,7]),('faq','FAQ & help',[8,9,10])]),
+ dict(slug='laghunter9000',name='Lag Hunter 9000',app='Substance 3D Painter',tag='Free. Stops Painter freezing when you hover over the model.',md='laghunter9000-docs.md',buy='https://hlopes9000.gumroad.com/l/laghunter9000',
+      groups=[('start','Get started',[1,2]),('why','How it works',[3]),('faq','FAQ & help',[4,5,6])]),
  dict(slug='hipoly9000',name='HiPoly9000',app='3ds Max · Maya',tag='Blockout in, bake-ready high-poly out. One button: CHONK IT.',md='hipoly9000-docs.md',buy='https://hlopes9000.gumroad.com/l/hipoly9000',
       groups=[('max','3ds Max',[1,2,3,4,5]),('maya','Maya',[6,7,8,9]),('faq','FAQ & help',[10,11])]),
  dict(slug='copypaste9000',name='Copy Paste 9000',app='3ds Max · Maya · Blender',tag='Copy in one app, paste in another. Nothing lost on the way.',md='copypaste9000-docs.md',buy='https://hlopes9000.gumroad.com/l/ghswd',
@@ -20,7 +26,7 @@ def kbd(h):
     # only inside <strong>…</strong> that is exactly a key name
     def rep(m):
         t=m.group(1)
-        if re.fullmatch(r'(Ctrl\+Shift\+[CV]|Ctrl\+A|Esc|F11|Alt|N|Enter)',t):
+        if re.fullmatch(r'(Ctrl\+Shift\+[CV]|Ctrl\+A|Ctrl\+Z|Esc|F11|Alt|N|Enter)',t):
             return '<kbd>'+'</kbd>+<kbd>'.join(t.split('+'))+'</kbd>'
         if t in ('Alt + drag','Alt + middle-click'):
             a,b=t.split(' + '); return f'<kbd>{a}</kbd> + {b}'
@@ -102,9 +108,9 @@ ICON={
  'max':('3ds Max','<svg viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><text x="12" y="15.8" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="9" fill="currentColor">3ds</text></svg>'),
  'painter':('Substance 3D Painter','<svg viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><text x="12" y="16.3" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="11" fill="currentColor">Pt</text></svg>'),
 }
-APPS={'crusher':['blender'],'copypaste9000':['max','maya','blender'],'hipoly9000':['max','maya'],'viewslammer9000':['max'],'tools':['max'],'gradient9000':['painter'],'bakefix9000':['painter']}
+APPS={'crusher':['blender'],'copypaste9000':['max','maya','blender'],'hipoly9000':['max','maya'],'viewslammer9000':['max'],'tools':['max'],'gradient9000':['painter'],'bakefix9000':['painter'],'anchormanager9000':['painter'],'exporter9000':['painter'],'laghunter9000':['painter']}
 def icons(x): return '<span class="icons">'+''.join(f'<span class="ic" title="{ICON[a][0]}" aria-label="{ICON[a][0]}">{ICON[a][1]}</span>' for a in APPS[x])+'</span>'
-SOFT=[('Blender',['crusher','copypaste9000']),('3ds Max',['hipoly9000','viewslammer9000','copypaste9000','tools']),('Maya',['hipoly9000','copypaste9000']),('Substance 3D Painter',['gradient9000','bakefix9000'])]
+SOFT=[('Blender',['crusher','copypaste9000']),('3ds Max',['hipoly9000','viewslammer9000','copypaste9000','tools']),('Maya',['hipoly9000','copypaste9000']),('Substance 3D Painter',['gradient9000','bakefix9000','anchormanager9000','exporter9000','laghunter9000'])]
 blocks=''
 for app,slugs in SOFT:
     cs=''.join(f'<a class="card" href="{info[x][2]}">{icons(x)}<b>{html.escape(info[x][0])}</b><span>{html.escape(info[x][1])}</span></a>' for x in slugs)
