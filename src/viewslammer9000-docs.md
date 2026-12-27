@@ -28,6 +28,8 @@ Hey operator. View Slammer 9000 snaps your view to Front, Back, Left, Right, Top
 3. The view jumps to the closest standard view and frames your selection (or the whole scene if nothing is selected). A small label shows which view.
 4. Let go. The view stays there.
 
+![Orbit, tap Alt, and the view snaps to Top](store/viewslammer9000/manual/slam.png)
+
 **Normal orbit still works:** hold **Alt first**, then the middle mouse button. That's Max's own orbit, untouched.
 
 ---
@@ -40,6 +42,9 @@ Hey operator. View Slammer 9000 snaps your view to Front, Back, Left, Right, Top
 
 ## 4. Good to know
 
+![The six views: Front, Back, Left, Right, Top and Bottom](store/viewslammer9000/manual/six_views.png)
+
+- Orbiting towards a corner? The closest view wins.
 - Works in any viewport, any layout.
 - Camera and light views are left alone.
 - Native C++ plugin: zero script overhead, Max stays fast.
