@@ -25,7 +25,7 @@ The **Python** menu is the switch. There's no window and nothing to set up.
 - **Ticked**: the hint bar is hidden and hovering is smooth.
 - **Unticked**: Painter is back to normal, hint bar included.
 
-No restart needed, and Painter remembers your choice.
+Ticking works right away, and Painter remembers your choice. If the hint bar doesn't show up again after unticking, restart Painter and it will.
 
 ![LagHunter9000 ticked in the Python menu](store/laghunter9000/manual/python_menu.png)
 
