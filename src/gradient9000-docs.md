@@ -1,6 +1,6 @@
 # Gradient9000 — User Manual
 
-*Version 1.5.0 · Adobe Substance 3D Painter 12.x*
+*Version 1.5.1 · Adobe Substance 3D Painter 12.x*
 
 Welcome, operator. Gradient9000 adds the gradient tool Painter never had: click on your model, drag, let go. The gradient lands exactly where you dragged, and you watch it happen live. Or drop up to 8 colour points and let them blend. One drag. Done. Back to texturing.
 
@@ -63,7 +63,7 @@ Gradient9000 looks at what's selected in the Layers panel:
 ![Linear, Radial and Mirrored on the same character](store/gradient9000/v150/2_shapes.png)
 
 ### Extend ends
-With the switch off, the gradient runs from A to B and stops there. With it on, the first colour carries on before A and the last one after B, over the whole model. Switching it converts the selected gradient, and one undo takes it back.
+With the switch off, the gradient runs from A to B and stops there: past the ends, your layer stays as it is. With it on, the first colour carries on before A and the last one after B, over the whole model. Switching it converts the selected gradient, and one undo takes it back.
 
 ![Extend ends, off and on](store/gradient9000/v140/extend_ends.gif)
 
@@ -102,7 +102,7 @@ Hover a point and small round buttons appear around it, so you don't have to tra
 - **Click buttons**: colour, invert, show or hide, duplicate, add a colour, delete. You get the ones that make sense for that point.
 - **Value buttons**: Balance and Contrast on A and B, Spread and Softness on Multi-point. Drag left or right on the button, or use the mouse wheel over it. Each change is one undo step.
 
-**Balance** pushes the colours towards A or B. **Contrast** makes each transition sharper. Your colours always stay between A and B.
+**Balance** pushes the colours towards A or B. **Contrast** makes each transition sharper, and every colour keeps its place on the line. Your colours always stay between A and B.
 
 ---
 
@@ -133,7 +133,7 @@ In the top bar:
 
 Everything the tool makes is a Painter layer you can tweak by hand, plugin or no plugin.
 
-- **Linear**: a normal Painter fill with Gradient Linear 1 in planar projection. Move, turn or scale it with Painter's own gizmo.
+- **Linear**: a normal Painter fill with Gradient Linear 1 in planar projection. Move, turn or scale it with Painter's own gizmo. In a layer's Base Color, the colours, Balance and Contrast sit in that same fill, in Properties.
 - **Radial, Mirrored and Linear with Per element**: one filter called Gradient A to B, with Shape, Point A, Point B, Invert, Balance, Contrast, Perceptual and the colours in Properties.
 - **Multi-point**: one filter too, with every point's colour, spread and position in Properties.
 
