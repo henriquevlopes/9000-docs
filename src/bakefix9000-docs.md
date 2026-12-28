@@ -74,6 +74,8 @@ A new bake is never changed behind your back. It becomes the new original. Bad s
 - With maps larger than 2K, the repair you see while painting is half size, so it shows sooner. **Merge** always works in full size.
 - UDIM projects: every UV tile gets the repair. The more tiles, the longer until you see it.
 - UV seams: the other side of a seam is matched on AO, Curvature, Thickness and World Space Normal when a **Position** map is baked. Tangent-space Normal and ID maps are rebuilt per UV island.
+- Right after a **Clone** stroke the old bake can show for a split second. The repair is fine.
+- I haven't tested real bakes of Thickness and World Space Normal yet.
 - Position maps get a smooth fill, never copied detail.
 - Bent Normals, Height and Opacity maps are not in the list, because Painter can't export them.
 - Repairs that wait use a spare User channel of the Texture Set, and one more each for **Clone** and **Healing** (two each with UV tiles). They are gone after **Merge**.
@@ -100,7 +102,7 @@ It is only there while Content-Aware, Clone or Healing is on. Click one of them.
 Yes. Ctrl+Z takes it back and your repairs wait again. **Restore** brings all the original bakes back.
 
 **Does it work on macOS or Linux?**
-I have only tested it on Windows, with Painter 12.2.
+No, it is Windows only. I tested it with Painter 12.2.
 
 ---
 
