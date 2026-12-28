@@ -26,7 +26,7 @@ Hey operator. Align 9000 is one menu for lining things up: vertices, objects and
 
 ## 3. Align and space
 
-![Four rockets put on one height, then spaced out](store/align9000/manual/align.gif)
+![Four robots put on one height, then spaced out](store/align9000/manual/align.gif)
 
 - **Left, Right, Top, Bottom**: everything goes onto the one furthest that way on screen.
 - **Middle, Zero, Cursor**: onto the middle of the selection, onto 0, or onto the 3D cursor, on the axis you click.
@@ -38,7 +38,7 @@ Objects line up by their origins. Hold **Alt** when you click to use the active 
 
 ## 4. Onto Face
 
-![Pipe ends landing on a slanted wall](store/align9000/manual/onto.gif)
+![A robot's legs landing on a ramp](store/align9000/manual/onto.gif)
 
 Select vertices in Edit Mode, click **Onto Face** and point at a face. It can be on another object. Dots show where the vertices will land. Click to do it.
 
@@ -63,7 +63,7 @@ A row of edges goes straight between its two ends. Faces, a loop or loose vertic
 
 ## 6. 3 Point Align
 
-![A hatch landing on its place](store/align9000/manual/three.gif)
+![A chest panel landing on its robot](store/align9000/manual/three.gif)
 
 In Object Mode, click three points on the object you want to move, then three on the object it goes to, in the same order. Clicks snap to the corners of the face, or to whatever is picked in Blender's snapping menu. Hold **Ctrl** to click anywhere.
 
