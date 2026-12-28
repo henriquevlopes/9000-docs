@@ -9,7 +9,7 @@ PAGES=[
  dict(slug='edgeconstraint9000',name='Edge Constraint 9000',app='Blender',tag='Move, tilt and flatten edge loops without wrecking the shape.',md='edgeconstraint9000-docs.md',buy='https://hlopes9000.gumroad.com/l/edgeconstraint9000',
       groups=[('start','Get started',[1,2]),('tools','The tools',[3,4,5,6]),('faq','Tips & FAQ',[7,8,9])]),
  dict(slug='gradient9000',name='Gradient9000',app='Substance 3D Painter',tag='Drag on your model, get a gradient. Or drop colour points and let them blend.',md='gradient9000-docs.md',buy='https://hlopes9000.gumroad.com/l/gradient9000',
-      groups=[('start','Get started',[1,2]),('gradient','Gradient tool',[3,4,5]),('multipoint','Multi-point',[6]),('tips','Good to know',[7,8,9]),('faq','FAQ & help',[10,11])]),
+      groups=[('start','Get started',[1,2,3]),('gradient','Gradient tool',[4,5,6]),('multipoint','Multi-point',[7]),('tips','Good to know',[8,9,10]),('faq','FAQ & help',[11,12])]),
  dict(slug='bakefix9000',name='BakeFix 9000',app='Substance 3D Painter',tag='Healing, Clone and Content-Aware for your baked maps.',md='bakefix9000-docs.md',buy='https://hlopes9000.gumroad.com/l/bakefix9000',
       groups=[('start','Get started',[1,2]),('tools','The tools',[3,4,5]),('tips','Good to know',[6,7,8]),('faq','FAQ & help',[9,10])]),
  dict(slug='anchormanager9000',name='Anchor Manager 9000',app='Substance 3D Painter',tag='Every anchor point in one panel. Broken links fixed in a couple of clicks.',md='anchormanager9000-docs.md',buy='https://hlopes9000.gumroad.com/l/anchormanager9000',
