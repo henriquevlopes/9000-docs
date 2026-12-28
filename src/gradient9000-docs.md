@@ -26,13 +26,14 @@ On the left side of Painter, right under its own tools. That small extra toolbar
 
 ![The Gradient button on the left side of Painter, under Painter's own tools](store/gradient9000/v151/where_is_the_button.png)
 
-1. Open a project. The button is greyed out until you do.
-2. Click the **Gradient** button. A thin orange frame around the 3D view means the tool is on.
-3. Drag on your model.
+1. Look for the 9000 toolbar. Not there? Open **Window > Toolbars** at the top of Painter and tick **9000**.
+2. Open a project. The button is greyed out until you do.
+3. Click the **Gradient** button. A thin orange frame around the 3D view means the tool is on.
+4. Drag on your model.
 
 You can drag the 9000 toolbar to any side of the window and it stays there. If you have other 9000 plugins, their buttons sit in the same toolbar.
 
-**No button?** Open the **Python** menu at the top of Painter and tick **Gradient9000**.
+**No 9000 in that list?** The plugin is off. Open the **Python** menu and tick **Gradient9000**, then look in **Window > Toolbars** again.
 
 ---
 
@@ -179,7 +180,7 @@ Gradient9000 was built to stay out of your way:
 ## 11. FAQ and troubleshooting
 
 **I don't see the button.**  
-It's on the left side of Painter, right under its own tools ([picture](#s2)). Not there? Open the **Python** menu and tick **Gradient9000**. Already ticked? Open the **Window** menu and check that **9000** is ticked. Still nothing? Check the folder is called `Gradient9000` and sits directly inside `python/plugins/`, not inside another folder.
+It's on the left side of Painter, right under its own tools ([picture](#s2)). Not there? Open **Window > Toolbars** and tick **9000**. No 9000 in that list? Open the **Python** menu and tick **Gradient9000**. Still nothing? Check the folder is called `Gradient9000` and sits directly inside `python/plugins/`, not inside another folder.
 
 **The button is there, but I can't click it.**  
 Open a project first. It stays greyed out until then, like Painter's own tools.
