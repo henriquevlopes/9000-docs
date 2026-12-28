@@ -1,6 +1,6 @@
 # Aligner 9000 — User Manual
 
-*Version 1.0.0 · Blender 4.5 or newer*
+*Version 1.0.1 · Blender 4.5 or newer*
 
 Hey operator. Aligner 9000 is one menu for lining things up: vertices, objects and UVs.
 
@@ -26,13 +26,13 @@ Hey operator. Aligner 9000 is one menu for lining things up: vertices, objects a
 
 ## 3. Align and space
 
-![Three bars going to the same line with one click on Left](store/aligner9000/manual/align.gif)
+![Vertices going to the same height with one click on Top](store/aligner9000/blender/vertices.gif)
 
 - **Left, Right, Top, Bottom**: everything goes onto the one furthest that way on screen.
-- **Middle, Zero, Cursor**: onto the middle of the selection, onto 0, or onto the 3D cursor, on the axis you click.
+- **Middle, Zero, Cursor**: onto the middle of the selection, onto 0, or onto the 3D cursor, on the axis you click. Zero X closes the gap in the middle of a mirrored model.
 - **Space**: equal gaps between three or more objects, or UV islands. The two at the ends stay.
 
-![Four blocks getting equal gaps](store/aligner9000/manual/space.gif)
+![A messy row of cubes lined up, then spaced evenly](store/aligner9000/blender/objects.gif)
 
 Objects line up by their origins. Hold **Alt** when you click to use the active object's axes, or **Ctrl** for the 3D cursor's axes.
 
@@ -40,7 +40,7 @@ Objects line up by their origins. Hold **Alt** when you click to use the active 
 
 ## 4. Onto Face
 
-![The bottom of a block landing on a ramp](store/aligner9000/manual/onto.gif)
+![A chimney landing on a sloped roof](store/aligner9000/blender/onto.gif)
 
 Select vertices in Edit Mode, click **Onto Face** and point at a face. It can be on another object. Dots show where the vertices will land. Click to do it.
 
@@ -52,7 +52,7 @@ Select vertices in Edit Mode, click **Onto Face** and point at a face. It can be
 
 ## 5. Flatten
 
-![A bumpy top going flat](store/aligner9000/manual/flatten.gif)
+![Bumpy faces going flat on each side of a sharp edge](store/aligner9000/blender/sharp.gif)
 
 A row of edges goes straight between its two ends. Faces, a loop or loose vertices go flat.
 
@@ -61,11 +61,13 @@ A row of edges goes straight between its two ends. Faces, a loop or loose vertic
 - **E**: space the vertices of a row evenly.
 - **Click or Enter**: confirm. **Esc or right-click**: cancel.
 
+![A crooked row of edges going straight and evenly spaced](store/aligner9000/blender/edges.gif)
+
 ---
 
 ## 6. 3 Point Align
 
-![A blue block landing on a tilted one after six clicks](store/aligner9000/manual/three.gif)
+![One object snapping onto another after six clicks](store/aligner9000/blender/three.gif)
 
 In Object Mode, click three points on the object you want to move, then three on the object it goes to, in the same order. Clicks snap to the corners of the face, or to whatever is picked in Blender's snapping menu. Hold **Ctrl** to click anywhere.
 
@@ -75,7 +77,7 @@ In Object Mode, click three points on the object you want to move, then three on
 
 ## 7. Nudge
 
-![A block moving one square at each tap of an arrow key](store/aligner9000/manual/nudge.gif)
+![A block moving one step at each tap of an arrow key](store/aligner9000/blender/nudge.gif)
 
 Click a step, then use the **arrow keys** or **W A S D**. Up is up on your screen, along the closest axis.
 
