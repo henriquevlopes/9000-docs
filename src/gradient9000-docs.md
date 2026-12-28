@@ -15,18 +15,31 @@ Welcome, operator. Gradient9000 adds the gradient tool Painter never had: click 
     - Windows: `Documents\Adobe\Adobe Substance 3D Painter\python\plugins\`
     - macOS: `~/Documents/Adobe/Adobe Substance 3D Painter/python/plugins/` (not tested yet)
 3. Start Painter.
-4. Look next to Painter's **Tools bar**: the **9000** toolbar holds the Gradient button. You can drag that toolbar to any side of the window and it stays there.
-
-**No button?** Open the **Python** menu and tick **Gradient9000**.
 
 **Updating from an older version?** Copy the new folder over the old one. Your gradients keep working. The tool brings old ones up to date the first time you edit them.
 
 ---
 
-## 2. Quick start: your first gradient
+## 2. Where's the button?
+
+On the left side of Painter, right under its own tools. That small extra toolbar is called **9000**, and the **Gradient** button in it looks like a little gradient.
+
+![The Gradient button on the left side of Painter, under Painter's own tools](store/gradient9000/v151/where_is_the_button.png)
+
+1. Open a project. The button is greyed out until you do.
+2. Click the **Gradient** button. A thin orange frame around the 3D view means the tool is on.
+3. Drag on your model.
+
+You can drag the 9000 toolbar to any side of the window and it stays there. If you have other 9000 plugins, their buttons sit in the same toolbar.
+
+**No button?** Open the **Python** menu at the top of Painter and tick **Gradient9000**.
+
+---
+
+## 3. Quick start: your first gradient
 
 1. Select a layer's **mask** in the Layers panel (or select nothing at all).
-2. Click the **Gradient** button.
+2. Click the **Gradient** button on the left, under Painter's own tools ([picture](#s2)).
 3. Press on the model where the gradient should start (**A**).
 4. Drag to where it should end (**B**) and let go.
 
@@ -38,7 +51,7 @@ Coming back to it later? Select the gradient and click **Edit Points** at the to
 
 ---
 
-## 3. Where the gradient goes
+## 4. Where the gradient goes
 
 Gradient9000 looks at what's selected in the Layers panel:
 
@@ -49,7 +62,7 @@ Gradient9000 looks at what's selected in the Layers panel:
 
 ---
 
-## 4. The controls
+## 5. The controls
 
 ### Top bar (while the tool is on)
 - **Linear / Radial / Mirrored**: the three shapes. Same drag for all of them.
@@ -95,7 +108,7 @@ A thin orange frame around the 3D view means the tool is on. It turns itself off
 
 ---
 
-## 5. Buttons on the points
+## 6. Buttons on the points
 
 Hover a point and small round buttons appear around it, so you don't have to travel to a panel. Hover a button to see what it does.
 
@@ -106,7 +119,7 @@ Hover a point and small round buttons appear around it, so you don't have to tra
 
 ---
 
-## 6. Multi-point
+## 7. Multi-point
 
 Pick **Multi-point** in the top bar and click the model. Each click drops a colour point, up to 8. They blend smooth and saturated, never through mud-grey.
 
@@ -129,7 +142,7 @@ In the top bar:
 
 ---
 
-## 7. Edit it without the plugin
+## 8. Edit it without the plugin
 
 Everything the tool makes is a Painter layer you can tweak by hand, plugin or no plugin.
 
@@ -143,7 +156,7 @@ The filters are saved inside your project, so a teammate without Gradient9000 se
 
 ---
 
-## 8. Speed notes
+## 9. Speed notes
 
 Gradient9000 was built to stay out of your way:
 
@@ -154,7 +167,7 @@ Gradient9000 was built to stay out of your way:
 
 ---
 
-## 9. Tips
+## 10. Tips
 
 - **Keep your tweaks.** Change Tiling, extra colour stops and so on in Properties. Dragging the gradient again only moves it. Your tweaks stay.
 - **Start in the void.** A drag can start off the model. A and B then sit on a plane facing the camera, handy for big sweeps across the whole object.
@@ -163,10 +176,13 @@ Gradient9000 was built to stay out of your way:
 
 ---
 
-## 10. FAQ and troubleshooting
+## 11. FAQ and troubleshooting
 
 **I don't see the button.**  
-Open the **Python** menu and tick **Gradient9000**. Still nothing? Check the folder is called `Gradient9000` and sits directly inside `python/plugins/`, not inside another folder.
+It's on the left side of Painter, right under its own tools ([picture](#s2)). Not there? Open the **Python** menu and tick **Gradient9000**. Already ticked? Open the **Window** menu and check that **9000** is ticked. Still nothing? Check the folder is called `Gradient9000` and sits directly inside `python/plugins/`, not inside another folder.
+
+**The button is there, but I can't click it.**  
+Open a project first. It stays greyed out until then, like Painter's own tools.
 
 **Do I need to bake mesh maps?**  
 No. The gradients read the model's position straight from Painter.
@@ -194,7 +210,7 @@ Tested on Substance 3D Painter 12.2 on Windows. macOS is not tested yet.
 
 ---
 
-## 11. Support
+## 12. Support
 
 Something acting weird? Send me a message through Gumroad and I'll help. For a bug, please attach Painter's log file:
 
