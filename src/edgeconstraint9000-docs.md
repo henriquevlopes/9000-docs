@@ -36,7 +36,7 @@ Select the loop, press **G** and drag. Each vertex slides along the edges it's c
 
 ## 4. Tilt a loop
 
-![A loop tilting on a curved body](store/edgeconstraint9000/manual/tilt.gif)
+![The same loop turned with Blender's Rotate and with Edge Constraint](store/edgeconstraint9000/manual/tilt.gif)
 
 Press **R** and turn it. The angle shows next to the mouse. **X**, **Y** and **Z** pick the axis.
 
