@@ -1,0 +1,113 @@
+# BakeFix 9000 — User Manual
+
+*Version 1.4.5 · Adobe Substance 3D Painter 12.2 · Windows*
+
+Welcome, operator. BakeFix 9000 gives Painter three tools for the bad spots in your baked mesh maps: **Content-Aware**, **Clone** and **Healing**. Paint on the model, see the repair, click **Merge**. Every generator, smart mask and smart material that reads those maps follows.
+
+![Painting out two bad spots with Content-Aware](store/bakefix9000/content-aware.gif)
+
+---
+
+## 1. Install (about 30 seconds)
+
+1. Close Painter.
+2. Unzip and copy the **BakeFix9000** folder into `Documents\Adobe\Adobe Substance 3D Painter\python\plugins\`
+3. Start Painter. The three tools are in the **9000** toolbar.
+
+**No buttons?** Open the **Python** menu and tick **BakeFix9000**.
+
+---
+
+## 2. Quick start: fix a bad spot
+
+1. Click a tool. The brush is ready.
+2. Paint over the bad spot, in the 3D or the 2D view. The repair shows when you let go of the mouse.
+3. Click **Merge**, over the view at the right, and confirm. The repairs go in the mesh maps and your layer stack is as it was.
+
+---
+
+## 3. Which tool?
+
+- **Content-Aware**: rebuilds the spot from what is around it. Just paint. Good for smudges, stray shadows and screws you want gone.
+- **Clone**: copies a good spot exactly as it is. Alt+click the good one, then paint over the bad one.
+- **Healing**: copies the detail of a good spot and keeps the tone of the place you paint. Alt+click the good one, then paint.
+
+Switch tools whenever you like. What you paint last goes on top. The source moves along with the brush, as in Photoshop.
+
+Alt+drag still turns the camera. After turning, Alt+click the good spot again, or the copy comes from somewhere else.
+
+Leave some good map around the area, because that is where the detail comes from. To erase a screw, paint a bit wider than the screw, so the soft shadow around it in the AO goes too.
+
+One Ctrl+Z takes back one stroke. Painter's own symmetry works too.
+
+---
+
+## 4. Merge now, later or never
+
+**Merge** and the arrow next to it are there while one of the three tools is on.
+
+Click the tool again, or pick any other tool, and it is off. Your repairs wait in a **BakeFix** folder on top of your layers, and Normal and AO keep showing on the model. Save, close, come back another day, click a tool and go on.
+
+Generators only see the repairs after **Merge**, because they read the mesh maps.
+
+While repairs wait, the mixing of AO and Normal in Texture Set Settings is **Replace**. Yours comes back after **Merge**.
+
+---
+
+## 5. The arrow next to Merge
+
+- **The maps**: untick the ones to leave alone. Untick one that is already repaired and its original bake comes back. Tick it again for the repaired one.
+- **Compare**: shows the original bakes and puts the tool away. Click any of the three tools to see the repaired ones.
+- **Restore**: puts all the original bakes back and forgets the repairs, also the ones you have not merged yet.
+
+---
+
+## 6. Baking again
+
+A new bake is never changed behind your back. It becomes the new original. Bad spots again? Paint and **Merge** once more.
+
+---
+
+## 7. Good to know
+
+- To see a map while you repair it, pick its view (Ambient Occlusion, Curvature...). The view goes back when you put the tool away.
+- With maps larger than 2K, the repair you see while painting is half size, so it shows sooner. **Merge** always works in full size.
+- UDIM projects: every UV tile gets the repair. The more tiles, the longer until you see it.
+- UV seams: the other side of a seam is matched on AO, Curvature, Thickness and World Space Normal when a **Position** map is baked. Tangent-space Normal and ID maps are rebuilt per UV island.
+- Right after a **Clone** stroke the old bake can show for a split second. The repair is fine.
+- I haven't tested real bakes of Thickness and World Space Normal yet.
+- Position maps get a smooth fill, never copied detail.
+- Bent Normals, Height and Opacity maps are not in the list, because Painter can't export them.
+- Repairs that wait use a spare User channel of the Texture Set, and one more each for **Clone** and **Healing** (two each with UV tiles). They are gone after **Merge**.
+
+---
+
+## 8. Your project file
+
+Your project saves the repaired maps and the original bakes. Painter keeps the older ones too, so a 4K map can add around 18 MB each time you merge.
+
+**File > Remove unused resources...** gets that space back, but it also deletes the original bakes. **Compare** and **Restore** can't bring them back after that.
+
+---
+
+## 9. FAQ
+
+**Does it replace a good bake?**
+No. If half the model baked badly, fix the cage first. BakeFix is for the few spots that still won't behave.
+
+**Where did Merge go?**
+It is only there while Content-Aware, Clone or Healing is on. Click one of them.
+
+**Can I take a Merge back?**
+Yes. Ctrl+Z takes it back and your repairs wait again. **Restore** brings all the original bakes back.
+
+**Does it work on macOS or Linux?**
+No, it is Windows only. I tested it with Painter 12.2.
+
+---
+
+## 10. Uninstall and help
+
+Delete the **BakeFix9000** folder from the plugins folder. Maps you already merged stay in your projects.
+
+Something went wrong? It says so in Painter's log, in red. Send me that line on Gumroad and I'll help.
