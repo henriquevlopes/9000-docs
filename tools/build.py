@@ -4,8 +4,8 @@ OUT=sys.argv[1]
 CRUSHER='https://henriquevlopes.github.io/polygon-crusher-9000-docs/'
 TOOLS='https://henriquevlopes.github.io/tools9000-docs/'
 PAGES=[
- dict(slug='aligner9000',name='Aligner 9000',app='Blender',tag='Line up, space out and flatten vertices, objects and UVs from one menu.',md='aligner9000-docs.md',buy='https://hlopes9000.gumroad.com/l/aligner9000',
-      groups=[('start','Get started',[1,2]),('tools','The tools',[3,4,5,6,7]),('faq','FAQ & help',[8,9])]),
+ dict(slug='aligner9000',name='Aligner 9000',app='Blender',tag='Line up, space out and flatten vertices, objects and UVs. With Set Origin and Workplane.',md='aligner9000-docs.md',buy='https://hlopes9000.gumroad.com/l/aligner9000',
+      groups=[('start','Get started',[1,2]),('tools','The tools',[3,4,5,6,7,8,9]),('faq','FAQ & help',[10,11])]),
  dict(slug='edgeconstraint9000',name='Edge Constraint 9000',app='Blender',tag='Move, tilt and flatten edge loops without wrecking the shape.',md='edgeconstraint9000-docs.md',buy='https://hlopes9000.gumroad.com/l/edgeconstraint9000',
       groups=[('start','Get started',[1,2]),('tools','The tools',[3,4,5,6]),('faq','Tips & FAQ',[7,8,9])]),
  dict(slug='gradient9000',name='Gradient9000',app='Substance 3D Painter',tag='Drag on your model, get a gradient. Or drop colour points and let them blend.',md='gradient9000-docs.md',buy='https://hlopes9000.gumroad.com/l/gradient9000',

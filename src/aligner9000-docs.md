@@ -1,8 +1,8 @@
 # Aligner 9000 — User Manual
 
-*Version 1.0.1 · Blender 4.5 or newer*
+*Version 1.1.0 · Blender 4.5 or newer*
 
-Hey operator. Aligner 9000 is one menu for lining things up: vertices, objects and UVs.
+Hey operator. Aligner 9000 is one menu for lining things up: vertices, objects and UVs. It also has Set Origin, which puts the origin where you want it, and Workplane, which lets you work on a sloped face as if it were the floor.
 
 ---
 
@@ -18,9 +18,9 @@ Hey operator. Aligner 9000 is one menu for lining things up: vertices, objects a
 
 ## 2. The menu
 
-![The Align menu in Edit Mode and in the UV Editor](store/aligner9000/manual/menu.png)
+![The Align menu in Object Mode and in Edit Mode](store/aligner9000/manual/menu.png)
 
-**Shift Ctrl D** opens it in Object Mode, Edit Mode and the UV Editor. The same buttons are in the sidebar (**N**), on the **Align** tab. You can change the shortcut in the add-on's preferences.
+**Shift Ctrl D** opens it in Object Mode, Edit Mode and the UV Editor. The align buttons are also in the sidebar (**N**), on the **Align** tab. **Set Origin** and **Workplane** are in the bottom right of the menu, and next to Snap at the top of the 3D view. You can change the shortcut in the add-on's preferences.
 
 ---
 
@@ -38,7 +38,41 @@ Objects line up by their origins. Hold **Alt** when you click to use the active 
 
 ---
 
-## 4. Onto Face
+## 4. Set Origin
+
+![The origin placed on a door's hinge, then the door swinging open](store/aligner9000/blender/hinge.gif)
+
+Moves the origin and leaves the model where it is. You'll find it in the menu, at the top of the 3D view, and in Blender's own **Object > Set Origin** and right-click menus.
+
+- **Click to Place**: click on the model where the origin should go. Click again to correct it, **Enter** to confirm, **Esc** to cancel. Hold **Ctrl** to snap to corners, or **Shift** to turn the origin to face the way the surface does.
+- **Top, Center, Base**: of everything you selected. Hold **Alt** and each object gets its own.
+- **Selected**: the middle of the vertices, edges or faces you picked in Edit Mode.
+- **World**: the zero of the scene. It's in the Set Origin menu at the top of the 3D view.
+
+![The origin going to the back edge of a chest lid, then the lid opening](store/aligner9000/blender/lid.gif)
+
+To put a row of things on the floor, click **Base** with **Alt** held, then **Zero Z**.
+
+![Five crates getting their origin at the base and dropping to the floor](store/aligner9000/blender/floor.gif)
+
+---
+
+## 5. Workplane
+
+![A crate sliding up a ramp along the workplane](store/aligner9000/blender/slide.gif)
+
+Select a face in Edit Mode and click **Workplane**. Move, rotate and scale now follow that face: **G Y** slides along it, **G Z** lifts straight off it. Click it again and everything goes back to how it was.
+
+The small arrow next to the button at the top of the 3D view has two options:
+
+- **Cursor and Pivot Follow**: the 3D cursor and the pivot go to the face too. On by default.
+- **New Meshes Stand on It**: what you add with **Shift A** stands on the face, already turned to match.
+
+![A cylinder added standing on a sloped roof](store/aligner9000/blender/stand.gif)
+
+---
+
+## 6. Onto Face
 
 ![A chimney landing on a sloped roof](store/aligner9000/blender/onto.gif)
 
@@ -50,7 +84,7 @@ Select vertices in Edit Mode, click **Onto Face** and point at a face. It can be
 
 ---
 
-## 5. Flatten
+## 7. Flatten
 
 ![Bumpy faces going flat on each side of a sharp edge](store/aligner9000/blender/sharp.gif)
 
@@ -65,7 +99,7 @@ A row of edges goes straight between its two ends. Faces, a loop or loose vertic
 
 ---
 
-## 6. 3 Point Align
+## 8. 3 Point Align
 
 ![One object snapping onto another after six clicks](store/aligner9000/blender/three.gif)
 
@@ -75,7 +109,7 @@ In Object Mode, click three points on the object you want to move, then three on
 
 ---
 
-## 7. Nudge
+## 9. Nudge
 
 ![A block moving one step at each tap of an arrow key](store/aligner9000/blender/nudge.gif)
 
@@ -89,7 +123,7 @@ Set your own four steps in the add-on's preferences.
 
 ---
 
-## 8. FAQ and troubleshooting
+## 10. FAQ and troubleshooting
 
 **Shift Ctrl D does something else.**
 Another add-on uses it. Pick a new shortcut in Aligner 9000's preferences, or use the sidebar.
@@ -102,6 +136,6 @@ I tested it in Blender 4.5, 5.2 and 5.3 on Linux. It has no system-specific part
 
 ---
 
-## 9. Support
+## 11. Support
 
 Something acting weird? Message me through the store where you got it.
