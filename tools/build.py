@@ -8,6 +8,8 @@ PAGES=[
       groups=[('start','Get started',[1,2]),('tools','The tools',[3,4,5,6,7,8,9]),('faq','FAQ & help',[10,11])]),
  dict(slug='edgeconstraint9000',name='Edge Constraint 9000',app='Blender',tag='Move, tilt and flatten edge loops without wrecking the shape.',md='edgeconstraint9000-docs.md',buy='https://hlopes9000.gumroad.com/l/edgeconstraint9000',
       groups=[('start','Get started',[1,2]),('tools','The tools',[3,4,5,6]),('faq','Tips & FAQ',[7,8,9])]),
+ dict(slug='matcap9000',name='MatCap 9000',app='Blender',tag='Make your own matcaps by dragging lights around your model.',md='matcap9000-docs.md',buy='https://superhivemarket.com/products/matcap-9000',
+      groups=[('start','Get started',[1,2]),('edit','Edit Mode',[3,4]),('settings','Settings and saving',[5,6,7]),('faq','FAQ & help',[8,9])]),
  dict(slug='gradient9000',name='Gradient9000',app='Substance 3D Painter',tag='Drag on your model, get a gradient. Or drop colour points and let them blend.',md='gradient9000-docs.md',buy='https://hlopes9000.gumroad.com/l/gradient9000',
       groups=[('start','Get started',[1,2,3]),('gradient','Gradient tool',[4,5,6]),('multipoint','Multi-point',[7]),('tips','Good to know',[8,9,10]),('faq','FAQ & help',[11,12])]),
  dict(slug='bakefix9000',name='BakeFix 9000',app='Substance 3D Painter',tag='Healing, Clone and Content-Aware for your baked maps.',md='bakefix9000-docs.md',buy='https://hlopes9000.gumroad.com/l/bakefix9000',
@@ -25,6 +27,7 @@ PAGES=[
  dict(slug='viewslammer9000',name='View Slammer 9000',app='3ds Max',tag='Orbit, tap Alt, slam to the nearest view.',md='viewslammer9000-docs.md',buy='https://hlopes9000.gumroad.com/l/view-slammer-9000',
       groups=[('start','Get started',[1]),('use','How to use',[2,3,4]),('faq','FAQ & help',[5,6,7])]),
 ]
+def shop(p): return 'Superhive' if 'superhivemarket.com' in p['buy'] else 'Gumroad'
 KEYS=r'(Ctrl\+Shift\+[CV]|Ctrl\+A|Alt \+ middle-click|Alt \+ drag|Esc|F11|Alt|N|Enter)'
 def kbd(h):
     # only inside <strong>…</strong> that is exactly a key name
@@ -97,8 +100,8 @@ for p in PAGES:
         side+=f'<b>{html.escape(lbl)}</b>'+''.join(f'<a href="#s{n}">{html.escape(sec[n][0])}</a>' for n in nums)
         body+=f'<p class="group" id="{k}">{html.escape(lbl)}</p>'+''.join(f'<section id="s{n}"><h2>{html.escape(sec[n][0])}</h2>{sec[n][1]}</section>' for n in nums)
     hero=f'''<div class="hero"><div class="hero-in"><p class="app">{html.escape(p["app"])}</p><h1>{html.escape(p["name"])}</h1><p class="lead">{html.escape(p["tag"])}</p>
-<div class="meta"><span class="ver">{html.escape(ver)}</span><a class="buy" href="{p["buy"]}">Get it on Gumroad →</a></div><div class="intro">{kbd(intro)}</div></div></div>'''
-    body=hero+f'<main class="wrap"><div class="layout"><nav class="toc" aria-label="Sections">{side}<div class="help"><b>Stuck?</b>Message me on <a href="{p['buy']}">Gumroad</a> or reply to your receipt email.</div></nav><div class="content">{body}</div></div></main>'
+<div class="meta"><span class="ver">{html.escape(ver)}</span><a class="buy" href="{p["buy"]}">Get it on {shop(p)} →</a></div><div class="intro">{kbd(intro)}</div></div></div>'''
+    body=hero+f'<main class="wrap"><div class="layout"><nav class="toc" aria-label="Sections">{side}<div class="help"><b>Stuck?</b>Message me on <a href="{p['buy']}">{shop(p)}</a> or reply to your receipt email.</div></nav><div class="content">{body}</div></div></main>'
     OUTPAGES.append((p['slug']+'.html',shell(p['slug'],p['name']+' manual',p['tag'],body)))
 # home page: one block per software; a tool for several apps shows in each
 info={pp['slug']:(pp['name'],pp['tag'],pp['slug']+'.html') for pp in PAGES}
@@ -112,9 +115,9 @@ ICON={
  'max':('3ds Max','<svg viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><text x="12" y="15.8" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="9" fill="currentColor">3ds</text></svg>'),
  'painter':('Substance 3D Painter','<svg viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><text x="12" y="16.3" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="11" fill="currentColor">Pt</text></svg>'),
 }
-APPS={'aligner9000':['blender'],'edgeconstraint9000':['blender'],'crusher':['blender'],'copypaste9000':['max','maya','blender'],'hipoly9000':['max','maya'],'viewslammer9000':['max'],'tools':['max'],'gradient9000':['painter'],'bakefix9000':['painter'],'anchormanager9000':['painter'],'exporter9000':['painter'],'laghunter9000':['painter']}
+APPS={'aligner9000':['blender'],'edgeconstraint9000':['blender'],'matcap9000':['blender'],'crusher':['blender'],'copypaste9000':['max','maya','blender'],'hipoly9000':['max','maya'],'viewslammer9000':['max'],'tools':['max'],'gradient9000':['painter'],'bakefix9000':['painter'],'anchormanager9000':['painter'],'exporter9000':['painter'],'laghunter9000':['painter']}
 def icons(x): return '<span class="icons">'+''.join(f'<span class="ic" title="{ICON[a][0]}" aria-label="{ICON[a][0]}">{ICON[a][1]}</span>' for a in APPS[x])+'</span>'
-SOFT=[('Blender',['crusher','edgeconstraint9000','aligner9000','copypaste9000']),('3ds Max',['hipoly9000','viewslammer9000','copypaste9000','tools']),('Maya',['hipoly9000','copypaste9000']),('Substance 3D Painter',['gradient9000','bakefix9000','anchormanager9000','exporter9000','laghunter9000'])]
+SOFT=[('Blender',['crusher','edgeconstraint9000','aligner9000','matcap9000','copypaste9000']),('3ds Max',['hipoly9000','viewslammer9000','copypaste9000','tools']),('Maya',['hipoly9000','copypaste9000']),('Substance 3D Painter',['gradient9000','bakefix9000','anchormanager9000','exporter9000','laghunter9000'])]
 blocks=''
 for app,slugs in SOFT:
     cs=''.join(f'<a class="card" href="{info[x][2]}">{icons(x)}<b>{html.escape(info[x][0])}</b><span>{html.escape(info[x][1])}</span></a>' for x in slugs)
