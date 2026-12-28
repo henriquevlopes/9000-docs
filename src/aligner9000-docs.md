@@ -1,8 +1,8 @@
-# Align 9000 — User Manual
+# Aligner 9000 — User Manual
 
 *Version 1.0.0 · Blender 4.5 or newer*
 
-Hey operator. Align 9000 is one menu for lining things up: vertices, objects and UVs.
+Hey operator. Aligner 9000 is one menu for lining things up: vertices, objects and UVs.
 
 ---
 
@@ -18,7 +18,7 @@ Hey operator. Align 9000 is one menu for lining things up: vertices, objects and
 
 ## 2. The menu
 
-![The Align menu in Edit Mode and in the UV Editor](store/align9000/manual/menu.png)
+![The Align menu in Edit Mode and in the UV Editor](store/aligner9000/manual/menu.png)
 
 **Shift Ctrl D** opens it in Object Mode, Edit Mode and the UV Editor. The same buttons are in the sidebar (**N**), on the **Align** tab. You can change the shortcut in the add-on's preferences.
 
@@ -26,13 +26,13 @@ Hey operator. Align 9000 is one menu for lining things up: vertices, objects and
 
 ## 3. Align and space
 
-![Three bars going to the same line with one click on Left](store/align9000/manual/align.gif)
+![Three bars going to the same line with one click on Left](store/aligner9000/manual/align.gif)
 
 - **Left, Right, Top, Bottom**: everything goes onto the one furthest that way on screen.
 - **Middle, Zero, Cursor**: onto the middle of the selection, onto 0, or onto the 3D cursor, on the axis you click.
 - **Space**: equal gaps between three or more objects, or UV islands. The two at the ends stay.
 
-![Four blocks getting equal gaps](store/align9000/manual/space.gif)
+![Four blocks getting equal gaps](store/aligner9000/manual/space.gif)
 
 Objects line up by their origins. Hold **Alt** when you click to use the active object's axes, or **Ctrl** for the 3D cursor's axes.
 
@@ -40,7 +40,7 @@ Objects line up by their origins. Hold **Alt** when you click to use the active 
 
 ## 4. Onto Face
 
-![The bottom of a block landing on a ramp](store/align9000/manual/onto.gif)
+![The bottom of a block landing on a ramp](store/aligner9000/manual/onto.gif)
 
 Select vertices in Edit Mode, click **Onto Face** and point at a face. It can be on another object. Dots show where the vertices will land. Click to do it.
 
@@ -52,7 +52,7 @@ Select vertices in Edit Mode, click **Onto Face** and point at a face. It can be
 
 ## 5. Flatten
 
-![A bumpy top going flat](store/align9000/manual/flatten.gif)
+![A bumpy top going flat](store/aligner9000/manual/flatten.gif)
 
 A row of edges goes straight between its two ends. Faces, a loop or loose vertices go flat.
 
@@ -65,7 +65,7 @@ A row of edges goes straight between its two ends. Faces, a loop or loose vertic
 
 ## 6. 3 Point Align
 
-![A blue block landing on a tilted one after six clicks](store/align9000/manual/three.gif)
+![A blue block landing on a tilted one after six clicks](store/aligner9000/manual/three.gif)
 
 In Object Mode, click three points on the object you want to move, then three on the object it goes to, in the same order. Clicks snap to the corners of the face, or to whatever is picked in Blender's snapping menu. Hold **Ctrl** to click anywhere.
 
@@ -75,7 +75,7 @@ In Object Mode, click three points on the object you want to move, then three on
 
 ## 7. Nudge
 
-![A block moving one square at each tap of an arrow key](store/align9000/manual/nudge.gif)
+![A block moving one square at each tap of an arrow key](store/aligner9000/manual/nudge.gif)
 
 Click a step, then use the **arrow keys** or **W A S D**. Up is up on your screen, along the closest axis.
 
@@ -90,7 +90,7 @@ Set your own four steps in the add-on's preferences.
 ## 8. FAQ and troubleshooting
 
 **Shift Ctrl D does something else.**
-Another add-on uses it. Pick a new shortcut in Align 9000's preferences, or use the sidebar.
+Another add-on uses it. Pick a new shortcut in Aligner 9000's preferences, or use the sidebar.
 
 **Onto Face says "That way runs along the face".**
 The direction you picked never reaches that face. Press the key again for the shortest way.
