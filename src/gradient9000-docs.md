@@ -1,6 +1,6 @@
 # Gradient9000 — User Manual
 
-*Version 1.5.1 · Adobe Substance 3D Painter 12.x*
+*Version 1.5.2 · Adobe Substance 3D Painter 12.x*
 
 Welcome, operator. Gradient9000 adds the gradient tool Painter never had: click on your model, drag, let go. The gradient lands exactly where you dragged, and you watch it happen live. Or drop up to 8 colour points and let them blend. One drag. Done. Back to texturing.
 
@@ -33,7 +33,7 @@ On the left side of Painter, right under its own tools. That small extra toolbar
 
 You can drag the 9000 toolbar to any side of the window and it stays there. If you have other 9000 plugins, their buttons sit in the same toolbar.
 
-**Gone after baking?** Painter 12.2 hides the 9000 toolbar when you open Baking mode and doesn't bring it back. The same trick fixes it: **Python** menu, untick **Gradient9000**, tick it again.
+**Gone after baking?** You have version 1.5.1 or older. Painter 12.2 hides the toolbar in Baking mode and doesn't bring it back. Version 1.5.2 fixes that: download it again from your Gumroad library. Until then: **Python** menu, untick **Gradient9000**, tick it again.
 
 ---
 
