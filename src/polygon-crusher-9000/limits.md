@@ -90,7 +90,8 @@ If that matters for your export or for baking, raise the target.
   joined into quads). It lands close to the count you ask for, usually within
   a few percent. A CAD part with many holes can need more quads than you
   asked for (a block with many holes needs at least about 1,240); the status
-  line says so.
+  line says so. So does a model of many loose parts: each part needs a few
+  faces of its own.
 - A quad remesh rounds off fine detail finer than a quad. On low-poly hard
   surface with many bevels, Crush keeps hard edges crisper.
 - Thin walls and bars at low counts can tear. Models that are not one clean
