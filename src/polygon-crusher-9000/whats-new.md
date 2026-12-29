@@ -1,9 +1,16 @@
 # What's New
 
 Everything that changed since 2.8.0, grouped by theme, newest first. The
-current version is **2.23.0**.
+current version is **2.23.1**.
 
 ---
+
+## Heal leaves no outline (2.23.1)
+
+- **Heal leaves no outline.** The healed spot carries on the tone, the
+  blotches and the grain of the surface round it, so you can't see where you
+  drew. Same for **Heal Brush**, for **Grain** off, and for parts split over
+  the texture. See [Fix Texture](panel/fix-texture.md).
 
 ## Faster, and truer to your model (2.23.0)
 
