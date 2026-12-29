@@ -1,6 +1,6 @@
 # View Slammer 9000 — User Manual
 
-*Version 2.1 · 3ds Max 2024–2027 · Windows*
+*Version 2.1.1 · 3ds Max 2024–2027 · Windows*
 
 Hey operator. View Slammer 9000 snaps your view to Front, Back, Left, Right, Top or Bottom without leaving the mouse. No ViewCube, no hunting for keys. Orbit, tap Alt, slam.
 
