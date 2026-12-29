@@ -92,6 +92,9 @@ parts marked in [Cut](cut.md) are left out and the windows glazed, by
 itself. While it works, the button becomes **Cancel (Esc)** with a progress
 bar.
 
+If **Textures** is off on a model that has one, a line above the button asks
+"Textures are off: keep them?". Click it to switch Textures on.
+
 ## The result
 
 ![Reduce with a result](../assets/panel-reduce-result.png)
@@ -100,9 +103,11 @@ When it's done, Reduce shows what came out:
 
 - **Asked 6,298 · Got 6,298**, plus the run's main note, if any. "N more
   notes..." or "Details..." opens the full report.
-- **Settings changed: Try Again**, if you changed something since.
-- **Crush Again** replaces this result with a new run at the current
-  settings. **Revert** deletes it and brings the original back.
+- **Settings changed: Crush Again**, if you changed something since.
+- **Crush Again** (or **Quadify Again**, **Crush LODs Again**) replaces this
+  result with a new run at the current settings. It starts from the original,
+  so Reduce and the count are about the original too: 90% means 90% off the
+  model you started with. **Revert** deletes it and brings the original back.
 - Happy with it? Go to **Polish** (optional) or straight to **Export**.
 
 Quadify on a fresh Quadify result asks first whether to remesh the original

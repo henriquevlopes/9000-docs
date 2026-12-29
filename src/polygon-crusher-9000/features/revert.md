@@ -51,14 +51,16 @@ the original is un-hidden and selected.
 
 When it is done, Blender's status bar says how many objects were reverted.
 
-## Keep and Try Again
+## Keep and Crush Again
 
-In [Polish](../panel/polish.md), while the last run's result is selected:
+While the last run's result is selected:
 
-- **Keep** deletes the hidden original once you're happy, so the scene holds
-  only the new mesh. <kbd>Ctrl</kbd>+<kbd>Z</kbd> brings it back.
-- **Try Again** brings the original back and runs again with the current
-  settings. **Crush Again** in Reduce does the same.
+- **Keep** (in the Simple panel) deletes the hidden original once you're
+  happy, so the scene holds only the new mesh. <kbd>Ctrl</kbd>+<kbd>Z</kbd>
+  brings it back.
+- **Crush Again** (in [Reduce](../panel/reduce.md); **Quadify Again** or
+  **Crush LODs Again** for those) brings the original back and runs again
+  with the current settings.
 
 ### Where the link is kept
 

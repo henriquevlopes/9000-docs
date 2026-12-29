@@ -24,7 +24,9 @@ listed below with its eye and **X**, as in Cut.
 
 **Find Windows** finds the large openings you see into the model through (a
 scanned car's windows) and closes each with a Glass shape: a dark glass pane
-that follows the body round it. Then:
+that follows the body round it. The outline follows the window frame. It's a
+good start, not gospel: a mirror or a door handle in front of the glass can
+pull it off, so look at each one. Then:
 
 - Delete a shape, or hide it with the eye, to leave that opening open.
 - Set its Fill to **Colour Around** to close it with body colour instead.
@@ -33,6 +35,12 @@ that follows the body round it. Then:
 !!! tip "One window is enough"
     Draw one Glass shape on a car and Crush or Quadify finds and glazes the
     other windows too (once: a shape you delete stays gone).
+
+## A gap in the glass
+
+If a pane can't reach its whole outline, the panel names it: "gaps in Glass 2
+(raise Depth or redraw)". Pick that shape, raise its **Depth**, or draw it
+again closer to the frame.
 
 ## Glass Shine and Paint Shine
 
