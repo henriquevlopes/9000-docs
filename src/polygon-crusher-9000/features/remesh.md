@@ -25,6 +25,11 @@ spend more quads to avoid damage, it says that too.
 Models made of loose parts, or parts too small for a quad, come out with a
 share of triangles joined into quads (often 60 to 90% quads).
 
+Every loose part needs a few faces of its own, so a kit has a lowest count. A
+set of poles with 1,862 loose parts can't go much below 6,400 faces, whatever
+you ask for. **Details** in the result box says so. To go lower, delete the
+small parts (bolts, clips) first.
+
 ## What is automatic
 
 Quadify has very few switches because it looks at the model and decides:
@@ -51,7 +56,8 @@ Quadify has very few switches because it looks at the model and decides:
 - **Thin walls and bars.** When most walls are about as thin as a quad, the
   result is also built from a simplified copy and the one that fits the
   original better is kept.
-- **Sharp edges.** Hard edges and edges you marked Sharp steer the quad loops:
+- **Sharp edges.** Hard edges come from your model: its smoothing groups,
+  Sharp marks, Smooth by Angle or custom normals. They steer the quad loops:
   on a hard-surface model most of the sharp edges are followed by a loop.
   With **Sharps** on (Hard Surface and CAD), small round holes stay
   round and beveled corners stay crisp.
@@ -121,5 +127,5 @@ mesh every time.
 ## Progress
 
 While it runs, the button becomes **Cancel (Esc)** with a progress bar that
-steps through Reading, Preparing, Remeshing, Building, Shading and Baking.
+steps through Reading, Preparing, Quadifying, Building, Shading and Baking.
 The slow steps run in small pieces, so Blender keeps redrawing.

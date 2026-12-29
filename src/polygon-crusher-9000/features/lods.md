@@ -53,6 +53,19 @@ The Keep settings, Protect and Clean Mesh still apply to every level.
 On export, FBX puts all levels in one file and GLB writes one file per
 level.
 
+## See each level
+
+After Crush LODs, a **LOD** row appears at the top of the panel, with one
+button per level (0 is the original).
+
+- Click a level to see only that one. Click it again to see them all.
+- **Auto** swaps the level as you zoom in and out, like a game engine does.
+- A label under the model says which level you're looking at and its triangle
+  count.
+
+Hiding levels this way changes nothing in the export: every level is still
+written.
+
 ## Revert
 
 **Revert** works on LODs. Select an LOD object and click Revert to delete it.
