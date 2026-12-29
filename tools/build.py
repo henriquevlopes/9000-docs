@@ -10,6 +10,8 @@ PAGES=[
       groups=[('start','Get started',[1,2]),('tools','The tools',[3,4,5,6]),('faq','Tips & FAQ',[7,8,9])]),
  dict(slug='matcap9000',name='MatCap 9000',app='Blender',tag='Make your own matcaps by dragging lights around your model.',md='matcap9000-docs.md',buy='https://superhivemarket.com/products/matcap-9000',
       groups=[('start','Get started',[1,2]),('edit','Edit Mode',[3,4]),('settings','Settings and saving',[5,6,7]),('faq','FAQ & help',[8,9])]),
+ dict(slug='crystallizer9000',name='Crystallizer 9000',app='Blender',tag='Turn plain boxes into stylized crystals.',md='crystallizer9000-docs.md',buy='https://hlopes9000.gumroad.com/l/crystallizer9000',
+      groups=[('start','Get started',[1,2]),('panel','Using the panel',[3,4,5,6,7,8]),('faq','FAQ & help',[9,10])]),
  dict(slug='gradient9000',name='Gradient9000',app='Substance 3D Painter',tag='Drag on your model, get a gradient. Or drop colour points and let them blend.',md='gradient9000-docs.md',buy='https://hlopes9000.gumroad.com/l/gradient9000',
       groups=[('start','Get started',[1,2,3]),('gradient','Gradient tool',[4,5,6]),('multipoint','Multi-point',[7]),('tips','Good to know',[8,9,10]),('faq','FAQ & help',[11,12])]),
  dict(slug='bakefix9000',name='BakeFix 9000',app='Substance 3D Painter',tag='Healing, Clone and Content-Aware for your baked maps.',md='bakefix9000-docs.md',buy='https://hlopes9000.gumroad.com/l/bakefix9000',
@@ -115,9 +117,9 @@ ICON={
  'max':('3ds Max','<svg viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><text x="12" y="15.8" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="9" fill="currentColor">3ds</text></svg>'),
  'painter':('Substance 3D Painter','<svg viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><text x="12" y="16.3" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="11" fill="currentColor">Pt</text></svg>'),
 }
-APPS={'aligner9000':['blender'],'edgeconstraint9000':['blender'],'matcap9000':['blender'],'crusher':['blender'],'copypaste9000':['max','maya','blender'],'hipoly9000':['max','maya'],'viewslammer9000':['max'],'tools':['max'],'gradient9000':['painter'],'bakefix9000':['painter'],'anchormanager9000':['painter'],'exporter9000':['painter'],'laghunter9000':['painter']}
+APPS={'aligner9000':['blender'],'edgeconstraint9000':['blender'],'matcap9000':['blender'],'crystallizer9000':['blender'],'crusher':['blender'],'copypaste9000':['max','maya','blender'],'hipoly9000':['max','maya'],'viewslammer9000':['max'],'tools':['max'],'gradient9000':['painter'],'bakefix9000':['painter'],'anchormanager9000':['painter'],'exporter9000':['painter'],'laghunter9000':['painter']}
 def icons(x): return '<span class="icons">'+''.join(f'<span class="ic" title="{ICON[a][0]}" aria-label="{ICON[a][0]}">{ICON[a][1]}</span>' for a in APPS[x])+'</span>'
-SOFT=[('Blender',['crusher','edgeconstraint9000','aligner9000','matcap9000','copypaste9000']),('3ds Max',['hipoly9000','viewslammer9000','copypaste9000','tools']),('Maya',['hipoly9000','copypaste9000']),('Substance 3D Painter',['gradient9000','bakefix9000','anchormanager9000','exporter9000','laghunter9000'])]
+SOFT=[('Blender',['crusher','edgeconstraint9000','aligner9000','matcap9000','crystallizer9000','copypaste9000']),('3ds Max',['hipoly9000','viewslammer9000','copypaste9000','tools']),('Maya',['hipoly9000','copypaste9000']),('Substance 3D Painter',['gradient9000','bakefix9000','anchormanager9000','exporter9000','laghunter9000'])]
 blocks=''
 for app,slugs in SOFT:
     cs=''.join(f'<a class="card" href="{info[x][2]}">{icons(x)}<b>{html.escape(info[x][0])}</b><span>{html.escape(info[x][1])}</span></a>' for x in slugs)
