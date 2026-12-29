@@ -42,6 +42,8 @@ With **Live** ticked, the final mesh updates while you work. Not a preview: the 
 
 While Live is on, CHONK IT, Auto Update, Weld Parts and Save in Scene are grey, because Live does it all by itself. Your settings are kept for when you turn it off. Scenes from before 1.6 open with Live off and look the same as always.
 
+**Several materials on one object?** With a Material modifier on a selection above HiPoly9000, the object shows one colour while you drag. The right colours come back after you let go: at once on a light model, a few seconds on one with a million faces.
+
 **What needs CHONK IT:** Smoothing above 5, Sharps on Materials and Thickness. The line under the button tells you when that happens.
 
 **What your PC needs:** a graphics card with DirectX 11 and at least 1.5 GB of memory. For heavy models I'd go for 8 GB on the card and 32 GB of RAM. Without a suitable card the processor does the work: same mesh, slower. I tested Live in 3ds Max 2024 only. It's included for 2025 to 2027, so tell me if something acts up there.
