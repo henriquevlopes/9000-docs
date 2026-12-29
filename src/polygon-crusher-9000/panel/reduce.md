@@ -102,7 +102,7 @@ When it's done, Reduce shows what came out:
 - **Settings changed: Try Again**, if you changed something since.
 - **Crush Again** replaces this result with a new run at the current
   settings. **Revert** deletes it and brings the original back.
-- **Happy with it?** Go to **Polish** (optional) or straight to **Export**.
+- Happy with it? Go to **Polish** (optional) or straight to **Export**.
 
 Quadify on a fresh Quadify result asks first whether to remesh the original
 again (default) or this result.

@@ -1,9 +1,34 @@
 # What's New
 
 Everything that changed since 2.8.0, grouped by theme, newest first. The
-current version is **2.22.1**.
+current version is **2.23.0**.
 
 ---
+
+## Faster, and truer to your model (2.23.0)
+
+- **Quadify is much faster.** Cloth, multi-part props and folded scans finish
+  2 to 7 times faster, jackets and dresses 1.5 to 3 times faster.
+- **The count you asked for** on far more models, with quads that sit closer
+  to the original's curves. When a model can't go that low, **Details** says
+  why.
+- **Hard edges come from your model**: smoothing groups, Sharp marks, Smooth
+  by Angle or custom normals. Quadify invents none on smooth models, and
+  cylinder rims and CAD holes shade clean.
+- **Small parts and thick cloth.** Bolts and braces no longer turn inside
+  out, a jacket's lining stays behind the outside, and thin tails and ears
+  survive low counts.
+- **Crush is faster on big models.** A 9 million scan went from 78 to 22
+  seconds on my laptop.
+- **LOD preview.** See each level in the viewport, or let **Auto** swap them
+  as you zoom. See [LODs](features/lods.md).
+- **Remove Bump** takes a lamp or a bolt off a scan and closes the surface and
+  texture behind it. See [Fix Shape](panel/fix-shape.md).
+- **Cleaner bakes.** Normal maps up to 4K are 16-bit, flat CAD faces bake
+  without faint lines, and a bake never overwrites another model's texture.
+- **Fixes.** Revert brings separate objects back after Combine Elements. Cut
+  Shapes can be renamed or hidden without losing edits. Quadify works on
+  Windows in folders with accents. Buttons no longer stay grey after Undo.
 
 ## Cars, glass and the ground (2.22.0 to 2.22.1)
 
