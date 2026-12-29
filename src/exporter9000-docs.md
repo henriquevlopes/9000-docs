@@ -1,6 +1,6 @@
 # Exporter9000 — User Manual
 
-*Version 1.0.1 · Adobe Substance 3D Painter 12.x*
+*Version 1.0.2 · Adobe Substance 3D Painter 12.x*
 
 Hello, operator. Exporter9000 is for projects with many skins: weapon variants, colour versions, team colours. Keep each one as a layer folder in a single Painter project, press **Export all**, and every variant lands in your export folder with the right name.
 
@@ -18,7 +18,7 @@ Hello, operator. Exporter9000 is for projects with many skins: weapon variants, 
 
 **No button?** Open the **Python** menu and tick **Exporter9000**.
 
-**Updating from 1.0.0?** Close Painter and replace the old folder with the new one. Your settings stay, because they live inside each project. If you had removed a variant with 1.0.0, untick its folder once by hand in the other variants.
+**Updating?** Close Painter and replace the old folder with the new one. Your settings stay, because they live inside each project. If you had removed a variant with 1.0.0, untick its folder once by hand in the other variants.
 
 ---
 
@@ -51,8 +51,10 @@ The list is on the left of the panel.
 Under the settings you see every texture set with its layer folders. Select a variant on the left, then tick the folders that belong to it.
 
 - **Ticked**: the folder is shown when this variant is exported.
-- **Unticked**: it's hidden for this variant only.
-- **A dash in the box**: some of the folders inside are ticked and some aren't.
+- **Unticked**: it's hidden for this variant only, with everything inside it.
+- **A dash in the box**: the folder is shown, but some of the folders inside it are hidden.
+
+Want just one folder from inside a hidden one? Tick it. The folders around it come back too, because Painter can't show a folder inside a hidden one. The others inside stay hidden.
 
 A folder that is ticked in every variant is shared. That's the place for things all skins have in common, like dirt or edge wear. Layers outside folders are always shared.
 
