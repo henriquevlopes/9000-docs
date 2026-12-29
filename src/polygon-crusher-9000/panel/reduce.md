@@ -20,9 +20,10 @@ together, in triangles for Crush and in quads for Quadify. Every selected
 object loses the same share.
 
 What you ask for is what you get: Crush stops on the exact triangle count,
-Quadify lands within a few percent and then tells you the real count. Some
-settings can stop a Crush above the target (a big Protect area, many kept
-edges), and the result says so. See [Limits](../limits.md).
+Quadify lands within a few percent and then tells you the real count. A few
+models end up to about half a percent off in Crush, and some settings can
+stop it above the target (a big Protect area, many kept edges). The result
+always shows the real count. See [Limits](../limits.md).
 
 With **Make LODs** on (in Export), the amount line shows the LOD chain
 instead, and the button reads **Crush LODs**. See [LODs](../features/lods.md).
