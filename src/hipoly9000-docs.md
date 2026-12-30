@@ -38,7 +38,7 @@ With **Live** on, the final mesh updates while you work. Not a preview: the same
 
 - **Move, add or switch off a Boolean** below HiPoly9000 and the high-poly follows the mouse. Let go and the last bit of detail is filled in.
 - **Each Boolean can have its own edge.** Pick it in the panel (section 6), or open the Boolean modifier and pick the operand: the same rows are there. **Smoothing** (lower = sharper than the rest), **Edge**, and its **Size** and **Depth**. **Sharps** has to be on Booleans.
-- **The edges:** **Round** is a soft edge, **Chamfer** a flat one, **Panel** a step round the cut, **Groove** a channel round it. **PanelCut** opens no hole at all: the surface stays level and gets a thin gap all round the Boolean, like a hatch or a car door. **Size** is how thick the gap is, **Depth** how deep, and **Profile** picks V, U or square. Want the gap really tight? Set that Boolean's **Smoothing** to 0 first, then lower **Size**. It closes fully when you let go of the mouse.
+- **The edges:** **Round** is a soft edge, **Chamfer** a flat one, **Panel** a step round the cut, **Groove** a channel round it. **PanelCut** opens no hole at all: the surface stays level and gets a thin gap all round the Boolean, like a hatch or a car door. **Size** is how thick the gap is, **Depth** how deep, and **Profile** picks V, U or square. Want it tight with soft edges? Set **Size** to how wide the gap should be, then raise that Boolean's **Smoothing** to round its edges. The gap below stays as narrow and as deep as you set it.
 - **Wireframe** shows the edges of the high-poly when the viewport shows Edged Faces.
 - **Decimate to** works too. It runs once nothing moves.
 
