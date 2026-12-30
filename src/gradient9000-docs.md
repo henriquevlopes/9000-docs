@@ -1,6 +1,6 @@
 # Gradient9000 — User Manual
 
-*Version 1.5.2 · Adobe Substance 3D Painter 12.x*
+*Version 1.6.0 · Adobe Substance 3D Painter 12.x*
 
 Welcome, operator. Gradient9000 adds the gradient tool Painter never had: click on your model, drag, let go. The gradient lands exactly where you dragged, and you watch it happen live. Or drop up to 8 colour points and let them blend. One drag. Done. Back to texturing.
 
@@ -99,6 +99,7 @@ It's there for every gradient made with Gradient9000, in a mask or in a layer. I
 ### In the 3D view
 - **Drag** from A to B: place a gradient.
 - **Drag the A or B point**: move one end.
+- **W**: show or hide the X / Y / Z arrows on the point. Drag an arrow to move the point along that line only.
 - **Slide the colour dots** on the line: move the colour stops, even past each other.
 - **Double-click or middle-click** a point: change its colour, in Painter's own colour picker.
 - **Esc or right-click during a drag**: cancel. Nothing is left behind.
@@ -106,6 +107,18 @@ It's there for every gradient made with Gradient9000, in a mask or in a layer. I
 - **Alt + drag**: still moves the camera, as always.
 
 A thin orange frame around the 3D view means the tool is on. It turns itself off when you pick a layer that has no gradient, or one of Painter's own tools.
+
+### Move gizmo (new in 1.6.0)
+Click point A or B and press **W**, or use the round gizmo button next to the point. Three arrows appear: red is X, green is Y, blue is Z.
+
+- **Drag an arrow**: the point moves along that axis and nothing else, also when it's off the model.
+- **Drag the point itself**: moves it freely, as always.
+- **W again**: hides the arrows.
+- An arrow that points straight at you is left out. Turn the camera a little and it comes back.
+
+W is also Painter's own Move shortcut. While the Gradient tool is on, W belongs to the points. Turn the tool off and Painter has it back.
+
+![The X, Y and Z arrows on point A](store/gradient9000/v160/move_gizmo.png)
 
 ---
 
@@ -136,7 +149,7 @@ In the top bar:
 - **Vivid**: on, colours stay saturated where they blend. Off, a plain mix.
 - **Soft**: how smoothly all the colours blend.
 - **Spread**: the reach of the selected point.
-- **Options** (four little squares): choose which of the Red, Green, Blue and Alpha channels the gradient writes, and turn on the X / Y / Z arrows that move a point along one axis.
+- **Options** (four little squares): choose which of the Red, Green, Blue and Alpha channels the gradient writes, and turn on the X / Y / Z arrows (or press **W**) that move a point along one axis.
 - **Swatches**: one per point. Click one to change its colour. Its arrow turns the point off, duplicates it or deletes it.
 
 ![Four colour points, with the round buttons around one of them](store/gradient9000/v150/4_multipoint.png)
