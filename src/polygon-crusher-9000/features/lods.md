@@ -66,6 +66,11 @@ button per level (0 is the original).
 Hiding levels this way changes nothing in the export: every level is still
 written.
 
+## Make the chain again
+
+Select any level and press **Crush LODs Again**. The whole chain is made
+again from the original.
+
 ## Revert
 
 **Revert** works on LODs. Select an LOD object and click Revert to delete it.

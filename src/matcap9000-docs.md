@@ -1,6 +1,6 @@
 # MatCap 9000 — User Manual
 
-*Version 1.2.0 · Blender 4.2 or newer*
+*Version 1.2.1 · Blender 4.2 or newer*
 
 Hey operator. MatCap 9000 makes matcaps inside Blender. You move three lights around your model, tune them, and keep the look.
 
@@ -65,7 +65,7 @@ Every light has a position, a color, a strength and **Sharpness**. More sharpnes
 
 ## 6. Presets and preview
 
-- **Base Presets**: Studio Clay, Glossy Plastic, Brushed Metal, Soft Ceramic and Warm Bronze. A preset replaces your current settings. Ctrl+Z brings them back.
+- **Base Presets**: Studio Clay, Glossy Plastic, Brushed Metal, Soft Ceramic and Warm Bronze. A preset replaces your current settings and fills in its name, unless you typed your own. Ctrl+Z brings them back.
 - **Show in Viewport**: a small preview sphere in the corner of the 3D view.
 - **Preview on Model**: your models show the matcap while you work. Turn it off and your old shading is back.
 

@@ -1,9 +1,34 @@
 # What's New
 
 Everything that changed since 2.8.0, grouped by theme, newest first. The
-current version is **2.23.0**.
+current version is **2.23.2**.
 
 ---
+
+## On the frame, and back to the original (2.23.2)
+
+- **Find Windows draws round the frame.** On my two car scans the outline now
+  sits about 1 cm from the real frame (it was 3 cm off). A window with a
+  mirror in front of it can still need a nudge. See [Fill](panel/fill.md).
+- **Cut order no longer matters.** Glass shapes next to each other don't
+  spoil one another. If a pane ends up with a gap, the panel names it.
+- **Crush Again starts from the original.** With a result selected, Reduce
+  and the count speak of the model you started with, not of the lighter copy.
+  With an LOD selected, the whole chain is made again. See
+  [Reduce](panel/reduce.md).
+- **Your texture won't vanish quietly.** When Textures is off on a model that
+  has one, a line above the button says so. Click it to keep them.
+- **No tiny hole** after Quadify on a scan you had decimated in Blender.
+- **The yellow triangle means something again.** Plain information gets the
+  info icon, and **Fix Problems** counts only what it goes for.
+- **Adaptive Density**'s tooltip now says it can go over the count.
+
+## Heal leaves no outline (2.23.1)
+
+- **Heal leaves no outline.** The healed spot carries on the tone, the
+  blotches and the grain of the surface round it, so you can't see where you
+  drew. Same for **Heal Brush**, for **Grain** off, and for parts split over
+  the texture. See [Fix Texture](panel/fix-texture.md).
 
 ## Faster, and truer to your model (2.23.0)
 

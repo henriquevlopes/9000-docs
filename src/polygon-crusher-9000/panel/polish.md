@@ -5,19 +5,6 @@ up once a Crush or Quadify result is selected.
 
 ![The Polish step](../assets/panel-polish.png)
 
-## The result box
-
-At the top, while the last run's result is selected: **Asked · Got**, then
-two buttons:
-
-- **Keep** deletes the hidden original, so the scene holds only the new
-  mesh. <kbd>Ctrl</kbd>+<kbd>Z</kbd> brings it back.
-- **Try Again** brings the original back and runs again with the current
-  settings. Change the amount or a setting first.
-
-With several results, both act on all the selected ones (their count is on
-the button), and a small arrow selects all results of the run.
-
 ## Find Problems
 
 Press **Find Problems**. It compares the result with its original and shows
