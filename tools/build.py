@@ -25,7 +25,7 @@ PAGES=[
  dict(slug='laghunter9000',name='Lag Hunter 9000',app='Substance 3D Painter',tag='Free. Stops Painter freezing when you hover over the model.',md='laghunter9000-docs.md',buy='https://hlopes9000.gumroad.com/l/laghunter9000',
       groups=[('start','Get started',[1,2]),('why','How it works',[3]),('faq','FAQ & help',[4,5,6])]),
  dict(slug='hipoly9000',name='HiPoly9000',app='3ds Max · Maya',tag='Blockout in, bake-ready high-poly out. One button: CHONK IT.',md='hipoly9000-docs.md',buy='https://hlopes9000.gumroad.com/l/hipoly9000',
-      groups=[('max','3ds Max',[1,2,3,4,5]),('maya','Maya',[6,7,8,9]),('faq','FAQ & help',[10,11])]),
+      groups=[('max','3ds Max',[1,2,3,4,5,6]),('maya','Maya',[7,8,9,10]),('faq','FAQ & help',[11,12])]),
  dict(slug='copypaste9000',name='Copy Paste 9000',app='3ds Max · Maya · Blender',tag='Copy in one app, paste in another. Nothing lost on the way.',md='copypaste9000-docs.md',buy='https://hlopes9000.gumroad.com/l/ghswd',
       groups=[('start','Get started',[1,2]),('settings','Settings',[3,4,5]),('faq','Tips & FAQ',[6,7,8])]),
  dict(slug='viewslammer9000',name='View Slammer 9000',app='3ds Max',tag='Orbit, tap Alt, slam to the nearest view.',md='viewslammer9000-docs.md',buy='https://hlopes9000.gumroad.com/l/view-slammer-9000',
