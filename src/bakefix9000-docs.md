@@ -1,6 +1,6 @@
 # BakeFix 9000 — User Manual
 
-*Version 1.4.5 · Adobe Substance 3D Painter 12.2 · Windows*
+*Version 1.4.6 · Adobe Substance 3D Painter 12.2 · Windows*
 
 Welcome, operator. BakeFix 9000 gives Painter three tools for the bad spots in your baked mesh maps: **Content-Aware**, **Clone** and **Healing**. Paint on the model, see the repair, click **Merge**. Every generator, smart mask and smart material that reads those maps follows.
 
@@ -15,6 +15,8 @@ Welcome, operator. BakeFix 9000 gives Painter three tools for the bad spots in y
 3. Start Painter. The three tools are in the **9000** toolbar.
 
 **No buttons?** Open the **Python** menu and tick **BakeFix9000**.
+
+**Gone after baking?** You have version 1.4.5. Painter 12.2 hides the toolbar in Baking mode and doesn't bring it back. Version 1.4.6 fixes that, and the old bake no longer flashes after a **Clone** stroke. Download it again from your Gumroad library and copy the new folder over the old one.
 
 ---
 
@@ -74,7 +76,6 @@ A new bake is never changed behind your back. It becomes the new original. Bad s
 - With maps larger than 2K, the repair you see while painting is half size, so it shows sooner. **Merge** always works in full size.
 - UDIM projects: every UV tile gets the repair. The more tiles, the longer until you see it.
 - UV seams: the other side of a seam is matched on AO, Curvature, Thickness and World Space Normal when a **Position** map is baked. Tangent-space Normal and ID maps are rebuilt per UV island.
-- Right after a **Clone** stroke the old bake can show for a split second. The repair is fine.
 - I haven't tested real bakes of Thickness and World Space Normal yet.
 - Position maps get a smooth fill, never copied detail.
 - Bent Normals, Height and Opacity maps are not in the list, because Painter can't export them.
