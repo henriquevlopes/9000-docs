@@ -1,6 +1,6 @@
 # Crystallizer 9000 — User Manual
 
-*Version 1.8.2 · Blender 4.2 or newer*
+*Version 1.8.3 · Blender 4.2 or newer*
 
 Hey operator. Crystallizer 9000 cuts a plain low-poly blockout into a stylized crystal. You model a rough shape, it does the facets.
 
@@ -72,7 +72,7 @@ Tick **Cluster** to grow smaller shards around the main crystal. It stays one ob
 - **Shards**: how many there are, counting the main one. Up to 12.
 - **Fit to Original**: keeps the cluster inside the shape you modelled.
 
-It works best on tall, narrow blockouts. On a flat, wide one the small shards mostly disappear under the big one.
+The shape of the blockout decides the look. A tall one gets a big crystal with small shards at its foot. A wide or flat one gets shards that fan out to its edges. For a full, spiky cluster on a wide shape, use 8 or more shards.
 
 ---
 
