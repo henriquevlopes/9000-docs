@@ -177,7 +177,7 @@ Not supported yet. Maya 2026 only, for now.
 
 ---
 
-## 11. Support
+## 12. Support
 
 Something acting weird? Message me through Gumroad and I'll sort it out. Please include your Max or Maya version. For Max, the log helps a lot:
 
