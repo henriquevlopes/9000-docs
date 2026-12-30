@@ -1,6 +1,6 @@
 # Anchor Manager 9000 — User Manual
 
-*Version 2.7.4 · Adobe Substance 3D Painter 12.2 or newer*
+*Version 2.7.5 · Adobe Substance 3D Painter 12.2 or newer*
 
 Welcome, operator. You deleted a layer and somewhere down the stack a mask lost its anchor point. Painter won't tell you which one. Anchor Manager 9000 lists every anchor in your project, shows what links to it, and fixes the broken links in a couple of clicks.
 
@@ -20,6 +20,8 @@ Welcome, operator. You deleted a layer and somewhere down the stack a mask lost 
 It docks like any other Painter panel.
 
 **Updating from an older version?** Close Painter and replace the old folder with the new one.
+
+**Toolbar gone after baking?** You have an older version. Painter 12.2 hides it in Baking mode and doesn't bring it back. Version 2.7.5 fixes that. Download it again from your Gumroad library.
 
 ---
 
