@@ -1,6 +1,6 @@
 # HiPoly9000 — User Manual
 
-*3ds Max 1.6 (Max 2024–2027) · Maya 1.5 (Maya 2026, Windows)*
+*3ds Max 1.7 (Max 2024–2027) · Maya 1.5 (Maya 2026, Windows)*
 
 Greetings, operator. HiPoly9000 turns a blockout, a Boolean mess or a kitbash into one clean, dense, smooth high-poly surface. Ready to bake. One button: **CHONK IT**. No sculpting pass, no round-trip to another app.
 
@@ -27,32 +27,34 @@ No admin rights needed. To uninstall, run install.bat again and pick **[U] Unins
 1. Select a mesh.
 2. Add the **HiPoly9000** modifier.
 3. Set **Resolution**: smaller = more detail, more polygons. The first value comes from the size of your object, and a grid shows the size while you adjust it.
-4. That's it. **Live** is on, so the high-poly is already there and follows every change you make.
+4. That's it. **Live** is on (the button is blue), so the high-poly is already there and follows every change you make.
+5. Click **Panel** for one window with everything in it: your objects, their settings and all their Booleans. See section 6.
 
-Want to decide yourself when it builds? Untick **Live** and press **CHONK IT**. Press it again after a tweak: if nothing big changed, it reuses the last build, so small tweaks are fast.
+Want to decide yourself when it builds? Click **Live** to switch it off, and **CHONK IT** shows up next to it. Press that. Press it again after a tweak: if nothing big changed, it reuses the last build, so small tweaks are fast.
 
 ## 3. Live: the high-poly follows while you model
 
-With **Live** ticked, the final mesh updates while you work. Not a preview: the same dense mesh you bake.
+With **Live** on, the final mesh updates while you work. Not a preview: the same dense mesh you bake.
 
 - **Move, add or switch off a Boolean** below HiPoly9000 and the high-poly follows the mouse. Let go and the last bit of detail is filled in.
-- **Each Boolean can have its own edge.** Open the Boolean modifier, pick an operand, and the HiPoly9000 rows appear in its panel: **Smoothing** (lower = sharper than the rest), **Edge** (Round, Chamfer, Panel, Groove) and their **Size** and **Depth**. **Sharps** has to be on Booleans.
+- **Each Boolean can have its own edge.** Pick it in the panel (section 6), or open the Boolean modifier and pick the operand: the same rows are there. **Smoothing** (lower = sharper than the rest), **Edge**, and its **Size** and **Depth**. **Sharps** has to be on Booleans.
+- **The edges:** **Round** is a soft edge, **Chamfer** a flat one, **Panel** a step round the cut, **Groove** a channel round it. **PanelCut** opens no hole at all: the surface stays level and gets a thin gap all round the Boolean, like a hatch or a car door. **Size** is how thick the gap is, **Depth** how deep, and **Profile** picks V, U or square. Want it tight with soft edges? Set **Size** to how wide the gap should be, then raise that Boolean's **Smoothing** to round its edges. The gap below stays as narrow and as deep as you set it. A Boolean's Smoothing never counts above the object's own.
 - **Wireframe** shows the edges of the high-poly when the viewport shows Edged Faces.
 - **Decimate to** works too. It runs once nothing moves.
 
-While Live is on, CHONK IT, Auto Update, Weld Parts and Save in Scene are grey, because Live does it all by itself. Your settings are kept for when you turn it off. Scenes from before 1.6 open with Live off and look the same as always.
+While Live is on, Auto Update, Weld Parts and Save in Scene are grey, because Live does it all by itself. Your settings are kept for when you turn it off. Scenes from before 1.6 open with Live off and look the same as always.
 
-**Turning Live off?** The Booleans that Live kept sharper than the body get ticked in Sharp Details for you, so CHONK IT keeps them crisp too. That only happens while nothing is ticked there yet. Chamfer, Panel and Groove need Live: CHONK IT makes plain crisp edges of them.
+**Turning Live off?** The Booleans that Live kept sharper than the body get ticked in Sharp Details for you, so CHONK IT keeps them crisp too. That only happens while nothing is ticked there yet. Chamfer, Panel, Groove and PanelCut need Live: CHONK IT makes plain crisp cuts of them.
 
 **Several materials on one object?** With a Material modifier on a selection above HiPoly9000, the object shows one colour while you drag. The right colours come back after you let go: at once on a light model, a few seconds on one with a million faces.
 
-**What needs CHONK IT:** Smoothing above 5, Sharps on Materials and Thickness. The line under the button tells you when that happens.
+**What needs CHONK IT:** Smoothing above 5, Sharps on Materials and Thickness. The line under the button tells you when that happens, and CHONK IT shows up next to Live.
 
 **What your PC needs:** a graphics card with DirectX 11 and at least 1.5 GB of memory. For heavy models I'd go for 8 GB on the card and 32 GB of RAM. Without a suitable card the processor does the work: same mesh, slower. I tested Live in 3ds Max 2024 only. It's included for 2025 to 2027, so tell me if something acts up there.
 
 ## 4. The settings
 
-**CHONK IT** sits on top. The line under it shows the last build time, **Settings changed** when the mesh is out of date, or why a build failed. Hover over it to read a long message in full.
+**Live** sits on top, with **CHONK IT** next to it when Live is off or can't run. The line under them shows the last build time, **Settings changed** when the mesh is out of date, or why a build failed. Hover over it to read a long message in full.
 
 - **Resolution**: the one dial for detail. Smaller = finer, heavier, slower.
 - **Smoothing**: how many smoothing passes. More = rounder.
@@ -81,11 +83,48 @@ Give each side of an edge its own material and set **Sharps** to **Materials**. 
 
 In the Sharp Details rollout: **Detail** (higher = crisper and slower), **Rounding** (Off to Max), and **Reach** and **Blend** for how the cuts meet the body, with a live preview while you drag.
 
-## 6. HiPoly Manager 9000
+## 6. The panel: everything in one window
 
-Click **Manager** at the bottom of the modifier. You see every HiPoly9000 object in one list, and can **Build**, **Bake**, **Restore**, set **Auto Update**, **Decimate** and **Resolution** for many objects at once. Double click a value to change it, or **State** and **Auto** to switch them. Ctrl+Z works.
+Click **Panel** at the bottom of the modifier. Now you don't have to jump between HiPoly9000 and the Boolean modifiers any more. It changes the same modifiers you see in the stack, so use whichever you like.
 
-Adding the modifier to several selected objects also works: CHONK IT gives each one its own modifier and its own mesh. Modifiers added from the Manager start with Live off, so fifty objects don't fill your graphics card.
+You can also put it on a toolbar or a key: **HiPoly9000** is in the **9000 Toolkit** category under Customize User Interface.
+
+**Objects**
+
+- Every object with HiPoly9000 is in the list, with its **final triangle count** (after Decimate). Modifiers you put above HiPoly9000 aren't counted.
+- Click a row to work on that object. The tick switches its HiPoly9000 on and off.
+- Pick several rows and a setting goes to all of them, in one undo step. A blank value means they differ.
+- **Add** puts HiPoly9000 on whatever you have selected. One object starts with Live on. Several at once start with it off, so fifty objects don't fill your graphics card.
+- **Bake** turns the result into a plain mesh and keeps the original hidden. **Restore** brings the original back.
+
+**Booleans**
+
+1. Click **Union**, **Subtract**, **Intersect** or **Split**.
+2. Click the object in the viewport. Done, it's in the list.
+
+From there:
+
+- Click a row to pick that piece, ready to move.
+- **Show: Outline** draws only the outline of the picked piece, so you can see what it does to the mesh. **Wireframe** shows all its edges, like before.
+- The tick switches a piece on and off, and the bin takes it out.
+- Already have pieces selected in the scene? **Add Selected** adds them all.
+
+**Link them: parents and children**
+
+- **Drag a Boolean onto another one** and it becomes its child. Move, turn or scale the parent and its children go along.
+- **Drag between two rows** to change the order. **Drag below the list** to unlink.
+- The small arrow folds a branch. The **Left** and **Right** keys do it too.
+- Linking never changes the order of the Booleans or the result, only what moves together.
+- Take a parent out and its children stay where they are, unlinked.
+- A Boolean that is still an object in the scene can only be linked to another object in the scene.
+
+**Edge**
+
+With a piece picked, its own section shows **Round**, **Chamfer**, **Panel**, **Groove** and **PanelCut**, with **Smoothing**, **Size** and **Depth**. Edges need Live.
+
+**Advanced** has the settings you touch less: Sharps, Weld Parts, Auto Update, Save in Scene and Fix Scale.
+
+**Where did HiPoly Manager 9000 go?** The panel does its job now. If you had its button on a toolbar, that button opens the panel.
 
 **Bonus: clean OBJ bakes.** Max writes the smooth normals of rotated objects the wrong way in OBJ files. With HiPoly9000 installed, they're fixed in the file right after export. No Reset XForm, keep your modifiers.
 
