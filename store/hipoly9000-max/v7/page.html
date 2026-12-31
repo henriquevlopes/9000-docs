@@ -1,0 +1,86 @@
+<h2><strong>Blockout in. High-poly out. One click.</strong></h2><p>HiPoly9000 turns any mesh — low-poly blockouts, Booleans, kitbashes, CAD imports — into one clean, dense, high-poly surface. Think DynaMesh, as a native 3ds Max modifier. No manual retopo, no round-trip to another app.</p><h3><strong>How it works</strong></h3><ol>
+<li>Add <strong>HiPoly9000</strong> to the Modifier Stack.</li>
+<li>Pick a <strong>Resolution</strong>: smaller = more detail.</li>
+<li>That's it. With <strong>Live</strong> on, the high-poly builds itself and follows your edits. Prefer a button? Switch Live off and press <strong>CHONK IT</strong>.</li>
+</ol><figure><img src="https://raw.githubusercontent.com/henriquevlopes/9000-docs/16f582e563a8ae1ed04e77055c84b03906e40604/store/hipoly9000-max/v7/2_one_click.gif"><p class="figcaption"></p></figure><h3><strong>New in 1.7: one panel</strong></h3><p>Your objects, their settings and all their Booleans in one window. No more jumping between modifiers to find the right cutter. It changes the same modifiers you see in the stack, so use whichever you like.</p><figure><img src="https://raw.githubusercontent.com/henriquevlopes/9000-docs/16f582e563a8ae1ed04e77055c84b03906e40604/store/hipoly9000-max/v7/6_one_panel.png" uploading="false"><p class="figcaption"></p></figure><h3><strong>Add a Boolean in two clicks</strong></h3><p>Press Subtract, pick the object, done. Then drag it round and the mesh follows. Union, Intersect and Split work the same way.</p><figure><img src="https://raw.githubusercontent.com/henriquevlopes/9000-docs/16f582e563a8ae1ed04e77055c84b03906e40604/store/hipoly9000-max/v7/7_add.gif" uploading="false"><p class="figcaption"></p></figure><h3><strong>Pick an edge for each Boolean</strong></h3><p>Round, Chamfer, Panel, Groove or PanelCut. Click the picture and the edge changes. Each Boolean keeps its own size. All but Round need Live on.</p><figure><img src="https://raw.githubusercontent.com/henriquevlopes/9000-docs/16f582e563a8ae1ed04e77055c84b03906e40604/store/hipoly9000-max/v7/8_edges.gif" uploading="false"><p class="figcaption"></p></figure><h3><strong>Cut a thin gap, like a hatch</strong></h3><p>PanelCut is the new edge. It cuts only a gap round the Boolean, like a hatch or a car door. V, U or square, as tight as you like and still with soft edges.</p><figure><img src="https://raw.githubusercontent.com/henriquevlopes/9000-docs/16f582e563a8ae1ed04e77055c84b03906e40604/store/hipoly9000-max/v7/9_panelcut.gif" uploading="false"><p class="figcaption"></p></figure><h3><strong>Move a group of Booleans together</strong></h3><p>Drag one Boolean onto another in the list. Move the parent and its children go along.</p><figure><img src="https://raw.githubusercontent.com/henriquevlopes/9000-docs/16f582e563a8ae1ed04e77055c84b03906e40604/store/hipoly9000-max/v7/10_tree.gif" uploading="false"><p class="figcaption"></p></figure><h3><strong>Work on many objects at once</strong></h3><p>The list shows the final triangle count of every object. Pick several and change them together.</p><figure><img src="https://raw.githubusercontent.com/henriquevlopes/9000-docs/16f582e563a8ae1ed04e77055c84b03906e40604/store/hipoly9000-max/v7/11_many.gif" uploading="false"><p class="figcaption"></p></figure><p>Also in 1.7:</p><ul>
+<li>A picked Boolean shows only its <strong>outline</strong>, so you can see the result while you move it.</li>
+<li>Live is now one big button.</li>
+<li>Cleaner chamfers on thin walls, cleaner grooves round joined pieces, and a rare crash fixed.</li>
+</ul><h3><strong>New in 1.6: Live</strong></h3><p>The high-poly now follows while you model. Drag a Boolean and the dense mesh moves with it, at 52 to 54 updates a second with 578,000 triangles on my laptop. Let go and the exact 1.86-million-triangle version is there in about half a second.</p><figure><img src="https://raw.githubusercontent.com/henriquevlopes/9000-docs/16f582e563a8ae1ed04e77055c84b03906e40604/store/hipoly9000-max/v7/3_live.gif"><p class="figcaption"></p></figure><ul>
+<li>Each Boolean can have its own edge: sharper than the body, or a chamfer, a panel, a groove or a PanelCut.</li>
+<li>Rather press the button yourself? Switch <strong>Live</strong> off and CHONK IT works like before. Your older scenes open that way.</li>
+<li>Live goes up to Smoothing 5 and doesn't do Material Borders or Thickness. CHONK IT does those.</li>
+<li>It wants a graphics card with DirectX 11 and at least 1.5 GB of memory. Without one it runs on the processor, slower.</li>
+<li>
+<strong>I tested Live in 3ds Max 2024 only.</strong> It's included for 2025, 2026 and 2027, but I couldn't try it there. If it acts up, switch Live off and send me a message.</li>
+</ul><h3><strong>Also new in 1.6</strong></h3><ul>
+<li>Simpler panel: <strong>CHONK IT</strong> sits on top, with a line that tells you when the mesh is out of date or why a build failed.</li>
+<li>A new modifier picks its first Resolution from the size of your object.</li>
+<li>High Smoothing builds faster: about 1.6x at Smoothing 10, about 3x at 20.</li>
+<li>Esc stops a build at any point, and your last mesh stays.</li>
+<li>Add it to several objects at once and each one gets its own modifier and mesh.</li>
+<li>Fixed: copying an object with Sharp Details ticks could crash Max.</li>
+</ul><h3><strong>New in 1.5</strong></h3><ul>
+<li>
+<strong>Clean OBJ bakes</strong> — Max's OBJ export writes the smooth shading of rotated objects turned the wrong way. HiPoly9000 now corrects it in the file right after export. No Reset XForm, keep your modifiers.</li>
+<li>Tidier panel.</li>
+</ul><h3><strong>New in 1.4</strong></h3><ul>
+<li>
+<strong>Decimate</strong> — tick it and set how much to keep. A much lighter mesh that looks the same, in a fraction of the time ProOptimizer takes. Change the amount and it updates almost instantly.</li>
+<li>
+<strong>Material Borders</strong> — corners stay sharp wherever two materials meet, no Boolean needed. Pick <strong>Materials</strong> from the Sharps list (Off / Booleans / Materials).</li>
+<li>
+<strong>Many objects at once</strong> — build, bake, restore and set them together. In 1.7 this moved into the panel.</li>
+<li>Faster Bake, and an installer fix for machines where the modifier didn't show up.</li>
+</ul><h3><strong>Sharp Details</strong></h3><p>Put a Boolean under HiPoly9000 and tick the objects you want crisp, or pick Materials and let your material IDs mark the sharp corners. The body gets the soft, rounded high-poly look, and the cuts stay sharp. Move a cutter, rebuild, and the sharp edge follows. Detail, Rounding, Reach and Blend set how the cuts meet the body.</p><figure><img src="https://raw.githubusercontent.com/henriquevlopes/9000-docs/16f582e563a8ae1ed04e77055c84b03906e40604/store/hipoly9000-max/v7/5_crisp_cuts.gif"><p class="figcaption"></p></figure><h3><strong>Features</strong></h3><ul>
+<li>
+<strong>Live</strong> — the high-poly follows while you move things around</li>
+<li>
+<strong>One-click remesh</strong> — press the button, get a clean high-poly mesh</li>
+<li>
+<strong>Sharp Details</strong> — soft body, crisp cuts: from Booleans you pick, or wherever two materials meet</li>
+<li>
+<strong>Decimate</strong> — built-in reduction for a light final mesh, no ProOptimizer pass needed</li>
+<li>
+<strong>One panel</strong> — objects, settings, Booleans and edges in one window, for one object or many</li>
+<li>
+<strong>An edge per Boolean</strong> — Round, Chamfer, Panel, Groove or PanelCut, each with its own size</li>
+<li>
+<strong>Fast</strong> — one click turns this whole retro handheld into a 374,000-triangle high-poly in half a second. With crisp cuts it takes about 9 seconds</li>
+<li>
+<strong>Weld Parts</strong> — melts separate pieces into one watertight surface, or keep them apart</li>
+<li>
+<strong>Resolution</strong> — one dial for detail: smaller = more detail, more polygons</li>
+<li>
+<strong>Fix Scale</strong> — one click fixes stretched or mirrored objects without moving them</li>
+<li>
+<strong>Auto Update</strong> — rebuilds only when you touch a setting, never on its own</li>
+<li>
+<strong>Save in Scene</strong> — optional: keep the result in the scene file for an instant reopen. Off by default, so scenes stay small and the result rebuilds on open</li>
+<li>
+<strong>Native modifier</strong> — a real .dlm in the Modifier Stack, not a script</li>
+</ul><h3><strong>Before you buy</strong></h3><ul>
+<li>Doesn't keep your original UVs or material IDs — the surface is rebuilt from scratch, so re-UV and reassign materials after</li>
+<li>Not a retopology tool for rigging — the result is a dense mesh, built for baking, printing and high-poly export</li>
+</ul><h3><strong>Compatible with</strong></h3><p>3ds Max 2024, 2025, 2026, 2027 (64-bit). One installer finds your Max versions and installs the right file.</p><h3><strong>Install in 30 seconds</strong></h3><ol>
+<li>Close 3ds Max and unzip the download anywhere.</li>
+<li>Double-click <strong>install.bat</strong>, pick Install, then your Max version (or All).</li>
+<li>Start Max: HiPoly9000 is in the Modifier List under <strong>9000 Toolkit</strong>.</li>
+</ol><p>No admin rights needed. Run install.bat again to uninstall.</p><h3><strong>Manual</strong></h3><p>Every setting explained, step by step: <a href="https://henriquevlopes.github.io/9000-docs/hipoly9000.html">HiPoly9000 manual</a></p><h3><strong>License</strong></h3><p>Single-user seat. Commercial use of anything you create with it, no royalty. Full terms in the included LICENSE.txt.</p><h3><strong>FAQ</strong></h3><p><strong>Does it keep my UVs or material IDs?</strong><br>No — the surface is rebuilt from scratch. Re-UV and reassign materials after.</p><p><strong>Is this a retopology tool for game or animation rigs?</strong><br>No — it makes a dense mesh, not clean quad topology.</p><p><strong>How do I keep Boolean cuts sharp?</strong><br>Stack HiPoly9000 &gt; Boolean &gt; HiPoly9000, set Sharps to Booleans, then tick the cutters in the top modifier's Sharp Details rollout. Or give the parts their own material and pick Materials: no Boolean needed.</p><p><strong>Do I still need ProOptimizer?</strong><br>No — tick Decimate and set how much to keep. It looks the same as a ProOptimizer pass and takes a fraction of the time.</p><p><strong>Which Max versions does it support?</strong><br>2024, 2025, 2026 and 2027 (64-bit). All four are in the one download. I tested Live in 2024 only.</p><p><strong>Can I use it on more than one of my own machines?</strong><br>Yes — one seat covers your own workstations, not other people.</p><p><strong>Can I use the result commercially?</strong><br>Yes, no restriction and no royalty.</p><p><strong>Do you offer refunds?</strong><br>Per Gumroad's standard policy. Contact me first if something's broken — I'll sort it out directly.</p><p><strong>Need multiple seats for a studio?</strong><br>Message me before buying.</p><h3><strong>Changelog</strong></h3><ul>
+<li>
+<strong>1.7</strong> — One panel for your objects, their settings and all their Booleans, with the final triangle count in the list. It replaces HiPoly Manager 9000. Live is now a button. A picked Boolean shows only its outline. New PanelCut edge: a gap round the Boolean, like a hatch. Link Booleans in a tree, so children move with their parent. Cleaner chamfers and grooves, and a rare crash fixed. Older scenes still open.</li>
+<li>
+<strong>1.6</strong> — Live: the final mesh follows while you model, with its own edge per Boolean. Simpler panel with CHONK IT on top and a status line. First Resolution picked from the object's size. Faster at high Smoothing. Esc stops a build at any point. Works on several objects at once. Undo in the Manager. Fixed a crash when copying an object with Sharp Details ticks. Older scenes still open, now always with their own settings.</li>
+<li>
+<strong>1.5</strong> — OBJ export fix: rotated objects no longer bake with broken shading, no Reset XForm needed. Tidier panel. Older scenes still open.</li>
+<li>
+<strong>1.4</strong> — Decimate built in: a much lighter mesh that looks the same, in a fraction of ProOptimizer's time. Sharp Details becomes a list: Off, Booleans or Material Borders (sharp corners wherever two materials meet, no Boolean needed). New HiPoly Manager 9000 for many objects at once. Faster Bake. Installer fix for machines where the modifier didn't show up. Older scenes still open.</li>
+<li>
+<strong>1.3</strong> — Sharp Details upgrade: cleaner cuts with no dents or shading rings, one Smoothing list from Off to Max, Reach and Blend to control how cuts meet the body, with a live preview while you drag. A grid shows the Resolution while you adjust it. Older scenes still open.</li>
+<li>
+<strong>1.2</strong> — Sharp Details, much faster builds, Fix Scale button, copies keep their result. Older scenes still open.</li>
+<li>
+<strong>1.1</strong> — Faster remesh, simpler settings.</li>
+<li>
+<strong>1.0</strong> — First release.</li>
+</ul>
