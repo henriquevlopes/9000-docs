@@ -1,6 +1,6 @@
 # HiPoly9000 — User Manual
 
-*3ds Max 1.7 (Max 2024–2027) · Maya 1.5 (Maya 2026, Windows)*
+*3ds Max 1.8 (Max 2024–2027) · Maya 1.5 (Maya 2026, Windows)*
 
 Greetings, operator. HiPoly9000 turns a blockout, a Boolean mess or a kitbash into one clean, dense, smooth high-poly surface. Ready to bake. One button: **CHONK IT**. No sculpting pass, no round-trip to another app.
 
@@ -109,6 +109,13 @@ From there:
 - The tick switches a piece on and off, and the bin takes it out.
 - Already have pieces selected in the scene? **Add Selected** adds them all.
 
+**Use one shape in several objects: Live Reference**
+
+- Turn on **Live Reference** under the list before you add a shape. The shape then stays in the scene, so you can add the same one to other objects too. Move it and every object that uses it follows. A small sign in the list shows which Booleans are live references.
+- **It moves with its object.** The first object that uses the shape takes it along when you move it. Does another one use it as well? Pick the shape in that object's list and tick **Moves with**.
+- Max hides a live reference in the viewport. While you're picking shapes in the panel it shows see-through, so you can click it.
+- The switch only counts for shapes you add from then on.
+
 **Link them: parents and children**
 
 - **Drag a Boolean onto another one** and it becomes its child. Move, turn or scale the parent and its children go along.
@@ -121,6 +128,13 @@ From there:
 **Edge**
 
 With a piece picked, its own section shows **Round**, **Chamfer**, **Panel**, **Groove** and **PanelCut**, with **Smoothing**, **Size** and **Depth**. Edges need Live.
+
+**A material for each Boolean: Material ID**
+
+1. Put a **Multi/Sub-Object** material on the object.
+2. Pick a Boolean and set its **Material ID**, next to Smoothing. 1 is the body.
+
+What that Boolean makes gets the material with that ID: the walls and floor of a Subtract, the shape a Union adds, or the inside of a PanelCut. The line between two materials is a clean edge in the mesh, also after Decimate. On a PanelCut it runs along the bottom of the gap, so each side keeps its own wall. It needs Live.
 
 **Advanced** has the settings you touch less: Sharps, Weld Parts, Auto Update, Save in Scene and Fix Scale.
 
@@ -194,7 +208,7 @@ Assign a different material to the faces on each side of an edge, *before* CHONK
 ## 11. FAQ and troubleshooting
 
 **Does it keep my UVs or material IDs?**
-No. The surface is rebuilt from scratch, so the high-poly has no UVs. For baking you only need UVs on the low-poly. (Maya keeps your shading groups.)
+No. The surface is rebuilt from scratch, so the high-poly has no UVs. For baking you only need UVs on the low-poly. (Maya keeps your shading groups. In 3ds Max a Boolean can have its own Material ID, see section 6.)
 
 **Is it a retopology tool?**
 No. It makes a dense mesh for baking, printing and high-poly export, not clean quads for rigging.
