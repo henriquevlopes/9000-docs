@@ -146,7 +146,7 @@ html{scroll-padding-top:120px}}
 <ul>
 <li><strong>Move, add or switch off a Boolean</strong> below HiPoly9000 and the high-poly follows the mouse. Let go and the last bit of detail is filled in.</li>
 <li><strong>Each Boolean can have its own edge.</strong> Pick it in the panel (section 6), or open the Boolean modifier and pick the operand: the same rows are there. <strong>Smoothing</strong> (lower = sharper than the rest), <strong>Edge</strong>, and its <strong>Size</strong> and <strong>Depth</strong>. <strong>Sharps</strong> has to be on Booleans.</li>
-<li><strong>The edges:</strong> <strong>Round</strong> is a soft edge, <strong>Chamfer</strong> a flat one, <strong>Panel</strong> a step round the cut, <strong>Groove</strong> a channel round it. <strong>PanelCut</strong> opens no hole at all: the surface stays level and gets a thin gap all round the Boolean, like a hatch or a car door. <strong>Size</strong> is how thick the gap is, <strong>Depth</strong> how deep, and <strong>Profile</strong> picks V, U or square. Want it tight with soft edges? Set <strong>Size</strong> to how wide the gap should be, then raise that Boolean's <strong>Smoothing</strong> to round its edges. The gap below stays as narrow and as deep as you set it.</li>
+<li><strong>The edges:</strong> <strong>Round</strong> is a soft edge, <strong>Chamfer</strong> a flat one, <strong>Panel</strong> a step round the cut, <strong>Groove</strong> a channel round it. <strong>PanelCut</strong> opens no hole at all: the surface stays level and gets a thin gap all round the Boolean, like a hatch or a car door. <strong>Size</strong> is how thick the gap is, <strong>Depth</strong> how deep, and <strong>Profile</strong> picks V, U or square. Want it tight with soft edges? Set <strong>Size</strong> to how wide the gap should be, then raise that Boolean's <strong>Smoothing</strong> to round its edges. The gap below stays as narrow and as deep as you set it. A Boolean's Smoothing never counts above the object's own.</li>
 <li><strong>Wireframe</strong> shows the edges of the high-poly when the viewport shows Edged Faces.</li>
 <li><strong>Decimate to</strong> works too. It runs once nothing moves.</li>
 </ul>
@@ -186,6 +186,15 @@ Give each side of an edge its own material and set <strong>Sharps</strong> to <s
 <li><strong>Show: Outline</strong> draws only the outline of the picked piece, so you can see what it does to the mesh. <strong>Wireframe</strong> shows all its edges, like before.</li>
 <li>The tick switches a piece on and off, and the bin takes it out.</li>
 <li>Already have pieces selected in the scene? <strong>Add Selected</strong> adds them all.</li>
+</ul>
+<p><strong>Link them: parents and children</strong></p>
+<ul>
+<li><strong>Drag a Boolean onto another one</strong> and it becomes its child. Move, turn or scale the parent and its children go along.</li>
+<li><strong>Drag between two rows</strong> to change the order. <strong>Drag below the list</strong> to unlink.</li>
+<li>The small arrow folds a branch. The <strong>Left</strong> and <strong>Right</strong> keys do it too.</li>
+<li>Linking never changes the order of the Booleans or the result, only what moves together.</li>
+<li>Take a parent out and its children stay where they are, unlinked.</li>
+<li>A Boolean that is still an object in the scene can only be linked to another object in the scene.</li>
 </ul>
 <p><strong>Edge</strong></p>
 <p>With a piece picked, its own section shows <strong>Round</strong>, <strong>Chamfer</strong>, <strong>Panel</strong>, <strong>Groove</strong> and <strong>PanelCut</strong>, with <strong>Smoothing</strong>, <strong>Size</strong> and <strong>Depth</strong>. Edges need Live.</p>
