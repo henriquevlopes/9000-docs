@@ -1,8 +1,8 @@
 # BakeFix 9000 — User Manual
 
-*Version 1.4.6 · Adobe Substance 3D Painter 12.2 · Windows*
+*Version 1.5.0 · Adobe Substance 3D Painter 12.2 · Windows*
 
-Welcome, operator. BakeFix 9000 gives Painter three tools for the bad spots in your baked mesh maps: **Content-Aware**, **Clone** and **Healing**. Paint on the model, see the repair, click **Merge**. Every generator, smart mask and smart material that reads those maps follows.
+Welcome, operator. BakeFix 9000 gives Painter three tools for the bad spots in your baked mesh maps: **Content-Aware**, **Clone** and **Healing**. Paint on the model, see the repair, click **Merge**. Every generator, smart mask and smart material that reads those maps follows. A fourth tool, **Move Apart**, keeps parts from darkening each other in the first place.
 
 ![Painting out two bad spots with Content-Aware](store/bakefix9000/content-aware.gif)
 
@@ -12,7 +12,7 @@ Welcome, operator. BakeFix 9000 gives Painter three tools for the bad spots in y
 
 1. Close Painter.
 2. Unzip and copy the **BakeFix9000** folder into `Documents\Adobe\Adobe Substance 3D Painter\python\plugins\`
-3. Start Painter. The three tools are in the **9000** toolbar.
+3. Start Painter. The tools are in the **9000** toolbar.
 
 **No buttons?** Open the **Python** menu and tick **BakeFix9000**.
 
@@ -64,13 +64,37 @@ While repairs wait, the mixing of AO and Normal in Texture Set Settings is **Rep
 
 ---
 
-## 6. Baking again
+## 6. Move Apart: bake parts on their own
+
+Parts that sit close together darken each other in the AO. **Move Apart** moves them away for the bake, high and low poly together, and back after it. The bake is Painter's own, with your settings.
+
+![Dragging parts away, baking, and putting them back](store/bakefix9000/move-apart.gif)
+
+1. Save your project.
+2. Click **Move Apart** in the **9000** toolbar. Painter's brush is off while this tool is on.
+3. Click a part in the 3D view. **Ctrl+click** adds or removes one. Parts that are hard to reach are in the list under the arrow next to **Put Back**.
+4. Drag one of the three arrows as far as you like, then click **Move**, over the view.
+5. Bake **Normal** and **AO** as you always do.
+6. Click **Put Back**. Everything is where it was.
+
+**Esc** during a drag cancels it. **Esc** again puts the tool away.
+
+- **Names have to match**, as for Painter's **By Mesh Name**: `knife_low` and `knife_high`. The suffixes come from your bake settings.
+- The meshes have to be **binary FBX** or **OBJ**, and still on your disk where the project found them.
+- Bake **Curvature**, **Thickness** and **Position** with the parts in place. They change on every part while something is apart.
+- Strokes you painted in the 3D view seem to slip off a part that is away and land on what is behind it. They are back on it after **Put Back**.
+- The first time Painter reloads a mesh, it draws your strokes again and a few pixels can come out slightly different. Painter does that without this tool too.
+- Parts you move together still darken each other if they stay close. Move them apart from each other too.
+
+---
+
+## 7. Baking again
 
 A new bake is never changed behind your back. It becomes the new original. Bad spots again? Paint and **Merge** once more.
 
 ---
 
-## 7. Good to know
+## 8. Good to know
 
 - To see a map while you repair it, pick its view (Ambient Occlusion, Curvature...). The view goes back when you put the tool away.
 - With maps larger than 2K, the repair you see while painting is half size, so it shows sooner. **Merge** always works in full size.
@@ -83,7 +107,7 @@ A new bake is never changed behind your back. It becomes the new original. Bad s
 
 ---
 
-## 8. Your project file
+## 9. Your project file
 
 Your project saves the repaired maps and the original bakes. Painter keeps the older ones too, so a 4K map can add around 18 MB each time you merge.
 
@@ -91,7 +115,7 @@ Your project saves the repaired maps and the original bakes. Painter keeps the o
 
 ---
 
-## 9. FAQ
+## 10. FAQ
 
 **Does it replace a good bake?**
 No. If half the model baked badly, fix the cage first. BakeFix is for the few spots that still won't behave.
@@ -107,7 +131,7 @@ No, it is Windows only. I tested it with Painter 12.2.
 
 ---
 
-## 10. Uninstall and help
+## 11. Uninstall and help
 
 Delete the **BakeFix9000** folder from the plugins folder. Maps you already merged stay in your projects.
 
