@@ -1,6 +1,6 @@
 # HiPoly9000 — User Manual
 
-*3ds Max 1.8 (Max 2024–2027) · Maya 1.5 (Maya 2026, Windows)*
+*3ds Max 1.9 (Max 2024–2027) · Maya 1.5 (Maya 2026, Windows)*
 
 Greetings, operator. HiPoly9000 turns a blockout, a Boolean mess or a kitbash into one clean, dense, smooth high-poly surface. Ready to bake. One button: **CHONK IT**. No sculpting pass, no round-trip to another app.
 
@@ -42,7 +42,9 @@ With **Live** on, the final mesh updates while you work. Not a preview: the same
 - **Wireframe** shows the edges of the high-poly when the viewport shows Edged Faces.
 - **Decimate to** works too. It runs once nothing moves.
 
-While Live is on, Auto Update, Weld Parts and Save in Scene are grey, because Live does it all by itself. Your settings are kept for when you turn it off. Scenes from before 1.6 open with Live off and look the same as always.
+- **Weld Parts** works here too. Ticked, parts that touch melt together. Unticked, they stay separate. A Subtract, Split or PanelCut goes through every part, and a Union joins the parts it touches.
+
+While Live is on, Auto Update and Save in Scene are grey, because Live does that by itself. Your settings are kept for when you turn it off. Scenes you saved with Live on in 1.6 to 1.8 open with Weld Parts ticked, so they look the same. Scenes from before 1.6 open with Live off and look the same as always.
 
 **Turning Live off?** The Booleans that Live kept sharper than the body get ticked in Sharp Details for you, so CHONK IT keeps them crisp too. That only happens while nothing is ticked there yet. Chamfer, Panel, Groove and PanelCut need Live: CHONK IT makes plain crisp cuts of them.
 
@@ -60,7 +62,7 @@ While Live is on, Auto Update, Weld Parts and Save in Scene are grey, because Li
 - **Smoothing**: how many smoothing passes. More = rounder.
 - **Sharps** (Off / Booleans / Materials): what stays crisp. See section 5.
 - **Decimate to**: tick it and set the percent of triangles to keep. A much lighter mesh that looks the same, in a fraction of ProOptimizer's time. Changing only the percent updates almost instantly.
-- **Weld Parts**: melts separate pieces into one watertight surface. Off (the default) keeps them apart and builds faster.
+- **Weld Parts**: melts separate pieces into one watertight surface. Off (the default) keeps them apart and builds faster. Works with Live on or off.
 - **Auto Update**: rebuilds when you change a setting. Never on its own.
 - **Fix Scale**: appears when the object is scaled unevenly or mirrored. One click moves the scale into an XForm, so the result isn't stretched. Undo works.
 - **Save in Scene**: keeps the built result in the file for an instant reopen. Off by default, so scenes stay small.
@@ -92,6 +94,7 @@ You can also put it on a toolbar or a key: **HiPoly9000** is in the **9000 Toolk
 **Objects**
 
 - Every object with HiPoly9000 is in the list, with its **final triangle count** (after Decimate). Modifiers you put above HiPoly9000 aren't counted.
+- The list is as high as what's in it, up to 15 rows, and then it scrolls. Drag the handle under it to set another limit, double-click the handle to go back to 15. The Booleans list does the same.
 - Click a row to work on that object. The tick switches its HiPoly9000 on and off.
 - Pick several rows and a setting goes to all of them, in one undo step. A blank value means they differ.
 - **Add** puts HiPoly9000 on whatever you have selected. One object starts with Live on. Several at once start with it off, so fifty objects don't fill your graphics card.
@@ -134,7 +137,7 @@ With a piece picked, its own section shows **Round**, **Chamfer**, **Panel**, **
 1. Put a **Multi/Sub-Object** material on the object.
 2. Pick a Boolean and set its **Material ID**, next to Smoothing. 1 is the body.
 
-What that Boolean makes gets the material with that ID: the walls and floor of a Subtract, the shape a Union adds, or the inside of a PanelCut. The line between two materials is a clean edge in the mesh, also after Decimate. On a PanelCut it runs along the bottom of the gap, so each side keeps its own wall. It needs Live.
+What that Boolean makes gets the material with that ID: the walls and floor of a Subtract, the shape a Union adds, the whole part inside a Split, or the inside of a PanelCut. The line between two materials is a clean edge in the mesh, also after Decimate. On a PanelCut it runs along the bottom of the gap, so each side keeps its own wall. It needs Live.
 
 **Advanced** has the settings you touch less: Sharps, Weld Parts, Auto Update, Save in Scene and Fix Scale.
 
