@@ -1,6 +1,6 @@
 # Gradient9000 — User Manual
 
-*Version 1.6.0 · Adobe Substance 3D Painter 12.x*
+*Version 1.6.1 · Adobe Substance 3D Painter 12.x*
 
 Welcome, operator. Gradient9000 adds the gradient tool Painter never had: click on your model, drag, let go. The gradient lands exactly where you dragged, and you watch it happen live. Or drop up to 8 colour points and let them blend. One drag. Done. Back to texturing.
 
