@@ -30,6 +30,8 @@ PAGES=[
       groups=[('start','Get started',[1,2]),('settings','Settings',[3,4,5]),('faq','Tips & FAQ',[6,7,8])]),
  dict(slug='viewslammer9000',name='View Slammer 9000',app='3ds Max',tag='Orbit, tap Alt, slam to the nearest view.',md='viewslammer9000-docs.md',buy='https://hlopes9000.gumroad.com/l/view-slammer-9000',
       groups=[('start','Get started',[1]),('use','How to use',[2,3,4]),('faq','FAQ & help',[5,6,7])]),
+ dict(slug='inset9000',name='Inset9000',app='3ds Max',tag='A clean inset: corners merge instead of crossing.',md='inset9000-docs.md',buy='https://hlopes9000.gumroad.com/l/inset9000',
+      groups=[('start','Get started',[1,2]),('use','How to use',[3,4,5]),('faq','FAQ & help',[6])]),
 ]
 def shop(p): return 'Superhive' if 'superhivemarket.com' in p['buy'] else 'Gumroad'
 KEYS=r'(Ctrl\+Shift\+[CV]|Ctrl\+A|Alt \+ middle-click|Alt \+ drag|Esc|F11|Alt|N|Enter)'
@@ -119,9 +121,9 @@ ICON={
  'max':('3ds Max','<svg viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><text x="12" y="15.8" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="9" fill="currentColor">3ds</text></svg>'),
  'painter':('Substance 3D Painter','<svg viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><text x="12" y="16.3" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="11" fill="currentColor">Pt</text></svg>'),
 }
-APPS={'aligner9000':['blender'],'edgeconstraint9000':['blender'],'matcap9000':['blender'],'crystallizer9000':['blender'],'crusher':['blender'],'copypaste9000':['max','maya','blender'],'hipoly9000':['max','maya'],'viewslammer9000':['max'],'tools':['max'],'gradient9000':['painter'],'light9000':['painter'],'bakefix9000':['painter'],'anchormanager9000':['painter'],'exporter9000':['painter'],'laghunter9000':['painter']}
+APPS={'aligner9000':['blender'],'edgeconstraint9000':['blender'],'matcap9000':['blender'],'crystallizer9000':['blender'],'crusher':['blender'],'copypaste9000':['max','maya','blender'],'hipoly9000':['max','maya'],'viewslammer9000':['max'],'inset9000':['max'],'tools':['max'],'gradient9000':['painter'],'light9000':['painter'],'bakefix9000':['painter'],'anchormanager9000':['painter'],'exporter9000':['painter'],'laghunter9000':['painter']}
 def icons(x): return '<span class="icons">'+''.join(f'<span class="ic" title="{ICON[a][0]}" aria-label="{ICON[a][0]}">{ICON[a][1]}</span>' for a in APPS[x])+'</span>'
-SOFT=[('Blender',['crusher','edgeconstraint9000','aligner9000','matcap9000','crystallizer9000','copypaste9000']),('3ds Max',['hipoly9000','viewslammer9000','copypaste9000','tools']),('Maya',['hipoly9000','copypaste9000']),('Substance 3D Painter',['gradient9000','light9000','bakefix9000','anchormanager9000','exporter9000','laghunter9000'])]
+SOFT=[('Blender',['crusher','edgeconstraint9000','aligner9000','matcap9000','crystallizer9000','copypaste9000']),('3ds Max',['hipoly9000','inset9000','viewslammer9000','copypaste9000','tools']),('Maya',['hipoly9000','copypaste9000']),('Substance 3D Painter',['gradient9000','light9000','bakefix9000','anchormanager9000','exporter9000','laghunter9000'])]
 blocks=''
 for app,slugs in SOFT:
     cs=''.join(f'<a class="card" href="{info[x][2]}">{icons(x)}<b>{html.escape(info[x][0])}</b><span>{html.escape(info[x][1])}</span></a>' for x in slugs)
